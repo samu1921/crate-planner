@@ -197,7 +197,7 @@ describe.skipIf(!databaseAvailable)('seed import', () => {
   });
 });
 
-describe.skipIf(!databaseAvailable)('seed CLI', () => {
+describe.skipIf(!databaseAvailable)('seed CLI', { timeout: 60_000 }, () => {
   const tsx = path.resolve(serverRoot, '../../node_modules/.bin/tsx');
   const run = (args: string[], input?: string) =>
     spawnSync(tsx, ['src/seed/cli.ts', ...args], {

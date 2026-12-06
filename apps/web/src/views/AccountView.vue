@@ -3,6 +3,7 @@ import { LOCALES, type Locale } from '@crate-planner/domain';
 import { KeyRound, Languages } from '@lucide/vue';
 import { ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import ConnectedApps from '../components/ConnectedApps.vue';
 import { api, errorText } from '../lib/api.js';
 import { useAuthStore } from '../stores/auth.js';
 
@@ -79,6 +80,8 @@ async function changeLocale(event: Event) {
       </form>
       <p class="muted small">{{ t('account.hint') }}</p>
     </section>
+
+    <ConnectedApps />
 
     <p v-if="message" class="muted" role="status">{{ message }}</p>
     <p v-if="error" class="warning-text" role="alert">{{ error }}</p>

@@ -11,7 +11,9 @@ import { auditRoutes } from './routes/audit.js';
 import { authRoutes } from './routes/auth.js';
 import { clubRoutes } from './routes/club.js';
 import type { RouteDeps, RouteModule } from './routes/deps.js';
+import { mcpRoutes } from './mcp/route.js';
 import { healthRoutes } from './routes/health.js';
+import { oauthRoutes } from './routes/oauth.js';
 import { pdfRoutes } from './routes/pdf.js';
 import { userRoutes } from './routes/users.js';
 
@@ -25,6 +27,8 @@ export interface AppDeps {
   gotenbergUrl: string;
   /** Default 60 */
   pdfLinkTtlMinutes?: number;
+  /** Default [] */
+  mcpAllowedOrigins?: string[];
   logLevel?: string | undefined;
   /** Built SPA; undefined = not served */
   webDist?: string | undefined;
@@ -34,7 +38,7 @@ export interface AppDeps {
  * Route modules in registration order. Later phases append here: OAuth (`/oauth`, `/.well-known`), MCP (`/mcp`),
  * the REST routes over the service layer, and the PDF routes.
  */
-const routeModules: RouteModule[] = [healthRoutes, authRoutes, userRoutes, clubRoutes, auditRoutes, apiRoutes, pdfRoutes];
+const routeModules: RouteModule[] = [healthRoutes, authRoutes, userRoutes, clubRoutes, auditRoutes, apiRoutes, pdfRoutes, oauthRoutes, mcpRoutes];
 
 const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 /** Paths owned by the server; everything else that is not a file falls back to the SPA. */
@@ -65,6 +69,16 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     if (type !== undefined && type !== 'application/json') throw new ApiError(415, 'jsonRequired');
   });
 
+  // Baseline security headers. Framing is forbidden everywhere: the consent page's "Allow access" click must not be
+  // clickjackable. Routes that set their own CSP (e.g. the authorize error page) keep it.
+  app.addHook('onSend', async (_request, reply, payload) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options', 'DENY');
+    reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (!reply.hasHeader('Content-Security-Policy')) reply.header('Content-Security-Policy', "frame-ancestors 'none'");
+    return payload;
+  });
+
   app.setErrorHandler((error: Error & { statusCode?: number; code?: string }, request, reply) => {
     if (error instanceof ApiError) {
       return reply.code(error.status).send({ error: error.code, ...(error.details !== undefined && { details: error.details }) });
@@ -91,6 +105,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     gotenbergUrl: deps.gotenbergUrl,
     publicUrl: deps.publicUrl,
     pdfLinkTtlMinutes: deps.pdfLinkTtlMinutes ?? 60,
+    mcpAllowedOrigins: deps.mcpAllowedOrigins ?? [],
   };
   // Registered directly (not via app.register) so the session hook and content parsers apply to every route.
   registerSessionHook(app, routeDeps);

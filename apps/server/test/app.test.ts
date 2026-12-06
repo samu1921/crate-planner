@@ -113,8 +113,17 @@ describe.skipIf(!databaseAvailable)('request guards and SPA', () => {
       expect((await client(app)('GET', '/assets/app.js')).body).toBe('console.log(1)');
     });
 
+    it('forbids framing (consent page clickjacking) and sets baseline security headers', async () => {
+      for (const url of ['/connect/abc', '/api/auth/me']) {
+        const response = await client(app)('GET', url);
+        expect(response.headers['x-frame-options'], url).toBe('DENY');
+        expect(response.headers['content-security-policy'], url).toContain("frame-ancestors 'none'");
+        expect(response.headers['x-content-type-options'], url).toBe('nosniff');
+      }
+    });
+
     it('does not fall back to the SPA for the server-owned prefixes', async () => {
-      for (const url of ['/oauth/authorize', '/.well-known/oauth-authorization-server', '/mcp']) {
+      for (const url of ['/oauth/unknown', '/.well-known/unknown', '/mcp/unknown']) {
         const response = await client(app)('GET', url);
         expect(response.statusCode, url).toBe(404);
         expect(response.json()).toEqual({ error: 'notFound' });

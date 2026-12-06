@@ -1,1 +1,99 @@
-{}
+{
+  "edition": {
+    "header": "{event} {year}: {status}, Version {version}.",
+    "created": "Die Ausgabe {event} {year} wurde als Entwurf angelegt.",
+    "updated": "Die Ausgabe {event} {year} wurde geändert.",
+    "applied": "Der Vorschlag wurde in die Bestellung von {event} {year} übernommen.",
+    "linesSet": "Die Bestellpositionen von {event} {year} wurden geändert.",
+    "orderNumber": "Bestellnummer {value}",
+    "eventDate": "Veranstaltung am {value}",
+    "handover": "{kind} am {value}",
+    "returnAt": "Leergut wird zurückgegeben oder abgeholt am {value}",
+    "location": "Ort: {value}",
+    "headcount": "{count} Gast erwartet | {count} Gäste erwartet",
+    "supplier": "Lieferant: {value}",
+    "noLines": "Es gibt noch keine Bestellpositionen. Rufe suggest_order für einen Vorschlag auf.",
+    "linesHeader": "Bestellpositionen:",
+    "line": "- {article}: {quantity} ({packageLabel})",
+    "lineSuggested": "vorgeschlagen {quantity}",
+    "lineConsumed": "verbraucht {quantity}",
+    "lineSoldOut": "ausverkauft",
+    "lineManual": "von Hand geändert",
+    "invoice": "Rechnung: {status}.",
+    "invoiceReady": "Rechnung: {status}, bereit zur Übernahme."
+  },
+  "events": {
+    "none": "Der Verein hat noch keine Veranstaltungen.",
+    "header": "Der Verein hat {count} Veranstaltung: | Der Verein hat {count} Veranstaltungen:",
+    "line": "- {name}: {editions}",
+    "lineInactive": "- {name} (inaktiv): {editions}",
+    "edition": "{year} ({status})",
+    "noEditions": "noch keine Ausgaben"
+  },
+  "history": {
+    "header": "Verlauf von {event}: {editions}.",
+    "edition": "{year} ({details})",
+    "headcount": "{count} Gast | {count} Gäste",
+    "assumed": "Bestellung angenommen, nicht bekannt",
+    "category": "- {category}: {years}",
+    "year": "{year} bestellt {ordered}, verbraucht {consumed}",
+    "notSettled": "noch nicht abgerechnet",
+    "hint": "Die Mengen je Sorte stehen im strukturierten Ergebnis."
+  },
+  "assortment": {
+    "header": "Sortiment, Kategorien: {categories}, Sorten: {varieties}, Artikel: {articles}, Lieferanten: {suppliers}.",
+    "category": "- {category} (Puffer {buffer} %): {varieties}",
+    "noVarieties": "keine Sorten"
+  },
+  "suggestion": {
+    "header": "Vorschlag für {event} {year} (Prognose {forecastId}), basierend auf {basis}.",
+    "basisEvent": "den bisherigen Ausgaben von {event} ({years})",
+    "basisReference": "der Referenzveranstaltung {event} ({years})",
+    "notApplied": "Die Bestellung wurde noch nicht geändert.",
+    "line": "- {article}: {quantity} ({packageLabel}); aktuell bestellt: {current}",
+    "currentNone": "nichts",
+    "categories": "Begründung je Kategorie:",
+    "explanation": "- {text}",
+    "removed": "{variety} entfällt ({percent} % der Kategorie); der Bedarf geht auf {to} über.",
+    "removedDropped": "{variety} entfällt ({percent} % der Kategorie); der Anteil wird nicht verteilt.",
+    "next": "Zeige das der Nutzerin oder dem Nutzer. Zum Übernehmen rufe apply_suggestion mit forecastId {forecastId} auf.",
+    "needsInput": "Für die Prognose von {event} {year} (Prognose {forecastId}) fehlen Angaben der Nutzerin oder des Nutzers, bevor sie übernommen werden kann. Frage nach:",
+    "question": "- {question}",
+    "needsInputNext": "Rufe danach suggest_order mit denselben Parametern erneut auf, ergänzt um initialSharePercent oder manualPackages bei der neuen Sorte. Erfinde diese Zahlen nicht."
+  },
+  "pdf": {
+    "ready": "Das Bestell-PDF {filename} ist fertig: {url}",
+    "validity": "Der Link funktioniert ohne Anmeldung und ist {minutes} Minuten gültig (bis {until}). Gib ihn unverändert weiter."
+  },
+  "invoice": {
+    "header": "Rechnung zu {event} {year} ({status}): {lines} Positionen, Summe der Positionen {linesTotal}, Rechnungsbetrag {invoiceTotal}.",
+    "valid": "Die Rechnung rechnet korrekt.",
+    "discrepancies": "{count} Abweichung gefunden: | {count} Abweichungen gefunden:",
+    "discrepancy": "- {message}",
+    "unmatched": "{count} Position hat noch keinen Artikel: | {count} Positionen haben noch keinen Artikel:",
+    "unmatchedLine": "- lineIndex {index} \"{description}\": {candidates}",
+    "candidates": "Kandidaten {list}",
+    "candidate": "{name} ({packageLabel})",
+    "varieties": "mögliche Sorten {list}",
+    "noCandidates": "kein Kandidat",
+    "previewHeader": "Verbrauch, der übernommen wird:",
+    "previewLine": "- {article}: {quantity} (bestellt {ordered})",
+    "previewSoldOut": "ausverkauft",
+    "nextUnmatched": "Als Nächstes: Frage die Nutzerin oder den Nutzer, welcher Artikel zu diesen Positionen gehört, falls du unsicher bist, und rufe dann confirm_invoice_mapping mit invoiceId {invoiceId} auf. Nimm newArticle, wenn der Händler ein Produkt geliefert hat, das noch nicht im Sortiment ist.",
+    "nextApply": "Alles ist zugeordnet. Rufe apply_invoice mit invoiceId {invoiceId} auf, um den Verbrauch zu übernehmen und die Ausgabe abzurechnen.",
+    "nextDiscrepancies": "Gehe die Abweichungen mit der Nutzerin oder dem Nutzer durch. Stimmt die Rechnung so, wie sie gedruckt ist, rufe apply_invoice mit invoiceId {invoiceId} und force=true auf, sonst erfasse die Rechnung mit korrigierten Positionen neu.",
+    "appliedAlready": "Die Rechnung ist bereits übernommen.",
+    "applied": "Die Rechnung zu {event} {year} wurde übernommen: Die Ausgabe ist jetzt abgerechnet."
+  },
+  "upsert": {
+    "created": "{entity} {name} wurde angelegt.",
+    "updated": "{entity} {name} wurde geändert.",
+    "entity": {
+      "category": "Kategorie",
+      "variety": "Sorte",
+      "article": "Artikel",
+      "supplier": "Lieferant",
+      "event": "Veranstaltung"
+    }
+  }
+}

@@ -1,4 +1,40 @@
 {
   "title": "Connect Claude",
-  "pending": "Connecting Claude will be enabled in a later version."
+  "loading": "Loading request …",
+  "intro": "{client} would like to access the drink orders of {club}.",
+  "signedInAs": "You are signed in as {username} ({role}, {club}).",
+  "uri": "App website",
+  "permissions": "This app may",
+  "scope": {
+    "read": "view events, assortment, orders and invoices",
+    "write": "change orders, invoices and master data"
+  },
+  "viewerNote": "With your role (viewer) this app can only read.",
+  "nothingGrantable": "Your role does not allow any of the requested permissions. You can only deny the request.",
+  "previouslyGranted": "You have approved this app before. Please confirm the connection again.",
+  "redirectHost": "After your decision you will be sent back to {host}. Only approve apps you trust.",
+  "approve": "Allow access",
+  "deny": "Deny",
+  "working": "One moment …",
+  "redirecting": "Redirecting …",
+  "expired": "This request has expired or is invalid. Please start the connection in Claude again.",
+  "authorizeError": {
+    "title": "Connection not possible",
+    "invalidClient": "The requesting app is unknown or its description could not be verified.",
+    "invalidRedirectUri": "The app's return address is not registered. For security reasons you are not being redirected."
+  },
+  "apps": {
+    "title": "Connected apps",
+    "hint": "Apps such as Claude that you have given access to your account. They act with your permissions.",
+    "empty": "No app is connected.",
+    "connectedSince": "Connected since {date}",
+    "lastUsed": "Last used: {date}",
+    "neverUsed": "Not used yet",
+    "revoke": "Disconnect",
+    "confirm": "End access for {client}?",
+    "confirmHint": "The app is signed out immediately and has to be approved again.",
+    "confirmYes": "Yes, disconnect",
+    "cancel": "Cancel",
+    "revoked": "{client} was disconnected."
+  }
 }

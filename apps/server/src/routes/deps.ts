@@ -12,6 +12,8 @@ export interface RouteDeps {
   publicUrl: string;
   /** Lifetime of signed PDF links (`PDF_LINK_TTL_MINUTES`) */
   pdfLinkTtlMinutes: number;
+  /** Extra allowed `Origin` values for `/mcp` (`MCP_ALLOWED_ORIGINS`) */
+  mcpAllowedOrigins: string[];
 }
 
 export type RouteModule = (app: FastifyInstance, deps: RouteDeps) => Promise<void>;

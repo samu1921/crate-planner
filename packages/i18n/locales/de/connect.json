@@ -1,4 +1,40 @@
 {
   "title": "Claude verbinden",
-  "pending": "Die Verbindung mit Claude wird in einer späteren Version freigegeben."
+  "loading": "Anfrage wird geladen …",
+  "intro": "{client} möchte auf die Getränkebestellungen von {club} zugreifen.",
+  "signedInAs": "Sie sind als {username} angemeldet ({role}, {club}).",
+  "uri": "Webseite der App",
+  "permissions": "Diese App darf",
+  "scope": {
+    "read": "Veranstaltungen, Sortiment, Bestellungen und Rechnungen ansehen",
+    "write": "Bestellungen, Rechnungen und Stammdaten ändern"
+  },
+  "viewerNote": "Mit Ihrer Rolle (Betrachter) kann diese App nur lesen.",
+  "nothingGrantable": "Ihre Rolle erlaubt keine der angeforderten Berechtigungen. Sie können die Anfrage nur ablehnen.",
+  "previouslyGranted": "Sie haben diese App schon einmal freigegeben. Bitte bestätigen Sie die Verbindung erneut.",
+  "redirectHost": "Nach Ihrer Entscheidung geht es zurück zu {host}. Geben Sie nur Apps frei, denen Sie vertrauen.",
+  "approve": "Zugriff erlauben",
+  "deny": "Ablehnen",
+  "working": "Einen Moment …",
+  "redirecting": "Sie werden weitergeleitet …",
+  "expired": "Diese Anfrage ist abgelaufen oder ungültig. Bitte starten Sie die Verbindung in Claude noch einmal.",
+  "authorizeError": {
+    "title": "Verbindung nicht möglich",
+    "invalidClient": "Die anfragende App ist unbekannt oder ihre Beschreibung konnte nicht geprüft werden.",
+    "invalidRedirectUri": "Die Rücksprungadresse der App ist nicht registriert. Aus Sicherheitsgründen wird nicht weitergeleitet."
+  },
+  "apps": {
+    "title": "Verbundene Apps",
+    "hint": "Apps wie Claude, denen Sie Zugriff auf Ihr Konto gegeben haben. Sie handeln mit Ihren Rechten.",
+    "empty": "Es ist keine App verbunden.",
+    "connectedSince": "Verbunden seit {date}",
+    "lastUsed": "Zuletzt genutzt: {date}",
+    "neverUsed": "Noch nicht genutzt",
+    "revoke": "Trennen",
+    "confirm": "Zugriff von {client} beenden?",
+    "confirmHint": "Die App wird sofort abgemeldet und muss neu freigegeben werden.",
+    "confirmYes": "Ja, trennen",
+    "cancel": "Abbrechen",
+    "revoked": "{client} wurde getrennt."
+  }
 }

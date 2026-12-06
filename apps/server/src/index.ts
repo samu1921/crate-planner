@@ -3,6 +3,7 @@ import { purgeExpiredSessions } from './auth/sessions.js';
 import { ensureAdmin, ensureClub } from './bootstrap.js';
 import { ConfigError, loadConfig } from './config.js';
 import { createDatabase, runMigrations } from './db/client.js';
+import { purgeExpiredOAuth } from './oauth/purge.js';
 import { purgeExpiredDocuments } from './pdf/render.js';
 
 const HOUR_MS = 3600_000;
@@ -27,6 +28,7 @@ const app = await buildApp({
   sessionTtlHours: config.sessionTtlHours,
   gotenbergUrl: config.gotenbergUrl,
   pdfLinkTtlMinutes: config.pdfLinkTtlMinutes,
+  mcpAllowedOrigins: config.mcpAllowedOrigins,
   logLevel: config.logLevel,
   webDist: config.webDist,
 });
@@ -43,10 +45,11 @@ try {
   process.exit(1);
 }
 
-// Expired sessions and PDF links are already unusable; this only keeps the tables small. Phase 4 adds OAuth tokens.
+// Expired sessions, PDF links and OAuth artefacts are already unusable; this only keeps the tables small.
 const housekeeping = setInterval(() => {
   purgeExpiredSessions(database.db).catch((error) => app.log.warn(error, 'Purging expired sessions failed'));
   purgeExpiredDocuments(database.db).catch((error) => app.log.warn(error, 'Purging expired PDF links failed'));
+  purgeExpiredOAuth(database.db).catch((error) => app.log.warn(error, 'Purging expired OAuth data failed'));
 }, HOUR_MS);
 housekeeping.unref();
 

@@ -353,6 +353,7 @@ export const TOOLS = {
           variety: z.string(),
           category: z.string(),
           packageLabel: z.string(),
+          unitsPerPackage: z.number().int().describe('Bottles per package; 1 = ordered by the bottle (wine)'),
           suggestedPackages: z.number(),
           currentPackages: z.number().nullable().describe('Currently ordered in this edition, if any'),
           explanation: z.string(),

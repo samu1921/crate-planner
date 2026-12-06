@@ -1,1 +1,99 @@
-{}
+{
+  "edition": {
+    "header": "{event} {year}: {status}, version {version}.",
+    "created": "Created the edition {event} {year} as a draft.",
+    "updated": "Updated the edition {event} {year}.",
+    "applied": "Applied the suggestion to the order of {event} {year}.",
+    "linesSet": "Updated the order lines of {event} {year}.",
+    "orderNumber": "Order number {value}",
+    "eventDate": "Event on {value}",
+    "handover": "{kind} on {value}",
+    "returnAt": "Empties are returned or collected on {value}",
+    "location": "Location: {value}",
+    "headcount": "{count} guest expected | {count} guests expected",
+    "supplier": "Supplier: {value}",
+    "noLines": "There are no order lines yet. Call suggest_order for a proposal.",
+    "linesHeader": "Order lines:",
+    "line": "- {article}: {quantity} ({packageLabel})",
+    "lineSuggested": "suggested {quantity}",
+    "lineConsumed": "consumed {quantity}",
+    "lineSoldOut": "sold out",
+    "lineManual": "changed by hand",
+    "invoice": "Invoice: {status}.",
+    "invoiceReady": "Invoice: {status}, ready to be applied."
+  },
+  "events": {
+    "none": "The club has no events yet.",
+    "header": "The club has {count} event: | The club has {count} events:",
+    "line": "- {name}: {editions}",
+    "lineInactive": "- {name} (inactive): {editions}",
+    "edition": "{year} ({status})",
+    "noEditions": "no editions yet"
+  },
+  "history": {
+    "header": "History of {event}: {editions}.",
+    "edition": "{year} ({details})",
+    "headcount": "{count} guest | {count} guests",
+    "assumed": "order assumed, not known",
+    "category": "- {category}: {years}",
+    "year": "{year} ordered {ordered}, consumed {consumed}",
+    "notSettled": "not settled yet",
+    "hint": "Quantities per variety are in the structured result."
+  },
+  "assortment": {
+    "header": "Assortment, categories: {categories}, varieties: {varieties}, articles: {articles}, suppliers: {suppliers}.",
+    "category": "- {category} (buffer {buffer} %): {varieties}",
+    "noVarieties": "no varieties"
+  },
+  "suggestion": {
+    "header": "Suggestion for {event} {year} (forecast {forecastId}), based on {basis}.",
+    "basisEvent": "the past editions of {event} ({years})",
+    "basisReference": "the reference event {event} ({years})",
+    "notApplied": "The order has not been changed yet.",
+    "line": "- {article}: {quantity} ({packageLabel}); currently ordered: {current}",
+    "currentNone": "nothing",
+    "categories": "Reasoning per category:",
+    "explanation": "- {text}",
+    "removed": "Removed {variety} ({percent} % of its category); its demand moves to {to}.",
+    "removedDropped": "Removed {variety} ({percent} % of its category); its share is not redistributed.",
+    "next": "Show this to the user. To use it, call apply_suggestion with forecastId {forecastId}.",
+    "needsInput": "The forecast for {event} {year} (forecast {forecastId}) needs more information from the user before it can be applied. Ask:",
+    "question": "- {question}",
+    "needsInputNext": "Then call suggest_order again with the same parameters plus initialSharePercent or manualPackages on the added variety. Do not invent these numbers."
+  },
+  "pdf": {
+    "ready": "The order PDF {filename} is ready: {url}",
+    "validity": "The link works without signing in and is valid for {minutes} minutes (until {until}). Give it to the user as it is."
+  },
+  "invoice": {
+    "header": "Invoice for {event} {year} ({status}): {lines} lines, lines add up to {linesTotal}, invoice total {invoiceTotal}.",
+    "valid": "The arithmetic checks out.",
+    "discrepancies": "{count} discrepancy found: | {count} discrepancies found:",
+    "discrepancy": "- {message}",
+    "unmatched": "{count} line has no article yet: | {count} lines have no article yet:",
+    "unmatchedLine": "- lineIndex {index} \"{description}\": {candidates}",
+    "candidates": "candidates {list}",
+    "candidate": "{name} ({packageLabel})",
+    "varieties": "possible varieties {list}",
+    "noCandidates": "no candidate",
+    "previewHeader": "Consumption that will be written:",
+    "previewLine": "- {article}: {quantity} (ordered {ordered})",
+    "previewSoldOut": "sold out",
+    "nextUnmatched": "Next: ask the user which article each of these lines is if you are unsure, then call confirm_invoice_mapping with invoiceId {invoiceId}. Use newArticle when the store delivered a product that is not in the assortment yet.",
+    "nextApply": "Everything matches. Call apply_invoice with invoiceId {invoiceId} to write the consumption and settle the edition.",
+    "nextDiscrepancies": "Go through the discrepancies with the user. If the invoice is right as printed, call apply_invoice with invoiceId {invoiceId} and force=true; otherwise record the invoice again with corrected lines.",
+    "appliedAlready": "The invoice is already applied.",
+    "applied": "Applied the invoice for {event} {year}: the edition is now settled."
+  },
+  "upsert": {
+    "created": "Created the {entity} {name}.",
+    "updated": "Updated the {entity} {name}.",
+    "entity": {
+      "category": "category",
+      "variety": "variety",
+      "article": "article",
+      "supplier": "supplier",
+      "event": "event"
+    }
+  }
+}
