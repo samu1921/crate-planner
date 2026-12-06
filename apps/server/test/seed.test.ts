@@ -81,7 +81,7 @@ describe.skipIf(!databaseAvailable)('seed import', () => {
       events: { created: 2, updated: 0, unchanged: 0 },
       editions: { created: 3, updated: 0, unchanged: 0 },
       orderLines: { created: 40, updated: 0, unchanged: 0 },
-      invoices: { skipped: 2 },
+      invoices: { created: 2, updated: 0, unchanged: 0 },
     });
     const [club] = await db.select().from(clubs);
     expect(club).toMatchObject({ id: setup.club.id, name: 'Musikverein Beispielstadt e.V.', orderNumberPrefix: 'AB' });
@@ -91,7 +91,7 @@ describe.skipIf(!databaseAvailable)('seed import', () => {
     await importSeed(db, loadExample());
     const second = await importSeed(db, loadExample());
     expect(second.club).toBe('unchanged');
-    for (const key of ['suppliers', 'categories', 'varieties', 'articles', 'events', 'editions', 'orderLines'] as const) {
+    for (const key of ['suppliers', 'categories', 'varieties', 'articles', 'events', 'editions', 'orderLines', 'invoices'] as const) {
       expect(second[key], key).toMatchObject({ created: 0, updated: 0 });
     }
     expect(second.orderLines.unchanged).toBe(40);
@@ -102,7 +102,7 @@ describe.skipIf(!databaseAvailable)('seed import', () => {
     await importSeed(db, loadExample());
     const [e24, e25, e26] = [await editionOf('Weihnachtsfeier', 2024), await editionOf('Weihnachtsfeier', 2025), await editionOf('Herbstkonzert', 2026)];
 
-    expect(e24).toMatchObject({ status: 'settled', handover: 'pickup', orderAssumed: false, headcount: null, version: 1 });
+    expect(e24).toMatchObject({ status: 'settled', handover: 'pickup', orderAssumed: false, headcount: null, version: 2 });
     expect(e25).toMatchObject({ status: 'settled', handover: 'pickup', orderAssumed: true });
     expect(e26).toMatchObject({ status: 'delivered', orderNumber: 'AB-20261101', orderDate: '2026-11-01', eventDate: '2026-11-14', handover: 'delivery' });
 
@@ -144,7 +144,7 @@ describe.skipIf(!databaseAvailable)('seed import', () => {
     const changed = loadExample();
     changed.editions[2]!.status = 'settled';
     changed.editions[2]!.lines[0]!.packages = 14;
-    changed.articles[0]!.unitsPerPackage = 24;
+    changed.articles[0]!.packageLabel = '20 Flaschen';
     const summary = await importSeed(db, changed);
     expect(summary.editions).toEqual({ created: 0, updated: 1, unchanged: 2 });
     expect(summary.orderLines).toEqual({ created: 0, updated: 1, unchanged: 39 });
@@ -217,11 +217,12 @@ describe.skipIf(!databaseAvailable)('seed CLI', () => {
     const first = run([examplePath]);
     expect(first.status, first.stderr).toBe(0);
     expect(first.stdout).toContain('editions    created 3, updated 0, unchanged 0');
-    expect(first.stdout).toContain('invoices    skipped 2');
+    expect(first.stdout).toContain('invoices    created 2, updated 0, unchanged 0');
     const second = run(['-'], readFileSync(examplePath, 'utf8'));
     expect(second.status, second.stderr).toBe(0);
     expect(second.stdout).toContain('editions    created 0, updated 0, unchanged 3');
     expect(second.stdout).toContain('orderLines  created 0, updated 0, unchanged 40');
+    expect(second.stdout).toContain('invoices    created 0, updated 0, unchanged 2');
   });
 
   it('prints readable zod errors and exits non-zero on an invalid file', () => {

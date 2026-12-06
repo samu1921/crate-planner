@@ -1,1 +1,10 @@
-{}
+{
+  "discrepancy": {
+    "lineTotal": "Line {line}: quantity × unit price is {expected}, but the line total is {actual}.",
+    "invoiceTotal": "The lines add up to {expected}, but the invoice total is {actual}.",
+    "nonPositiveQuantity": "Line {line}: the quantity must be greater than zero.",
+    "fractionalQuantity": "Line {line}: the quantity must be a whole number.",
+    "packageMismatch": "Line {line}: the invoice says {hint} per package, but {article} has {units}.",
+    "volumeMismatch": "Line {line}: the invoice says {hint}, but {article} is {volume}."
+  }
+}

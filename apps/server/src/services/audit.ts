@@ -16,7 +16,8 @@ export async function writeAudit(
 ): Promise<void> {
   await db.insert(auditLog).values({
     clubId: actor.clubId,
-    userId: actor.userId,
+    // The seed importer's system actor may have no user row to point at
+    userId: actor.userId || null,
     channel: actor.channel,
     clientId: actor.clientId ?? null,
     action,

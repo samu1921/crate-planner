@@ -1,1 +1,10 @@
-{}
+{
+  "discrepancy": {
+    "lineTotal": "Zeile {line}: Menge × Einzelpreis ergibt {expected}, die Zeilensumme ist aber {actual}.",
+    "invoiceTotal": "Die Zeilen ergeben zusammen {expected}, der Rechnungsbetrag ist aber {actual}.",
+    "nonPositiveQuantity": "Zeile {line}: Die Menge muss größer als null sein.",
+    "fractionalQuantity": "Zeile {line}: Die Menge muss eine ganze Zahl sein.",
+    "packageMismatch": "Zeile {line}: Die Rechnung nennt {hint} pro Gebinde, {article} hat aber {units}.",
+    "volumeMismatch": "Zeile {line}: Die Rechnung nennt {hint}, {article} hat aber {volume}."
+  }
+}

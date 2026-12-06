@@ -10,6 +10,8 @@ export interface RouteDeps {
   secureCookies: boolean;
   gotenbergUrl: string;
   publicUrl: string;
+  /** Lifetime of signed PDF links (`PDF_LINK_TTL_MINUTES`) */
+  pdfLinkTtlMinutes: number;
 }
 
 export type RouteModule = (app: FastifyInstance, deps: RouteDeps) => Promise<void>;

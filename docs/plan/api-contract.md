@@ -113,7 +113,8 @@ export function verifyAccessToken(db: Db, token: string, expectedResource: strin
 
 // apps/server/src/pdf/render.ts — used by REST and MCP
 export function renderOrderPdf(deps: { db: Db; gotenbergUrl: string }, actor: Actor, editionId: string, locale: Locale): Promise<{ pdf: Buffer; filename: string }>;
-export function storeDocumentLink(db: Db, actor: Actor, editionId: string, locale: Locale, rendered: { pdf: Buffer; filename: string }, ttlMinutes: number): Promise<{ url: string; expiresAt: Date }>;
+export function storeDocumentLink(deps: { db: Db; publicUrl: string }, actor: Actor, editionId: string, locale: Locale, rendered: { pdf: Buffer; filename: string }, ttlMinutes: number): Promise<{ url: string; expiresAt: Date }>;
+export function purgeExpiredDocuments(db: Db, now?: Date): Promise<number>;
 
 // apps/server/src/i18n.ts — server-side catalog access (PDF, MCP summaries, trace sentences)
 export function translator(locale: Locale): Translate;

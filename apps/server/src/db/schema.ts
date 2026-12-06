@@ -389,9 +389,16 @@ export const forecasts = pgTable(
       .notNull()
       .references(() => editions.id, { onDelete: 'cascade' }),
     params: jsonb('params').$type<ForecastParams>().notNull(),
-    /** Headcount, selection and basis edition ids the run used */
+    /** Headcount, selection and basis the run used, plus the edition version it was computed for (`forecastStale`) */
     input: jsonb('input')
-      .$type<{ headcount: number | null; selection: TargetSelection[]; historyEditionIds: string[]; referenceEditionIds: string[] }>()
+      .$type<{
+        headcount: number | null;
+        selection: TargetSelection[];
+        historyEditionIds: string[];
+        referenceEditionIds: string[];
+        editionVersion: number;
+        basis: { source: 'event' | 'reference'; eventId: string; years: number[] };
+      }>()
       .notNull(),
     result: jsonb('result').$type<ForecastResult>().notNull(),
     appliedAt: timestamp('applied_at', { withTimezone: true }),

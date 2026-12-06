@@ -6,11 +6,13 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { registerSessionHook } from './auth/hook.js';
 import type { Db } from './db/client.js';
 import { ApiError, validationDetails } from './errors.js';
+import { apiRoutes } from './routes/api.js';
 import { auditRoutes } from './routes/audit.js';
 import { authRoutes } from './routes/auth.js';
 import { clubRoutes } from './routes/club.js';
 import type { RouteDeps, RouteModule } from './routes/deps.js';
 import { healthRoutes } from './routes/health.js';
+import { pdfRoutes } from './routes/pdf.js';
 import { userRoutes } from './routes/users.js';
 
 export interface AppDeps {
@@ -21,6 +23,8 @@ export interface AppDeps {
   trustProxy: boolean;
   sessionTtlHours: number;
   gotenbergUrl: string;
+  /** Default 60 */
+  pdfLinkTtlMinutes?: number;
   logLevel?: string | undefined;
   /** Built SPA; undefined = not served */
   webDist?: string | undefined;
@@ -30,7 +34,7 @@ export interface AppDeps {
  * Route modules in registration order. Later phases append here: OAuth (`/oauth`, `/.well-known`), MCP (`/mcp`),
  * the REST routes over the service layer, and the PDF routes.
  */
-const routeModules: RouteModule[] = [healthRoutes, authRoutes, userRoutes, clubRoutes, auditRoutes];
+const routeModules: RouteModule[] = [healthRoutes, authRoutes, userRoutes, clubRoutes, auditRoutes, apiRoutes, pdfRoutes];
 
 const MUTATING = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 /** Paths owned by the server; everything else that is not a file falls back to the SPA. */
@@ -86,6 +90,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     secureCookies: deps.publicUrl.startsWith('https://'),
     gotenbergUrl: deps.gotenbergUrl,
     publicUrl: deps.publicUrl,
+    pdfLinkTtlMinutes: deps.pdfLinkTtlMinutes ?? 60,
   };
   // Registered directly (not via app.register) so the session hook and content parsers apply to every route.
   registerSessionHook(app, routeDeps);

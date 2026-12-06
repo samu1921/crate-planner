@@ -317,7 +317,8 @@ export interface MatchCandidate {
 }
 
 export type LineMatch =
-  | { lineIndex: number; status: 'matched'; articleId: Id; via: 'alias' | 'articleNo' | 'fuzzy'; score: number }
+  /** `confirmed` = mapped by a person (never produced by `matchInvoiceLines`) */
+  | { lineIndex: number; status: 'matched'; articleId: Id; via: 'alias' | 'articleNo' | 'fuzzy' | 'confirmed'; score: number }
   | { lineIndex: number; status: 'unmatched'; candidates: MatchCandidate[]; candidateVarietyIds: Id[] }
   | { lineIndex: number; status: 'deposit' };
 

@@ -11,8 +11,8 @@
  *   edition + article). Running the import twice changes nothing.
  * - References between entities use names (and article numbers for articles), never ids.
  * - Money in the file is in euros as written on the invoice (converted with `toCents`), volumes in millilitres.
- * - `invoice` blocks are validated in Phase 1 but only imported from Phase 3 on, through the real invoice service
- *   (record → confirm `mappings` → apply), so the import exercises the pipeline.
+ * - `invoice` blocks go through the real invoice service (record → confirm `mappings` → apply), so the import
+ *   exercises the pipeline; an edition with an invoice ends `settled`.
  */
 import { z } from 'zod';
 import { EDITION_STATUSES, LOCALES } from '@crate-planner/domain';
