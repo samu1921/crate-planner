@@ -14,6 +14,7 @@ import type {
   ForecastLine,
   ForecastRequest,
   ForecastResult,
+  HistoryEdition,
   Id,
   InvoiceInput,
   InvoiceValidation,
@@ -49,6 +50,17 @@ export interface DomainApi {
     varieties: VarietyInfo[];
     categories: CategoryInfo[];
   }): EventHistory;
+
+  /** Forecast input from one settled edition's order lines: consumed ml per variety (Σ consumedUnits × volumeMl,
+   *  lines with null consumption count as 0), soldOut if any line of the variety is sold out. Varieties of all
+   *  lines appear, also with 0 ml (ordered but nothing consumed). */
+  toHistoryEdition(
+    edition: { editionId: Id; eventId: Id; year: number; eventDate: string | null; headcount: number | null },
+    lines: { articleId: Id; consumedUnits: number | null; soldOut: boolean }[],
+    articles: ArticleInfo[],
+  ): HistoryEdition;
+  /** Automatic sold-out rule: ordered > 0 and consumed ≥ ordered × units per package. */
+  isSoldOut(orderedPackages: number, unitsPerPackage: number, consumedUnits: number | null): boolean;
 
   // --- invoice/parse.ts ---
   /** "20 x 0,50 l" → package 20 × 500 ml; "0,50 l" → single 500 ml; "Pet 12 x 1,00 l" → package, container pet.

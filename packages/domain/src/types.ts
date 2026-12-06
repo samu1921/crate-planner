@@ -127,8 +127,9 @@ export interface TargetSelection {
   varietyId: Id;
   articleId: Id;
   /**
-   * Share of its category in percent, for a variety without history in the basis. Required when neither
-   * this event nor the reference event has history for the variety and no `manualPackages` is given.
+   * Share of its category in percent, for a variety without history in the basis. When given it wins over the
+   * reference event's share. Required when neither this event nor the reference event has history for the
+   * variety and no `manualPackages` is given.
    */
   initialSharePercent?: number;
   /** Fixed quantity; the engine does not forecast this line (still listed, trace kind `manual`). */

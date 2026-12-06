@@ -1,1 +1,28 @@
-{}
+{
+  "trace": {
+    "base": "{category}: {litres} Basis ({details})",
+    "baseReference": "{category}: {litres} Basis aus der Referenzveranstaltung ({details})",
+    "flooredAtLatest": "auf den neuesten Wert angehoben",
+    "soldOut": "ausverkauft: {years}",
+    "perHead": "pro Kopf gerechnet",
+    "headcount": "{litres} ({percent} % Personen)",
+    "referenceHeadcount": "{litres} ({percent} % Personen gegenüber der Referenzveranstaltung)",
+    "demandFactor": "{litres} ({percent} % Bedarf)",
+    "buffer": "{percent} % Puffer",
+    "share": {
+      "history": "{variety} {percent} %",
+      "reference": "{variety} {percent} % (Anteil der Referenzveranstaltung)",
+      "initial": "{variety} {percent} % (vorgegebener Anteil)",
+      "redistributed": "{variety} {percent} % (inkl. {points} Prozentpunkte entfallener Sorten)"
+    },
+    "scaledForAdded": "(Anteil wegen neuer Sorten gekürzt)",
+    "packages": "{packages} ({packageLabel})",
+    "packagesMinimum": "{packages} ({packageLabel}, Mindestmenge)",
+    "manual": "{variety}: {packages} ({packageLabel}), manuell festgelegt"
+  },
+  "missing": {
+    "noHistory": "Es gibt noch keine abgerechnete Veranstaltung als Grundlage für die Prognose.",
+    "initialShareRequired": "Für {variety} gibt es keine Vergangenheitswerte: Anteil an der Kategorie oder feste Menge angeben.",
+    "categoryDemandUnknown": "Für die Kategorie {category} gibt es keine Vergangenheitswerte: feste Mengen angeben."
+  }
+}

@@ -1,1 +1,28 @@
-{}
+{
+  "trace": {
+    "base": "{category}: {litres} base ({details})",
+    "baseReference": "{category}: {litres} base from the reference event ({details})",
+    "flooredAtLatest": "raised to the latest value",
+    "soldOut": "sold out: {years}",
+    "perHead": "calculated per head",
+    "headcount": "{litres} ({percent} % headcount)",
+    "referenceHeadcount": "{litres} ({percent} % headcount vs. the reference event)",
+    "demandFactor": "{litres} ({percent} % demand)",
+    "buffer": "{percent} % buffer",
+    "share": {
+      "history": "{variety} {percent} %",
+      "reference": "{variety} {percent} % (share of the reference event)",
+      "initial": "{variety} {percent} % (given share)",
+      "redistributed": "{variety} {percent} % (incl. {points} percentage points of dropped varieties)"
+    },
+    "scaledForAdded": "(share reduced for new varieties)",
+    "packages": "{packages} ({packageLabel})",
+    "packagesMinimum": "{packages} ({packageLabel}, minimum quantity)",
+    "manual": "{variety}: {packages} ({packageLabel}), set manually"
+  },
+  "missing": {
+    "noHistory": "There is no settled event yet to base the forecast on.",
+    "initialShareRequired": "There is no history for {variety}: give its share of the category or a fixed quantity.",
+    "categoryDemandUnknown": "There is no history for the category {category}: give fixed quantities."
+  }
+}
