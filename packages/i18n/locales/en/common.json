@@ -1,0 +1,26 @@
+{
+  "appName": "crate-planner",
+  "tagline": "Drink ordering for club events",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "create": "Create",
+  "close": "Close",
+  "back": "Back",
+  "loading": "Loading …",
+  "yes": "Yes",
+  "no": "No",
+  "you": "you",
+  "actions": "Actions",
+  "language": {
+    "label": "Language"
+  },
+  "theme": {
+    "label": "Appearance",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "current": "Appearance: {mode}"
+  }
+}

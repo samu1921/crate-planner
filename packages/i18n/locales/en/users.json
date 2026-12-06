@@ -1,0 +1,16 @@
+{
+  "title": "Users",
+  "username": "Username",
+  "password": "Password",
+  "role": "Role",
+  "locale": "Language",
+  "rolesHint": "Viewers can read, editors can also change data, admins can also manage users and club settings.",
+  "create": "Create user",
+  "created": "User created.",
+  "saved": "Saved.",
+  "deleted": "User deleted.",
+  "resetPassword": "Reset password",
+  "resetPrompt": "New password for {name} (at least 12 characters):",
+  "passwordReset": "Password of {name} reset.",
+  "deleteConfirm": "Really delete user {name}?"
+}

@@ -1,0 +1,26 @@
+{
+  "appName": "crate-planner",
+  "tagline": "Getränkebestellung für Vereinsfeste",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "delete": "Löschen",
+  "edit": "Bearbeiten",
+  "create": "Anlegen",
+  "close": "Schließen",
+  "back": "Zurück",
+  "loading": "Lädt …",
+  "yes": "Ja",
+  "no": "Nein",
+  "you": "Sie",
+  "actions": "Aktionen",
+  "language": {
+    "label": "Sprache"
+  },
+  "theme": {
+    "label": "Darstellung",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "current": "Darstellung: {mode}"
+  }
+}

@@ -219,3 +219,42 @@ creates users (no self-signup) · open dynamic client registration (consent stil
 - **Q4:** no hostname yet; docs use `getraenke.example.org`, code reads `PUBLIC_URL`.
 - **Q5:** no headcounts; seed leaves them empty, "10 % more" = `demandFactor: 1.1`.
 - **Q6:** all defaults as listed.
+
+---
+
+## 7. Runtime contract (Phase 1, shared by server and ops)
+
+**Environment variables read by the server** (`apps/server/src/config.ts`):
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | – (required) | Postgres connection |
+| `HOST` / `PORT` | `0.0.0.0` / `3000` | listen address |
+| `LOG_LEVEL` | `info` | pino level |
+| `PUBLIC_URL` | `http://localhost:3000` | external base URL (OAuth issuer, MCP resource `${PUBLIC_URL}/mcp`, PDF links); no trailing slash |
+| `TRUST_PROXY` | `false` | `true` behind Caddy (client IP for rate limits, `Secure` cookies) |
+| `WEB_DIST` | empty | built SPA directory; empty = not served (dev) |
+| `MIGRATIONS_DIR` | `../drizzle` next to `dist` | Drizzle migrations, applied on startup |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | empty | first admin, created on startup if missing (password ≥ 12 chars); never changed afterwards |
+| `CLUB_NAME` / `CLUB_SHORT_NAME` | `Mein Verein` / `Verein` | club created on startup when the database has none (the admin belongs to it) |
+| `SESSION_TTL_HOURS` | `720` | login session lifetime (30 days, sliding) |
+| `GOTENBERG_URL` | `http://gotenberg:3000` | PDF renderer |
+| `PDF_LINK_TTL_MINUTES` | `60` | lifetime of signed PDF links |
+| `MCP_ALLOWED_ORIGINS` | empty | extra allowed `Origin` values for `/mcp`, comma-separated |
+
+**Compose-only variables** (`.env.example`): `POSTGRES_DB/USER/PASSWORD` (default db/user `crateplanner`), `DB_PORT`
+(default **5433**, bound to 127.0.0.1, because draw-and-play already uses 5432 on the same host), `APP_PORT` (default
+**3100**, bound to 127.0.0.1), `EDGE_NETWORK` (default `edge`), `APP_IMAGE`, `BACKUP_INTERVAL_MINUTES`,
+`BACKUP_KEEP_DAYS`, `BACKUP_DIR`; local override only: `SITE_ADDRESS`, `HTTP_PORT` (8081), `HTTPS_PORT` (8444).
+
+**Services**: compose project `crate-planner`; `db` (postgres:18-alpine), `app`, `gotenberg`
+(`gotenberg/gotenberg:9-chromium`, hardened flags from §1, internal only), `backup`. Networks: `internal` (all) and the
+external `${EDGE_NETWORK}` (`app` only, with the network alias **`crate-planner`** so a shared Caddy can address it as
+`crate-planner:3000` without colliding with draw-and-play's `app`).
+
+**Server build outputs** (`tsup`): `dist/index.js` (server) and `dist/seed.js` (seed CLI: `node dist/seed.js <path|->`,
+`-` = stdin). Migrations in `apps/server/drizzle/`, copied to `/app/drizzle` in the image. Health: `GET /api/health`.
+
+**Root scripts**: `dev`, `build`, `test`, `typecheck`, `seed:local`, `seed:example`, `release`, `release:publish`
+(+ `e2e` in Phase 6). CI runs `npm ci`, `npm run typecheck`, `npm test` (with a Postgres 18 service,
+`TEST_DATABASE_URL`), `npm run build`, `docker build`.

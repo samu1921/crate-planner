@@ -1,0 +1,14 @@
+{
+  "title": "Club",
+  "name": "Club name",
+  "shortName": "Short name",
+  "legalName": "Legal name",
+  "logo": "Logo",
+  "ordererName": "Orderer",
+  "ordererPhone": "Orderer phone",
+  "ordererEmail": "Orderer email",
+  "orderNumberPrefix": "Order number prefix",
+  "standardNote": "Standard note",
+  "timezone": "Time zone",
+  "defaultLocale": "Default language"
+}

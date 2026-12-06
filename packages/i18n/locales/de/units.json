@@ -1,0 +1,5 @@
+{
+  "packages": "{count} Kiste | {count} Kisten",
+  "bottles": "{count} Flasche | {count} Flaschen",
+  "litres": "{value} l"
+}

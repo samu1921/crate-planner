@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/coverage
+.git
+.github
+.claude
+.env
+.env.*
+docs
+*.md
+backups
+e2e/screenshots
+data/seed.local.json

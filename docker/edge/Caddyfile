@@ -1,0 +1,27 @@
+# One site block per app. The upstream names are network aliases on the shared "edge" network.
+
+{$CRATE_PLANNER_SITE} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# Alias set on the app service in crate-planner's docker-compose.yml. Streaming responses (MCP) must not be buffered.
+	reverse_proxy crate-planner:3000 {
+		flush_interval -1
+	}
+}
+
+{$DRAW_AND_PLAY_SITE} {
+	encode zstd gzip
+
+	# draw-and-play's own compose file currently calls its app just "app", which would clash with other stacks on a
+	# shared network. Give the app service an alias on "edge" (for example "draw-and-play") and use it here.
+	# Its own security headers (CSP etc.) come from draw-and-play's docker/Caddyfile and need copying here
+	# when its bundled proxy is replaced by this one.
+	reverse_proxy draw-and-play:3000
+}

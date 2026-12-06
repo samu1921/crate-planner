@@ -1,0 +1,14 @@
+{
+  "title": "Verein",
+  "name": "Name des Vereins",
+  "shortName": "Kurzname",
+  "legalName": "Rechtlicher Name",
+  "logo": "Logo",
+  "ordererName": "Besteller",
+  "ordererPhone": "Telefon des Bestellers",
+  "ordererEmail": "E-Mail des Bestellers",
+  "orderNumberPrefix": "Präfix der Bestellnummer",
+  "standardNote": "Standardhinweis",
+  "timezone": "Zeitzone",
+  "defaultLocale": "Standardsprache"
+}

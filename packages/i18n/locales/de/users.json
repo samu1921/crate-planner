@@ -1,0 +1,16 @@
+{
+  "title": "Benutzer",
+  "username": "Benutzername",
+  "password": "Passwort",
+  "role": "Rolle",
+  "locale": "Sprache",
+  "rolesHint": "Betrachter dürfen lesen, Bearbeiter zusätzlich Daten ändern, Administratoren zusätzlich Benutzer und Vereinseinstellungen verwalten.",
+  "create": "Benutzer anlegen",
+  "created": "Benutzer angelegt.",
+  "saved": "Gespeichert.",
+  "deleted": "Benutzer gelöscht.",
+  "resetPassword": "Passwort zurücksetzen",
+  "resetPrompt": "Neues Passwort für {name} (mindestens 12 Zeichen):",
+  "passwordReset": "Passwort von {name} zurückgesetzt.",
+  "deleteConfirm": "Benutzer {name} wirklich löschen?"
+}

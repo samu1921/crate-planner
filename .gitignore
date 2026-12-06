@@ -8,3 +8,4 @@ coverage/
 data/seed.local.json
 e2e/screenshots/
 backups/
+docker/edge/edge.env

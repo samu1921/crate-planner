@@ -1,0 +1,777 @@
+{
+  "version": 1,
+  "club": {
+    "name": "Musikverein Beispielstadt e.V.",
+    "shortName": "MV Beispielstadt",
+    "legalName": "Musikverein Beispielstadt e.V., Musterstraße 1, 12345 Beispielstadt",
+    "ordererName": "Erika Beispiel",
+    "ordererPhone": "+49 123 4567890",
+    "ordererEmail": "bestellung@example.org",
+    "orderNumberPrefix": "AB",
+    "standardNote": "Ungeöffnete Kisten werden zurückgegeben.",
+    "timezone": "Europe/Berlin",
+    "defaultLocale": "de"
+  },
+  "suppliers": [
+    {
+      "name": "Getränke Muster",
+      "contactPerson": "Hans Muster",
+      "phone": "+49 123 4567891",
+      "email": "info@example.org",
+      "address": "Musterstraße 12\n12345 Beispielstadt"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Bier",
+      "bufferPercent": 25,
+      "sortOrder": 0
+    },
+    {
+      "name": "Cola & Mix",
+      "bufferPercent": 25,
+      "sortOrder": 1
+    },
+    {
+      "name": "Limonade & Schorle",
+      "bufferPercent": 25,
+      "sortOrder": 2
+    },
+    {
+      "name": "Wasser sprudelnd",
+      "bufferPercent": 25,
+      "sortOrder": 3
+    },
+    {
+      "name": "Wasser still",
+      "bufferPercent": 25,
+      "sortOrder": 4
+    },
+    {
+      "name": "Wein",
+      "bufferPercent": 25,
+      "sortOrder": 5
+    },
+    {
+      "name": "Saft",
+      "bufferPercent": 25,
+      "sortOrder": 6
+    }
+  ],
+  "varieties": [
+    {
+      "name": "Export",
+      "category": "Bier",
+      "sortOrder": 0
+    },
+    {
+      "name": "Pils",
+      "category": "Bier",
+      "sortOrder": 1
+    },
+    {
+      "name": "Cola",
+      "category": "Cola & Mix",
+      "sortOrder": 2
+    },
+    {
+      "name": "Cola Zero",
+      "category": "Cola & Mix",
+      "sortOrder": 3
+    },
+    {
+      "name": "Cola Mix",
+      "category": "Cola & Mix",
+      "sortOrder": 4
+    },
+    {
+      "name": "Fanta",
+      "category": "Limonade & Schorle",
+      "sortOrder": 5
+    },
+    {
+      "name": "Apfelschorle",
+      "category": "Limonade & Schorle",
+      "sortOrder": 6
+    },
+    {
+      "name": "Zitronenlimonade",
+      "category": "Limonade & Schorle",
+      "sortOrder": 7
+    },
+    {
+      "name": "Mineralwasser",
+      "category": "Wasser sprudelnd",
+      "sortOrder": 8
+    },
+    {
+      "name": "Stilles Wasser",
+      "category": "Wasser still",
+      "sortOrder": 9
+    },
+    {
+      "name": "Wein rot",
+      "category": "Wein",
+      "sortOrder": 10
+    },
+    {
+      "name": "Wein rosé",
+      "category": "Wein",
+      "sortOrder": 11
+    },
+    {
+      "name": "Wein weiß",
+      "category": "Wein",
+      "sortOrder": 12
+    },
+    {
+      "name": "Orangensaft",
+      "category": "Saft",
+      "sortOrder": 13
+    }
+  ],
+  "articles": [
+    {
+      "supplier": "Getränke Muster",
+      "name": "Wasseralfinger Spezial",
+      "variety": "Export",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "620"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Kaiser Export",
+      "variety": "Export",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "536"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Kaiser Kellerpils",
+      "variety": "Pils",
+      "volumeMl": 330,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "1883"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Wasseralfinger Pils",
+      "variety": "Pils",
+      "volumeMl": 330,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "639"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Glorietta Cola Mix",
+      "variety": "Cola Mix",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "538"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Frucade Cola Mix",
+      "variety": "Cola Mix",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "732"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Coca-Cola",
+      "variety": "Cola",
+      "volumeMl": 330,
+      "unitsPerPackage": 24,
+      "supplierArticleNo": "7020"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Coca-Cola Zero Zucker PET",
+      "variety": "Cola Zero",
+      "volumeMl": 500,
+      "unitsPerPackage": 12,
+      "supplierArticleNo": "745"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Coca-Cola Zero 0,33",
+      "variety": "Cola Zero",
+      "volumeMl": 330,
+      "unitsPerPackage": 24
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Fanta Orange",
+      "variety": "Fanta",
+      "volumeMl": 330,
+      "unitsPerPackage": 24,
+      "supplierArticleNo": "7022"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Glorietta Apfelschorle",
+      "variety": "Apfelschorle",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "540"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Eisvogel Apfelschorle Glas",
+      "variety": "Apfelschorle",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "68005"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Eisvogel Zitronenlimonade Glas",
+      "variety": "Zitronenlimonade",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "67005"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Wildbadquelle Classic",
+      "variety": "Mineralwasser",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "33105"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Krumbach Classic PET",
+      "variety": "Mineralwasser",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "7605"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Naturparkquelle Naturelle PET",
+      "variety": "Stilles Wasser",
+      "volumeMl": 1000,
+      "unitsPerPackage": 12,
+      "supplierArticleNo": "177"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Krumbach Naturelle PET",
+      "variety": "Stilles Wasser",
+      "volumeMl": 500,
+      "unitsPerPackage": 20,
+      "supplierArticleNo": "7405"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Willy Schwarzriesling Samtrot Nordheim",
+      "variety": "Wein rot",
+      "volumeMl": 1000,
+      "unitsPerPackage": 1,
+      "supplierArticleNo": "10126"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Willy Schwarzriesling Weißherbst Nordheim",
+      "variety": "Wein rosé",
+      "volumeMl": 1000,
+      "unitsPerPackage": 1,
+      "supplierArticleNo": "10116"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Stettener Heuchelberg Riesling (Gefako)",
+      "variety": "Wein weiß",
+      "volumeMl": 1000,
+      "unitsPerPackage": 1,
+      "supplierArticleNo": "1021"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Willy Riesling Nordheim Sonntagsberg",
+      "variety": "Wein weiß",
+      "volumeMl": 1000,
+      "unitsPerPackage": 1,
+      "supplierArticleNo": "10111"
+    },
+    {
+      "supplier": "Getränke Muster",
+      "name": "Orangensaft 1,0 l",
+      "variety": "Orangensaft",
+      "volumeMl": 1000,
+      "unitsPerPackage": 6
+    }
+  ],
+  "events": [
+    {
+      "name": "Weihnachtsfeier",
+      "defaultLocation": "Vereinsheim Beispielstadt",
+      "defaultInvoiceRecipient": "Musikverein Beispielstadt e.V.",
+      "defaultContactName": "Max Mustermann",
+      "defaultHandover": "pickup",
+      "defaultSupplier": "Getränke Muster"
+    },
+    {
+      "name": "Herbstkonzert",
+      "defaultLocation": "Gemeindehalle Beispielstadt",
+      "defaultInvoiceRecipient": "Musikverein Beispielstadt e.V.",
+      "defaultContactName": "Max Mustermann",
+      "defaultHandover": "delivery",
+      "defaultSupplier": "Getränke Muster",
+      "referenceEvent": "Weihnachtsfeier"
+    }
+  ],
+  "editions": [
+    {
+      "event": "Weihnachtsfeier",
+      "year": 2024,
+      "supplier": "Getränke Muster",
+      "eventDate": "2024-12-14",
+      "handover": "pickup",
+      "status": "settled",
+      "orderAssumed": false,
+      "lines": [
+        {
+          "article": "620",
+          "packages": 6
+        },
+        {
+          "article": "1883",
+          "packages": 4
+        },
+        {
+          "article": "540",
+          "packages": 2
+        },
+        {
+          "article": "538",
+          "packages": 4
+        },
+        {
+          "article": "67005",
+          "packages": 1
+        },
+        {
+          "article": "33105",
+          "packages": 6
+        },
+        {
+          "article": "177",
+          "packages": 2
+        },
+        {
+          "article": "7022",
+          "packages": 2
+        },
+        {
+          "article": "7020",
+          "packages": 2
+        },
+        {
+          "article": "745",
+          "packages": 1
+        },
+        {
+          "article": "10126",
+          "packages": 6
+        },
+        {
+          "article": "1021",
+          "packages": 12
+        },
+        {
+          "article": "10116",
+          "packages": 6
+        }
+      ],
+      "invoice": {
+        "invoiceNo": "RE-2024-0815",
+        "invoiceDate": "2024-12-16",
+        "total": 194.24,
+        "lines": [
+          {
+            "supplierArticleNo": "620",
+            "description": "Wasseralfinger Spezial",
+            "quantity": 3,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 15.79,
+            "lineTotal": 47.37
+          },
+          {
+            "supplierArticleNo": "1883",
+            "description": "Kaiser Kellerpils",
+            "quantity": 1,
+            "packageHint": "20 x 0,33 l",
+            "unitPrice": 18.49,
+            "lineTotal": 18.49
+          },
+          {
+            "supplierArticleNo": "540",
+            "description": "Glorietta Apfelschorle",
+            "quantity": 1,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 9.98,
+            "lineTotal": 9.98
+          },
+          {
+            "supplierArticleNo": "538",
+            "description": "Glorietta Cola Mix",
+            "quantity": 2,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 8.49,
+            "lineTotal": 16.98
+          },
+          {
+            "supplierArticleNo": "7022",
+            "description": "Fanta Orange",
+            "quantity": 17,
+            "packageHint": "0,33 l",
+            "unitPrice": 0.9,
+            "lineTotal": 15.3
+          },
+          {
+            "supplierArticleNo": "7020",
+            "description": "Coca Cola",
+            "quantity": 12,
+            "packageHint": "0,33 l",
+            "unitPrice": 0.9,
+            "lineTotal": 10.8
+          },
+          {
+            "supplierArticleNo": "745",
+            "description": "Coca Cola Zero Zucker Pet",
+            "quantity": 1,
+            "packageHint": "0,50 l",
+            "unitPrice": 1.25,
+            "lineTotal": 1.25
+          },
+          {
+            "supplierArticleNo": "33105",
+            "description": "Wildbadquelle Classic",
+            "quantity": 2,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 6.99,
+            "lineTotal": 13.98
+          },
+          {
+            "supplierArticleNo": "177",
+            "description": "Naturparkquelle Naturelle Pet",
+            "quantity": 1,
+            "packageHint": "12 x 1,00 l",
+            "unitPrice": 3.99,
+            "lineTotal": 3.99
+          },
+          {
+            "supplierArticleNo": "10116",
+            "description": "Willy Schwarzriesl.Weißherbst Nordheim",
+            "quantity": 2,
+            "packageHint": "1,00 l",
+            "unitPrice": 5.79,
+            "lineTotal": 11.58
+          },
+          {
+            "supplierArticleNo": "10126",
+            "description": "Willy Schwarzriesl.Samtrot · Nordheim",
+            "quantity": 6,
+            "packageHint": "1,00 l",
+            "unitPrice": 5.99,
+            "lineTotal": 35.94
+          },
+          {
+            "supplierArticleNo": "1021",
+            "description": "Stettener Heuchelberg Riesling (Gefako)",
+            "quantity": 2,
+            "packageHint": "1,00 l",
+            "unitPrice": 4.29,
+            "lineTotal": 8.58
+          }
+        ]
+      }
+    },
+    {
+      "event": "Weihnachtsfeier",
+      "year": 2025,
+      "supplier": "Getränke Muster",
+      "eventDate": "2025-12-13",
+      "status": "settled",
+      "orderAssumed": true,
+      "lines": [
+        {
+          "article": "536",
+          "packages": 6,
+          "origin": "assumed"
+        },
+        {
+          "article": "639",
+          "packages": 4,
+          "origin": "assumed"
+        },
+        {
+          "article": "68005",
+          "packages": 2,
+          "origin": "assumed"
+        },
+        {
+          "article": "732",
+          "packages": 4,
+          "origin": "assumed"
+        },
+        {
+          "article": "67005",
+          "packages": 1,
+          "origin": "assumed"
+        },
+        {
+          "article": "7605",
+          "packages": 6,
+          "origin": "assumed"
+        },
+        {
+          "article": "7405",
+          "packages": 2,
+          "origin": "assumed"
+        },
+        {
+          "article": "7022",
+          "packages": 2,
+          "origin": "assumed"
+        },
+        {
+          "article": "7020",
+          "packages": 2,
+          "origin": "assumed"
+        },
+        {
+          "article": "745",
+          "packages": 1,
+          "origin": "assumed"
+        },
+        {
+          "article": "10126",
+          "packages": 6,
+          "origin": "assumed"
+        },
+        {
+          "article": "10111",
+          "packages": 12,
+          "origin": "assumed"
+        },
+        {
+          "article": "10116",
+          "packages": 6,
+          "origin": "assumed"
+        }
+      ],
+      "invoice": {
+        "invoiceNo": "RE-2025-0742",
+        "invoiceDate": "2025-12-15",
+        "total": 232.38,
+        "lines": [
+          {
+            "supplierArticleNo": "10111",
+            "description": "Willy Riesling Nordheim Sonntagsberg",
+            "quantity": 3,
+            "packageHint": "1,00 l",
+            "unitPrice": 5.69,
+            "lineTotal": 17.07
+          },
+          {
+            "supplierArticleNo": "10116",
+            "description": "Willy Schwarzriesl.Weißherbst Nordheim",
+            "quantity": 2,
+            "packageHint": "1,00 l",
+            "unitPrice": 5.79,
+            "lineTotal": 11.58
+          },
+          {
+            "supplierArticleNo": "10126",
+            "description": "Willy Schwarzriesl.Samtrot · Nordheim",
+            "quantity": 3,
+            "packageHint": "1,00 l",
+            "unitPrice": 5.99,
+            "lineTotal": 17.97
+          },
+          {
+            "supplierArticleNo": "7605",
+            "description": "Krumbach Classic Pet",
+            "quantity": 2,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 8.99,
+            "lineTotal": 17.98
+          },
+          {
+            "supplierArticleNo": "7605",
+            "description": "Krumbach Classic Pet",
+            "quantity": 3,
+            "packageHint": "0,50 l",
+            "unitPrice": 0.5,
+            "lineTotal": 1.5
+          },
+          {
+            "supplierArticleNo": "7405",
+            "description": "Krumbach Naturelle Pet",
+            "quantity": 1,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 8.99,
+            "lineTotal": 8.99
+          },
+          {
+            "supplierArticleNo": "7405",
+            "description": "Krumbach Naturelle Pet",
+            "quantity": 1,
+            "packageHint": "0,50 l",
+            "unitPrice": 0.5,
+            "lineTotal": 0.5
+          },
+          {
+            "supplierArticleNo": "7022",
+            "description": "Fanta Orange",
+            "quantity": 18,
+            "packageHint": "0,33 l",
+            "unitPrice": 0.9,
+            "lineTotal": 16.2
+          },
+          {
+            "supplierArticleNo": "7020",
+            "description": "Coca Cola",
+            "quantity": 1,
+            "packageHint": "24 x 0,33 l",
+            "unitPrice": 19.99,
+            "lineTotal": 19.99
+          },
+          {
+            "supplierArticleNo": "732",
+            "description": "Frucade Cola Mix",
+            "quantity": 2,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 10.99,
+            "lineTotal": 21.98
+          },
+          {
+            "supplierArticleNo": "745",
+            "description": "Coca Cola Zero Zucker Pet",
+            "quantity": 1,
+            "packageHint": "12 x 0,50 l",
+            "unitPrice": 13.99,
+            "lineTotal": 13.99
+          },
+          {
+            "supplierArticleNo": "536",
+            "description": "Kaiser Export",
+            "quantity": 2,
+            "packageHint": "20 x 0,50 l",
+            "unitPrice": 18.49,
+            "lineTotal": 36.98
+          },
+          {
+            "supplierArticleNo": "536",
+            "description": "Kaiser Export",
+            "quantity": 17,
+            "packageHint": "0,50 l",
+            "unitPrice": 1.0,
+            "lineTotal": 17.0
+          },
+          {
+            "supplierArticleNo": "639",
+            "description": "Wasseralfinger Pils",
+            "quantity": 22,
+            "packageHint": "0,33 l",
+            "unitPrice": 0.75,
+            "lineTotal": 16.5
+          },
+          {
+            "supplierArticleNo": "68005",
+            "description": "Eisvogel Apfelschorle Glas",
+            "quantity": 19,
+            "packageHint": "0,50 l",
+            "unitPrice": 0.65,
+            "lineTotal": 12.35
+          },
+          {
+            "supplierArticleNo": "67005",
+            "description": "Eisvogel Zitronenlimonade Glas",
+            "quantity": 4,
+            "packageHint": "0,50 l",
+            "unitPrice": 0.45,
+            "lineTotal": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "event": "Herbstkonzert",
+      "year": 2026,
+      "supplier": "Getränke Muster",
+      "eventDate": "2026-11-14",
+      "handoverAt": "2026-11-13T17:00",
+      "returnAt": "2026-11-15T10:00",
+      "location": "Gemeindehalle Beispielstadt",
+      "status": "delivered",
+      "orderNumber": "AB-20261101",
+      "orderDate": "2026-11-01",
+      "orderAssumed": false,
+      "lines": [
+        {
+          "article": "536",
+          "packages": 12
+        },
+        {
+          "article": "1883",
+          "packages": 10
+        },
+        {
+          "article": "68005",
+          "packages": 3
+        },
+        {
+          "article": "732",
+          "packages": 6
+        },
+        {
+          "article": "67005",
+          "packages": 2
+        },
+        {
+          "article": "7605",
+          "packages": 8
+        },
+        {
+          "article": "7405",
+          "packages": 2
+        },
+        {
+          "article": "7022",
+          "packages": 2
+        },
+        {
+          "article": "7020",
+          "packages": 3
+        },
+        {
+          "article": "Coca-Cola Zero 0,33",
+          "packages": 2
+        },
+        {
+          "article": "Orangensaft 1,0 l",
+          "packages": 1
+        },
+        {
+          "article": "10126",
+          "packages": 6
+        },
+        {
+          "article": "10111",
+          "packages": 12
+        },
+        {
+          "article": "10116",
+          "packages": 6
+        }
+      ]
+    }
+  ]
+}

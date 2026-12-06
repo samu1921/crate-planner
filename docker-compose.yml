@@ -1,0 +1,115 @@
+name: crate-planner
+
+# Needs the external network "edge" (docker network create edge), which a shared reverse proxy uses to reach the app.
+# Without a shared proxy, add docker-compose.local.yml (it replaces the external network and brings its own Caddy).
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-crateplanner}
+      POSTGRES_USER: ${POSTGRES_USER:-crateplanner}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql
+    # Reachable from the host only (for `npm run dev` and backups), never from outside.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    # Built locally by default; set APP_IMAGE to use a released image instead (docs/deploy.md).
+    image: ${APP_IMAGE:-crate-planner-app:latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-crateplanner}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-crateplanner}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      # The app always sits behind a reverse proxy (shared edge Caddy or the local one).
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-720}
+      # First admin and club, created on startup if missing
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CLUB_NAME: ${CLUB_NAME:-Mein Verein}
+      CLUB_SHORT_NAME: ${CLUB_SHORT_NAME:-Verein}
+      GOTENBERG_URL: ${GOTENBERG_URL:-http://gotenberg:3000}
+      PDF_LINK_TTL_MINUTES: ${PDF_LINK_TTL_MINUTES:-60}
+      MCP_ALLOWED_ORIGINS: ${MCP_ALLOWED_ORIGINS:-}
+    # Loopback only, e.g. for a reverse proxy on the host or a quick look without a proxy.
+    ports:
+      - "127.0.0.1:${APP_PORT:-3100}:3000"
+    networks:
+      internal:
+      edge:
+        # A shared proxy addresses this app as crate-planner:3000; the plain service name "app" would
+        # collide with other stacks on the same network.
+        aliases:
+          - crate-planner
+    depends_on:
+      db:
+        condition: service_healthy
+      # Only started, not healthy: the app runs without Gotenberg and just cannot render PDFs meanwhile.
+      gotenberg:
+        condition: service_started
+
+  # Renders the order PDF. Internal network only, no published ports.
+  gotenberg:
+    image: gotenberg/gotenberg:9.12.0-chromium
+    restart: unless-stopped
+    # The app sends its own HTML and assets as files, so Chromium needs no outbound access at all.
+    command:
+      - gotenberg
+      - --chromium-disable-javascript=true
+      - --chromium-deny-private-ips=true
+      - --api-disable-download-from=true
+      - --webhook-disable=true
+      - --api-timeout=30s
+    networks:
+      - internal
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # Dumps the database every BACKUP_INTERVAL_MINUTES into BACKUP_DIR on the host.
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    command: ["sh", "/usr/local/bin/backup.sh"]
+    environment:
+      PGHOST: db
+      PGDATABASE: ${POSTGRES_DB:-crateplanner}
+      PGUSER: ${POSTGRES_USER:-crateplanner}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_INTERVAL_MINUTES: ${BACKUP_INTERVAL_MINUTES:-60}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./docker/backup.sh:/usr/local/bin/backup.sh:ro
+      - ${BACKUP_DIR:-./backups}:/backups
+    networks:
+      - internal
+    depends_on:
+      db:
+        condition: service_healthy
+
+networks:
+  internal:
+  # Created once by hand and shared with the reverse proxy (and other apps) on this host.
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:-edge}
+
+volumes:
+  db-data:

@@ -1,0 +1,15 @@
+{
+  "title": "Konto",
+  "signedInAs": "Angemeldet als {username}",
+  "language": "Sprache",
+  "languageHint": "Gilt für die Oberfläche und für Zusammenfassungen, die Claude für Sie erstellt.",
+  "languageSaved": "Sprache gespeichert.",
+  "password": "Passwort ändern",
+  "current": "Aktuelles Passwort",
+  "next": "Neues Passwort",
+  "repeat": "Neues Passwort wiederholen",
+  "save": "Passwort ändern",
+  "changed": "Passwort geändert. Andere Geräte wurden abgemeldet.",
+  "mismatch": "Die beiden neuen Passwörter stimmen nicht überein.",
+  "hint": "Mindestens 12 Zeichen. Beim Ändern werden alle anderen Anmeldungen beendet."
+}

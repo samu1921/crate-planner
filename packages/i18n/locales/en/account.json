@@ -1,0 +1,15 @@
+{
+  "title": "Account",
+  "signedInAs": "Signed in as {username}",
+  "language": "Language",
+  "languageHint": "Applies to the interface and to summaries Claude writes for you.",
+  "languageSaved": "Language saved.",
+  "password": "Change password",
+  "current": "Current password",
+  "next": "New password",
+  "repeat": "Repeat new password",
+  "save": "Change password",
+  "changed": "Password changed. Other devices were signed out.",
+  "mismatch": "The two new passwords do not match.",
+  "hint": "At least 12 characters. Changing it signs out all other sessions."
+}

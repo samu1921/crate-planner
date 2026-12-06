@@ -1,0 +1,9 @@
+{
+  "label": "Main navigation",
+  "dashboard": "Overview",
+  "users": "Users",
+  "club": "Club",
+  "account": "Account",
+  "login": "Sign in",
+  "logout": "Sign out"
+}

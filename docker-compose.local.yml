@@ -1,0 +1,32 @@
+# Standalone / local use without a shared edge proxy:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+#
+# Replaces the external "edge" network of the base file with a project-local one and adds its own Caddy.
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-8081}:80"
+      - "${HTTPS_PORT:-8444}:443"
+      - "${HTTPS_PORT:-8444}:443/udp"
+    volumes:
+      - ./docker/Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - edge
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  # !override drops the base file's external/name settings instead of merging into them.
+  edge: !override {}
+
+volumes:
+  caddy-data:
+  caddy-config:

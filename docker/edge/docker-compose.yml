@@ -1,0 +1,33 @@
+# Example shared edge proxy: one Caddy on ports 80/443 that serves several apps on this host.
+# Create the network once, then start the stack:
+#   docker network create edge
+#   docker compose --env-file edge.env up -d      (see README.md)
+name: edge
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      CRATE_PLANNER_SITE: ${CRATE_PLANNER_SITE:?set CRATE_PLANNER_SITE, e.g. getraenke.example.org}
+      DRAW_AND_PLAY_SITE: ${DRAW_AND_PLAY_SITE:?set DRAW_AND_PLAY_SITE, e.g. turnier.example.org}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - edge
+
+networks:
+  edge:
+    # Shared with the app stacks, which join it as external networks.
+    external: true
+    name: ${EDGE_NETWORK:-edge}
+
+volumes:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,35 @@
+{
+  "name": "crate-planner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drink ordering for recurring club events: forecast from past invoices, order PDF, Claude connector",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@crate-planner/server & npm run dev --workspace=@crate-planner/web & wait",
+    "build": "npm run build --workspace=@crate-planner/web && npm run build --workspace=@crate-planner/server",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "seed:local": "npm run seed --workspace=@crate-planner/server -- ../../data/seed.local.json",
+    "seed:example": "npm run seed --workspace=@crate-planner/server -- ../../data/seed.example.json",
+    "release": "bash scripts/release.sh prepare",
+    "release:publish": "bash scripts/release.sh publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
+}

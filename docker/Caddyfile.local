@@ -1,0 +1,14 @@
+# SITE_ADDRESS = ":80" (local, plain HTTP) or a domain (automatic HTTPS via Let's Encrypt)
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# Browsers only honour this over HTTPS, i.e. with a real domain in SITE_ADDRESS
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}

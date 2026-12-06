@@ -1,0 +1,22 @@
+{
+  "name": "@crate-planner/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "description": "Shared de/en message catalogs, formatter and number/date formats for web, PDF and MCP.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run && node scripts/check.mjs",
+    "check": "node scripts/check.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@crate-planner/domain": "*"
+  },
+  "devDependencies": {
+    "@vue/compiler-sfc": "^3.5.47"
+  }
+}
