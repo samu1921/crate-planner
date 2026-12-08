@@ -2,16 +2,16 @@ import { useI18n } from 'vue-i18n';
 import { useConfirm } from '../../composables/useConfirm.js';
 import { useNotify } from '../../composables/useNotify.js';
 import { ApiError } from '../../lib/http.js';
-import { useToastsStore } from '../../stores/toasts.js';
+import { useToastsStore, type ToastParams } from '../../stores/toasts.js';
 
 export interface RemoveOptions {
   /** Already translated question and consequences */
   title: string;
   message?: string;
-  /** Translated text for the toast on success */
-  success: string;
-  /** Translated explanation shown instead of the generic message when the server answers `inUse` */
-  inUse?: string;
+  /** i18n key (and parameters) of the toast on success; translated when shown */
+  success: { key: string; params?: ToastParams };
+  /** i18n key of the explanation shown instead of the generic message when the server answers `inUse` */
+  inUse?: { key: string; params?: ToastParams };
   action: () => Promise<unknown>;
 }
 
@@ -27,10 +27,10 @@ export function useRemove() {
     if (!confirmed) return false;
     try {
       await options.action();
-      notify.success(options.success);
+      notify.success(options.success.key, options.success.params);
       return true;
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'inUse' && options.inUse) toasts.error(options.inUse);
+      if (e instanceof ApiError && e.code === 'inUse' && options.inUse) toasts.error(options.inUse.key, options.inUse.params);
       else notify.error(e);
       return false;
     }

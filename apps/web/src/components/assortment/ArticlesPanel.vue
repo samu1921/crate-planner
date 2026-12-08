@@ -69,8 +69,8 @@ const removeArticle = (article: Article) =>
   remove({
     title: t('assortment.articles.deleteTitle', { name: article.name }),
     message: t('assortment.articles.deleteMessage'),
-    success: t('assortment.articles.deleted', { name: article.name }),
-    inUse: t('assortment.articles.inUse', { name: article.name }),
+    success: { key: 'assortment.articles.deleted', params: { name: article.name } },
+    inUse: { key: 'assortment.articles.inUse', params: { name: article.name } },
     action: () => store.run(() => assortmentApi.deleteArticle(article.id)),
   });
 </script>

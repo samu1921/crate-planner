@@ -83,7 +83,7 @@ async function submit() {
       })),
     });
     emit('dirty', false);
-    notify.success(t('invoice.entry.recorded'));
+    notify.success('invoice.entry.recorded');
     emit('recorded', invoice);
   } catch (e) {
     error.value = notify.message(e);

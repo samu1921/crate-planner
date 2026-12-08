@@ -78,7 +78,7 @@ async function submit() {
   };
   try {
     await store.run(() => (props.variety ? assortmentApi.updateVariety(props.variety.id, input) : assortmentApi.createVariety(input)));
-    notify.success(t(props.variety ? 'assortment.varieties.updated' : 'assortment.varieties.created', { name: input.name }));
+    notify.success(props.variety ? 'assortment.varieties.updated' : 'assortment.varieties.created', { name: input.name });
     open.value = false;
   } catch (e) {
     server.error.value = e;

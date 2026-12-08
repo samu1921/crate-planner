@@ -110,7 +110,10 @@ describe.skipIf(!databaseAvailable)('MCP: transport, authentication and tool sur
       expect(tools).toHaveLength(18);
       expect(tools.some((t) => /delete|remove/i.test(t.name))).toBe(false);
       for (const tool of tools) {
-        expect(tool.annotations, tool.name).toMatchObject({ destructiveHint: false, readOnlyHint: TOOLS[tool.name as ToolName].scope === SCOPES.read });
+        expect(tool.annotations, tool.name).toMatchObject({
+          destructiveHint: tool.name === 'set_order_lines' || tool.name === 'record_invoice',
+          readOnlyHint: TOOLS[tool.name as ToolName].scope === SCOPES.read,
+        });
       }
     });
 

@@ -96,7 +96,7 @@ async function apply() {
   try {
     await forecasts.applyForecast(shown.value.forecastId, { overwriteManual: overwriteManual.value, keepOthers: keepOthers.value });
     if (run.value) run.value.applied = true;
-    notify.success(t('forecast.apply.done'));
+    notify.success('forecast.apply.done');
     emit('applied');
   } catch (e) {
     if (e instanceof ApiError && e.code === 'forecastStale') staleOnApply.value = true;

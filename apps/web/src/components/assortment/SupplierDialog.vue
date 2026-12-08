@@ -57,7 +57,7 @@ async function submit() {
   };
   try {
     await store.run(() => (props.supplier ? assortmentApi.updateSupplier(props.supplier.id, input) : assortmentApi.createSupplier(input)));
-    notify.success(t(props.supplier ? 'assortment.suppliers.updated' : 'assortment.suppliers.created', { name: input.name }));
+    notify.success(props.supplier ? 'assortment.suppliers.updated' : 'assortment.suppliers.created', { name: input.name });
     open.value = false;
   } catch (e) {
     server.error.value = e;

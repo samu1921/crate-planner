@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, gt } from 'drizzle-orm';
 import { z } from 'zod';
 import { LOCALES } from '@crate-planner/domain';
 import { requireActor, requireRole } from '../auth/context.js';
@@ -32,8 +32,14 @@ export const pdfRoutes: RouteModule = async (app, { db, gotenbergUrl }) => {
   app.get<{ Params: { token: string } }>('/api/documents/:token', async (request, reply) => {
     const parsed = token.safeParse(request.params.token);
     if (!parsed.success) throw new ApiError(404, 'linkExpired');
-    await purgeExpiredDocuments(db);
-    const [document] = await db.select().from(renderedDocuments).where(eq(renderedDocuments.id, hashToken(parsed.data))).limit(1);
+    const now = new Date();
+    await purgeExpiredDocuments(db, now);
+    // Expiry is checked here as well: the purge only keeps the table small and must not be what makes a link expire
+    const [document] = await db
+      .select()
+      .from(renderedDocuments)
+      .where(and(eq(renderedDocuments.id, hashToken(parsed.data)), gt(renderedDocuments.expiresAt, now)))
+      .limit(1);
     if (!document) throw new ApiError(404, 'linkExpired');
     return reply
       .header('Content-Type', 'application/pdf')

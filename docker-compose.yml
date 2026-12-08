@@ -32,7 +32,7 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-crateplanner}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-crateplanner}
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3100}
       # The app always sits behind a reverse proxy (shared edge Caddy or the local one).
       TRUST_PROXY: ${TRUST_PROXY:-true}
       SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-720}

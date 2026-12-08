@@ -50,7 +50,7 @@ async function submit() {
   const input = { name: form.name.trim(), bufferPercent: form.bufferPercent! };
   try {
     await store.run(() => (props.category ? assortmentApi.updateCategory(props.category.id, input) : assortmentApi.createCategory(input)));
-    notify.success(t(props.category ? 'assortment.categories.updated' : 'assortment.categories.created', { name: input.name }));
+    notify.success(props.category ? 'assortment.categories.updated' : 'assortment.categories.created', { name: input.name });
     open.value = false;
   } catch (e) {
     server.error.value = e;

@@ -30,4 +30,11 @@ describe.skipIf(!databaseAvailable)('bootstrap', () => {
     expect(boss).toMatchObject({ clubId: setup.club.id, role: 'admin' });
     await expect(ensureAdmin(setup.db, setup.club.id, 'weak', 'short')).rejects.toThrow(/at least 12/);
   });
+
+  it('needs no password for an existing admin and reports a missing one for a new username', async () => {
+    await ensureAdmin(setup.db, setup.club.id, 'boss', 'a long enough password');
+    expect(await ensureAdmin(setup.db, setup.club.id, 'boss', undefined)).toBe('exists');
+    expect(await ensureAdmin(setup.db, setup.club.id, 'newcomer', undefined)).toBe('passwordMissing');
+    expect(await setup.db.select().from(users).where(eq(users.username, 'newcomer'))).toHaveLength(0);
+  });
 });

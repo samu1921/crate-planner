@@ -24,10 +24,11 @@ export async function ensureAdmin(
   clubId: string,
   username: string | undefined,
   password: string | undefined,
-): Promise<'created' | 'exists' | 'skipped'> {
-  if (!username || !password) return 'skipped';
+): Promise<'created' | 'exists' | 'skipped' | 'passwordMissing'> {
+  if (!username) return 'skipped';
   const [existing] = await db.select({ id: users.id }).from(users).where(eq(users.username, username)).limit(1);
   if (existing) return 'exists';
+  if (!password) return 'passwordMissing';
   if (password.length < MIN_PASSWORD_LENGTH) throw new Error(`ADMIN_PASSWORD must be at least ${MIN_PASSWORD_LENGTH} characters long.`);
   await db.insert(users).values({ clubId, username, passwordHash: await hashPassword(password), role: 'admin' });
   return 'created';

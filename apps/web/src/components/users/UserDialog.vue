@@ -63,10 +63,10 @@ async function submit() {
   try {
     if (props.user) {
       await usersApi.updateUser(props.user.id, { role: form.role, locale: form.locale });
-      notify.success(t('users.saved', { name: props.user.username }));
+      notify.success('users.saved', { name: props.user.username });
     } else {
       await usersApi.createUser({ username: form.username.trim(), password: form.password, role: form.role, locale: form.locale });
-      notify.success(t('users.created', { name: form.username.trim() }));
+      notify.success('users.created', { name: form.username.trim() });
     }
     open.value = false;
     emit('saved');

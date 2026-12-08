@@ -76,7 +76,7 @@ async function saveMappings() {
     drafts.value = {};
     editing.value = [];
     force.value = false;
-    notify.success(t('invoice.mapping.saved'));
+    notify.success('invoice.mapping.saved');
     emit('update:invoice', result);
     // New articles belong to the assortment now
     void assortment.refresh().catch(() => undefined);
@@ -102,7 +102,7 @@ async function apply() {
   applyError.value = null;
   try {
     const result = await invoices.applyInvoice(props.invoice.invoiceId, force.value);
-    notify.success(t('invoice.apply.done'));
+    notify.success('invoice.apply.done');
     emit('applied', result);
   } catch (e) {
     applyError.value = notify.message(e);

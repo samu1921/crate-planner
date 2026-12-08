@@ -13,6 +13,8 @@ import UiTabs from '../src/components/ui/UiTabs.vue';
 import UiToastHost from '../src/components/ui/UiToastHost.vue';
 import UiDateTimeInput from '../src/components/ui/UiDateTimeInput.vue';
 import { useConfirm } from '../src/composables/useConfirm.js';
+import { setLocale } from '../src/i18n.js';
+import { ApiError } from '../src/lib/http.js';
 import { useToastsStore } from '../src/stores/toasts.js';
 import { RouterView } from 'vue-router';
 import { stubApi } from './edition.fixtures.js';
@@ -187,19 +189,19 @@ describe('toasts', () => {
     vi.useFakeTimers();
     const { wrapper, pinia } = await mountWithApp(UiToastHost);
     const toasts = useToastsStore(pinia);
-    toasts.success('Gespeichert');
+    toasts.success('club.saved');
     await nextTick();
-    expect(wrapper.text()).toContain('Gespeichert');
+    expect(wrapper.text()).toContain('Vereinseinstellungen gespeichert.');
     expect(wrapper.find('[role="status"]').exists()).toBe(true);
     vi.advanceTimersByTime(4001);
     await nextTick();
-    expect(wrapper.text()).not.toContain('Gespeichert');
+    expect(wrapper.text()).not.toContain('Vereinseinstellungen gespeichert.');
   });
 
   it('announces errors as alerts, keeps them longer and lets the user dismiss them', async () => {
     vi.useFakeTimers();
     const { wrapper, pinia } = await mountWithApp(UiToastHost);
-    useToastsStore(pinia).error('Keine Verbindung zum Server.');
+    useToastsStore(pinia).error('errors.offline');
     await nextTick();
     expect(wrapper.find('[role="alert"]').text()).toContain('Keine Verbindung');
     vi.advanceTimersByTime(5000);
@@ -209,11 +211,28 @@ describe('toasts', () => {
     expect(wrapper.find('[role="alert"]').exists()).toBe(false);
   });
 
+  it('translates again when the language changes, also for server errors and nested labels', async () => {
+    const { wrapper, pinia } = await mountWithApp(UiToastHost, { locale: 'de' });
+    const toasts = useToastsStore(pinia);
+    toasts.success('edition.status.changed', { status: { key: 'enums.editionStatus.ordered' } });
+    toasts.failure(new ApiError(409, 'versionConflict'));
+    await nextTick();
+    const german = wrapper.findAll('.toast .text').map((node) => node.text());
+    setLocale('en');
+    await nextTick();
+    const english = wrapper.findAll('.toast .text').map((node) => node.text());
+    expect(english).toHaveLength(2);
+    expect(english[0]).not.toBe(german[0]);
+    expect(english[1]).not.toBe(german[1]);
+    expect(english[0]).toContain('Ordered');
+    toasts.clear();
+  });
+
   it('does not stack the same message twice', async () => {
     const { pinia } = await mountWithApp(UiToastHost);
     const toasts = useToastsStore(pinia);
-    toasts.error('x');
-    toasts.error('x');
+    toasts.error('errors.offline');
+    toasts.error('errors.offline');
     expect(toasts.items).toHaveLength(1);
     toasts.clear();
   });

@@ -58,15 +58,20 @@ describe('loadConfig', () => {
   it('reports every problem at once with the variable name', () => {
     let error: unknown;
     try {
-      loadConfig({ PORT: 'abc', PUBLIC_URL: 'ftp://x', TRUST_PROXY: 'yes', LOG_LEVEL: 'loud', ADMIN_USERNAME: 'admin', SESSION_TTL_HOURS: '0' });
+      loadConfig({ PORT: 'abc', PUBLIC_URL: 'ftp://x', TRUST_PROXY: 'yes', LOG_LEVEL: 'loud', ADMIN_PASSWORD: 'long enough password', SESSION_TTL_HOURS: '0' });
     } catch (e) {
       error = e;
     }
     expect(error).toBeInstanceOf(ConfigError);
     const { problems } = error as ConfigError;
-    for (const name of ['DATABASE_URL', 'PORT', 'PUBLIC_URL', 'TRUST_PROXY', 'LOG_LEVEL', 'ADMIN_USERNAME and ADMIN_PASSWORD', 'SESSION_TTL_HOURS']) {
+    for (const name of ['DATABASE_URL', 'PORT', 'PUBLIC_URL', 'TRUST_PROXY', 'LOG_LEVEL', 'ADMIN_PASSWORD requires ADMIN_USERNAME', 'SESSION_TTL_HOURS']) {
       expect(problems.some((p) => p.includes(name)), name).toBe(true);
     }
+  });
+
+  it('accepts an admin username without a password but not a password without a username', () => {
+    expect(loadConfig({ ...base, ADMIN_USERNAME: 'admin' })).toMatchObject({ adminUsername: 'admin', adminPassword: undefined });
+    expect(() => loadConfig({ ...base, ADMIN_PASSWORD: 'long enough password' })).toThrow(/requires ADMIN_USERNAME/);
   });
 
   it('rejects a short admin password', () => {

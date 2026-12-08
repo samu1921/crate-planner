@@ -44,6 +44,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Both deployment variants must at least parse (interpolation, merge of the override file)
+      - name: Validate the compose files
+        env:
+          POSTGRES_PASSWORD: ci-only-password
+        run: |
+          docker compose -f docker-compose.yml config -q
+          docker compose -f docker-compose.yml -f docker-compose.local.yml config -q
 
   docker:
     name: Docker image
@@ -60,36 +67,43 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  # Phase 6: Playwright walkthrough against the compose stack, like draw-and-play.
-  # e2e:
-  #   name: End-to-end walkthrough
-  #   runs-on: ubuntu-24.04
-  #   timeout-minutes: 20
-  #   env:
-  #     COMPOSE_PROJECT_NAME: crate-planner-ci
-  #     POSTGRES_PASSWORD: ci-only-password
-  #     ADMIN_USERNAME: admin
-  #     ADMIN_PASSWORD: ci-admin-password
-  #     BACKUP_DIR: /tmp/crate-planner-backups
-  #     EDGE_NETWORK: edge
-  #   steps:
-  #     - uses: actions/checkout@v7
-  #     - uses: actions/setup-node@v7
-  #       with:
-  #         node-version: 22
-  #         cache: npm
-  #     - run: npm ci
-  #     - run: docker network create edge
-  #     - name: Start the stack
-  #       run: docker compose up -d --build --wait --wait-timeout 180 db gotenberg app
-  #     - run: npm run e2e
-  #     - name: Logs
-  #       if: failure()
-  #       run: docker compose logs app gotenberg
-  #     - uses: actions/upload-artifact@v7
-  #       if: always()
-  #       with:
-  #         name: e2e-screenshots
-  #         path: e2e/screenshots/
-  #         if-no-files-found: ignore
-  #         retention-days: 7
+  # Playwright walkthrough against the compose stack, seeded with the anonymised example data. The script itself
+  # runs in the Playwright Docker image (npm run e2e), so no browser is installed on the runner.
+  e2e:
+    name: End-to-end walkthrough
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROJECT_NAME: crate-planner-ci
+      POSTGRES_PASSWORD: ci-only-password
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: ci-admin-password
+      BACKUP_DIR: /tmp/crate-planner-backups
+      EDGE_NETWORK: edge
+      APP_PORT: 3100
+      PUBLIC_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: docker network create edge
+      - name: Start the stack
+        run: docker compose up -d --build --wait --wait-timeout 180 db gotenberg app
+      - name: Seed the example data
+        run: docker compose exec -T app node dist/seed.js - < data/seed.example.json
+      - run: npm run e2e
+        env:
+          BASE: http://localhost:3100
+      - name: Logs
+        if: failure()
+        run: docker compose logs app gotenberg
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: e2e/screenshots/
+          if-no-files-found: ignore
+          retention-days: 7

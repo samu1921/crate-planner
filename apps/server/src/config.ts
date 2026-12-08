@@ -76,7 +76,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
 
   const adminUsername = get('ADMIN_USERNAME');
   const adminPassword = env.ADMIN_PASSWORD || undefined;
-  if (Boolean(adminUsername) !== Boolean(adminPassword)) problems.push('ADMIN_USERNAME and ADMIN_PASSWORD must be set together');
+  // A username alone is fine (the account may exist already); a password without a username has no account to belong to
+  if (adminPassword && !adminUsername) problems.push('ADMIN_PASSWORD requires ADMIN_USERNAME');
   if (adminPassword && adminPassword.length < MIN_PASSWORD_LENGTH) problems.push(`ADMIN_PASSWORD must be at least ${MIN_PASSWORD_LENGTH} characters long`);
 
   const mcpAllowedOrigins = (get('MCP_ALLOWED_ORIGINS') ?? '')

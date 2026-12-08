@@ -30,7 +30,7 @@ async function changeLocale(value: string) {
   try {
     await auth.changeLocale(value as Locale);
     // Spoken in the language just chosen
-    notify.success(t('account.languageSaved'));
+    notify.success('account.languageSaved');
   } catch (e) {
     notify.error(e);
   } finally {
@@ -58,7 +58,7 @@ async function changePassword() {
     await authApi.changePassword(form.current, form.next);
     Object.assign(form, { current: '', next: '', repeat: '' });
     submitted.value = false;
-    notify.success(t('account.changed'));
+    notify.success('account.changed');
   } catch (e) {
     server.error.value = e;
   } finally {

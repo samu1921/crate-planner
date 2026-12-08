@@ -56,7 +56,7 @@ async function removeUser(user: UserAccount) {
   const done = await remove({
     title: t('users.deleteTitle', { name: user.username }),
     message: t('users.deleteMessage'),
-    success: t('users.deleted', { name: user.username }),
+    success: { key: 'users.deleted', params: { name: user.username } },
     action: () => usersApi.deleteUser(user.id),
   });
   // Also after a failure: another admin may have changed the list meanwhile

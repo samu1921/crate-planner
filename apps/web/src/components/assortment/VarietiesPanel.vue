@@ -68,8 +68,8 @@ const removeVariety = (variety: Variety) =>
   remove({
     title: t('assortment.varieties.deleteTitle', { name: variety.name }),
     message: t('assortment.varieties.deleteMessage'),
-    success: t('assortment.varieties.deleted', { name: variety.name }),
-    inUse: t('assortment.varieties.inUse', { name: variety.name }),
+    success: { key: 'assortment.varieties.deleted', params: { name: variety.name } },
+    inUse: { key: 'assortment.varieties.inUse', params: { name: variety.name } },
     action: () => store.run(() => assortmentApi.deleteVariety(variety.id)),
   });
 </script>

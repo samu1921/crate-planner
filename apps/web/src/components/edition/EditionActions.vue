@@ -46,7 +46,7 @@ async function advance() {
   changing.value = true;
   try {
     await editions.updateEdition(props.edition.editionId, { expectedVersion: props.edition.version, status });
-    notify.success(t('edition.status.changed', { status: t(`enums.editionStatus.${status}`) }));
+    notify.success('edition.status.changed', { status: { key: `enums.editionStatus.${status}` } });
     emit('changed');
   } catch (e) {
     notify.error(e);

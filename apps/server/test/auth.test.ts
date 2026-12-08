@@ -2,7 +2,7 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SESSION_COOKIE } from '../src/auth/sessions.js';
 import { sessions, users } from '../src/db/schema.js';
-import { ADMIN, client, closeTestDatabase, databaseAvailable, setupTestApp, signedInUser, type TestApp } from './setup.js';
+import { ADMIN, adminSession, client, closeTestDatabase, databaseAvailable, setupTestApp, signedInUser, type TestApp } from './setup.js';
 
 describe.skipIf(!databaseAvailable)('auth', () => {
   let app: TestApp;
@@ -86,8 +86,9 @@ describe.skipIf(!databaseAvailable)('auth', () => {
 
 describe.skipIf(!databaseAvailable)('login rate limit', () => {
   let app: TestApp;
+  let db: Awaited<ReturnType<typeof setupTestApp>>['db'];
   beforeAll(async () => {
-    ({ app } = await setupTestApp());
+    ({ app, db } = await setupTestApp());
   });
   afterAll(async () => {
     await app.close();
@@ -100,5 +101,31 @@ describe.skipIf(!databaseAvailable)('login rate limit', () => {
     const blocked = await attempt();
     expect(blocked.statusCode).toBe(429);
     expect(blocked.json()).toEqual({ error: 'tooManyRequests' });
+  });
+
+  it('limits password changes the same way: 10 wrong current passwords per window, then 429', async () => {
+    const admin = await adminSession(db);
+    const attempt = () => client(app, admin.token)('POST', '/api/auth/password', { current: 'not the password', next: 'another long password' });
+    for (let i = 0; i < 10; i++) expect((await attempt()).statusCode).toBe(401);
+    const blocked = await attempt();
+    expect(blocked.statusCode).toBe(429);
+    expect(blocked.json()).toEqual({ error: 'tooManyRequests' });
+  });
+});
+
+describe.skipIf(!databaseAvailable)('session cookie behind https', () => {
+  let app: TestApp;
+  beforeAll(async () => {
+    ({ app } = await setupTestApp({ publicUrl: 'https://orders.example' }));
+  });
+  afterAll(async () => {
+    await app.close();
+    await closeTestDatabase();
+  });
+
+  it('is Secure when PUBLIC_URL is https, regardless of trustProxy', async () => {
+    const response = await client(app)('POST', '/api/auth/login', { username: ADMIN.username, password: ADMIN.password });
+    expect(response.statusCode).toBe(200);
+    expect(response.cookies.find((c) => c.name === SESSION_COOKIE)).toMatchObject({ httpOnly: true, secure: true });
   });
 });

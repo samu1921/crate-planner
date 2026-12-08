@@ -10,7 +10,8 @@
  * - Errors: `isError: true`, text `"<code>: <what went wrong>. <what to do next>"`; `code` matches the REST
  *   error codes (docs/plan/api-contract.md).
  * - Every tool declares `title`, `readOnlyHint` and `destructiveHint` (required by Claude connector review).
- *   Nothing is deleted through MCP in v1, so `destructiveHint` is false everywhere; overwriting tools set
+ *   No tool deletes entities in v1, but `set_order_lines` can drop order lines and `record_invoice` replaces a stored
+ *   invoice, so those two set `destructiveHint: true`; every other tool is false. Overwriting tools set
  *   `idempotentHint` where repeating the call yields the same state.
  * - Scope `club:read` tools are offered to every role; `club:write` tools only when the token has that scope
  *   and the user's current role is admin or editor (checked on every request, not only at consent).
@@ -298,8 +299,8 @@ export const TOOLS = {
     annotations: { ...write, idempotentHint: true },
     description:
       'Changes key facts or the status of an edition. Only given fields change; null clears a field. Status moves: draft → ordered ' +
-      '(sets order date to today and generates the order number if missing), ordered → delivered, and back one step; "settled" is only ' +
-      'reached through apply_invoice. Pass expectedVersion from get_edition to avoid overwriting a concurrent change (versionConflict).',
+      '(sets order date to today and generates the order number if missing), ordered → delivered, and any other change between draft, ordered and delivered; "settled" is only ' +
+      'reached through apply_invoice and cannot be left again. Pass expectedVersion from get_edition to avoid overwriting a concurrent change (versionConflict).',
     inputSchema: z.object({
       edition: editionRef,
       expectedVersion: z.number().int().optional(),
@@ -387,7 +388,7 @@ export const TOOLS = {
   set_order_lines: {
     title: 'Set order lines',
     scope: SCOPES.write,
-    annotations: { ...write, idempotentHint: true },
+    annotations: { ...write, destructiveHint: true, idempotentHint: true },
     description:
       'Manually sets ordered packages per article. mode "merge" (default) changes only the listed articles (packages 0 removes the line); ' +
       '"replace" makes the list the complete order. Changed lines get manualOverride=true. Wine and other articles with 1 bottle per ' +
@@ -414,7 +415,7 @@ export const TOOLS = {
   record_invoice: {
     title: 'Record invoice',
     scope: SCOPES.write,
-    annotations: { ...write, idempotentHint: true },
+    annotations: { ...write, destructiveHint: true, idempotentHint: true },
     description:
       'Records the store\'s invoice for an edition from structured lines you read from the document (photo/PDF): one entry per printed line, ' +
       'numbers as printed. The same article may appear twice (crates and single bottles). Deposit (Pfand) lines may be included. ' +

@@ -62,8 +62,8 @@ const removeCategory = (category: Category) =>
   remove({
     title: t('assortment.categories.deleteTitle', { name: category.name }),
     message: t('assortment.categories.deleteMessage'),
-    success: t('assortment.categories.deleted', { name: category.name }),
-    inUse: t('assortment.categories.inUse', { name: category.name }),
+    success: { key: 'assortment.categories.deleted', params: { name: category.name } },
+    inUse: { key: 'assortment.categories.inUse', params: { name: category.name } },
     action: () => store.run(() => assortmentApi.deleteCategory(category.id)),
   });
 </script>

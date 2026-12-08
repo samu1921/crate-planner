@@ -40,6 +40,7 @@ try {
   if (created) app.log.info(`Club "${club.name}" created`);
   const admin = await ensureAdmin(database.db, club.id, config.adminUsername, config.adminPassword);
   if (admin === 'created') app.log.info(`Admin user "${config.adminUsername}" created`);
+  if (admin === 'passwordMissing') app.log.warn(`ADMIN_PASSWORD is required to create the first admin ${config.adminUsername}`);
 } catch (error) {
   app.log.error(error, 'Startup failed');
   process.exit(1);

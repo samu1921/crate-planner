@@ -41,7 +41,7 @@ async function submit() {
   server.clear();
   try {
     await usersApi.updateUser(props.user.id, { password: password.value });
-    notify.success(t('users.passwordReset', { name: props.user.username }));
+    notify.success('users.passwordReset', { name: props.user.username });
     open.value = false;
   } catch (e) {
     server.error.value = e;

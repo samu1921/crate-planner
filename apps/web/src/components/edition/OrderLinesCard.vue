@@ -188,7 +188,7 @@ async function save() {
       })),
     });
     reset(updated.lines);
-    notify.success(t('orderLines.saved'));
+    notify.success('orderLines.saved');
     emit('saved');
   } catch (e) {
     notify.error(e);

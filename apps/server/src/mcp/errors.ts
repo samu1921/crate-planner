@@ -37,7 +37,7 @@ export function describeApiError(error: ApiError): string {
     case 'editionSettled':
       return 'editionSettled: The edition is settled and can no longer be changed.';
     case 'invalidStatusTransition':
-      return `invalidStatusTransition: The status cannot move from ${text(d.from)} to ${text(d.to)}. Allowed: draft to ordered, ordered to delivered, and back one step; settled is only reached through apply_invoice.`;
+      return `invalidStatusTransition: The status cannot move from ${text(d.from)} to ${text(d.to)}. Any change between draft, ordered and delivered is allowed; settled is only reached through apply_invoice and cannot be left again.`;
     case 'invoiceUnmatched':
       return `invoiceUnmatched: Invoice lines ${Array.isArray(d.lineIndexes) ? d.lineIndexes.join(', ') : '?'} (lineIndex) have no article. Call confirm_invoice_mapping for them, then apply_invoice again.`;
     case 'invoiceDiscrepancies': {

@@ -43,7 +43,7 @@ async function submit() {
   server.clear();
   try {
     const { event } = await eventsApi.createEvent(toEventInput(form.value));
-    notify.success(t('events.created', { name: event.name }));
+    notify.success('events.created', { name: event.name });
     open.value = false;
     await router.push({ name: 'event', params: { id: event.id } });
   } catch (e) {

@@ -127,7 +127,7 @@ async function save() {
     const updated = await editions.updateEdition(props.edition.editionId, { expectedVersion: props.edition.version, ...patch.value });
     conflict.value = false;
     Object.assign(draft, toDraft({ ...props.edition, ...updated }));
-    notify.success(t('edition.facts.saved'));
+    notify.success('edition.facts.saved');
     emit('saved');
   } catch (e) {
     if (e instanceof ApiError && e.code === 'versionConflict') conflict.value = true;

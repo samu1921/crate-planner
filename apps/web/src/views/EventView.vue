@@ -70,7 +70,7 @@ async function save() {
   try {
     await eventsApi.updateEvent(event.value.id, toEventInput(form.value));
     await state.run();
-    notify.success(t('events.saved'));
+    notify.success('events.saved');
   } catch (e) {
     server.error.value = e;
   } finally {
@@ -94,8 +94,8 @@ async function deleteEvent() {
   const done = await remove({
     title: t('events.deleteTitle', { name }),
     message: t('events.deleteMessage'),
-    success: t('events.deleted', { name }),
-    inUse: t('events.inUse', { name }),
+    success: { key: 'events.deleted', params: { name } },
+    inUse: { key: 'events.inUse', params: { name } },
     action: () => eventsApi.deleteEvent(id.value),
   });
   if (done) {

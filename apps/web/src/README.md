@@ -50,8 +50,8 @@ await editions.downloadEditionPdf(id, locale.value);                 // saves th
 
 ```ts
 const notify = useNotify();
-try { await editions.setOrderLines(id, body); notify.success(t('edition.saved')); }
-catch (e) { notify.error(e); }            // toast; notify.message(e) gives the text for inline display
+try { await editions.setOrderLines(id, body); notify.success('edition.saved'); }
+catch (e) { notify.error(e); }            // toasts take i18n keys / errors and are translated when shown (they follow a language switch); notify.message(e) gives the text for inline display
 ```
 
 `errorMessage(error, t)` maps `errors.<code>` and uses richer variants when the server sent details (`validationField` with `fields: { path: label }`, `forbiddenRole`, `ambiguousRefCandidates`, `unknownRefNamed`). Unknown codes show `errors.unknown`. Handle `versionConflict` yourself where you can offer "reload"; the message already says so.

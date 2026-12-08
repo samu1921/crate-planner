@@ -114,7 +114,7 @@ async function save() {
     });
     load();
     submitted.value = false;
-    notify.success(t('club.saved'));
+    notify.success('club.saved');
   } catch (e) {
     saveError.value = e;
   } finally {

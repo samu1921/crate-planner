@@ -39,8 +39,8 @@ const removeSupplier = (supplier: Supplier) =>
   remove({
     title: t('assortment.suppliers.deleteTitle', { name: supplier.name }),
     message: t('assortment.suppliers.deleteMessage'),
-    success: t('assortment.suppliers.deleted', { name: supplier.name }),
-    inUse: t('assortment.suppliers.inUse', { name: supplier.name }),
+    success: { key: 'assortment.suppliers.deleted', params: { name: supplier.name } },
+    inUse: { key: 'assortment.suppliers.inUse', params: { name: supplier.name } },
     action: () => store.run(() => assortmentApi.deleteSupplier(supplier.id)),
   });
 </script>

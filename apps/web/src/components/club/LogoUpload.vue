@@ -42,7 +42,7 @@ async function onFile(event: Event) {
   busy.value = true;
   try {
     await club.uploadLogo(file);
-    notify.success(t('club.logo.saved'));
+    notify.success('club.logo.saved');
   } catch (e) {
     error.value = notify.message(e);
   } finally {
@@ -56,7 +56,7 @@ async function removeLogo() {
   busy.value = true;
   try {
     await club.removeLogo();
-    notify.success(t('club.logo.removed'));
+    notify.success('club.logo.removed');
   } catch (e) {
     error.value = notify.message(e);
   } finally {
