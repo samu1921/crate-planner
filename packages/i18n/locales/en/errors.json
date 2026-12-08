@@ -28,5 +28,9 @@
   "nameTaken": "This name is already taken.",
   "jsonRequired": "The request must be sent as JSON.",
   "tooManyRequests": "Too many attempts. Please wait a moment.",
-  "pdfRendererUnavailable": "The PDF service is currently unavailable."
+  "pdfRendererUnavailable": "The PDF service is currently unavailable.",
+  "validationField": "The input is invalid: {field}.",
+  "forbiddenRole": "This needs the role “{role}”.",
+  "ambiguousRefCandidates": "That is ambiguous. Possible matches: {candidates}.",
+  "unknownRefNamed": "“{ref}” was not found."
 }

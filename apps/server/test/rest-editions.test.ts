@@ -111,6 +111,21 @@ describe.skipIf(!databaseAvailable)('REST: editions, lines, forecast', () => {
     expect(page.lines.find((l: { article: { name: string } }) => l.article.name === 'Kaiser Export')?.explanation).toBeTruthy();
   });
 
+  it('carries eventId, line notes and handover facts for the web screens', async () => {
+    const kaiser = await articleId('Kaiser Export');
+    const view = (await call('PUT', `/api/editions/${editionId}/lines`, { mode: 'merge', lines: [{ articleId: kaiser, packages: 6, note: 'kalt stellen' }] })).json();
+    TOOLS.get_edition.outputSchema.parse(view);
+    const page = (await call('GET', `/api/editions/${editionId}`)).json();
+    expect(page.eventId).toEqual(expect.any(String));
+    expect(page.lines.find((l: { article: { id: string } }) => l.article.id === kaiser).note).toBe('kalt stellen');
+    const lineId = page.lines.find((l: { article: { id: string } }) => l.article.id === kaiser).orderLineId;
+    const cleared = (await call('PATCH', `/api/editions/${editionId}/lines/${lineId}`, { note: null })).json();
+    expect(cleared.lines.find((l: { orderLineId: string }) => l.orderLineId === lineId).note).toBeNull();
+
+    const listed = (await call('GET', '/api/editions')).json().editions as { editionId: string; handover: string; handoverAt: string | null }[];
+    expect(listed.find((e) => e.editionId === editionId)).toMatchObject({ handover: page.handover, handoverAt: '2026-12-11T16:00' });
+  });
+
   it('records the changes in the audit log with the web channel', async () => {
     const admin = client(ctx.app, ctx.admin.token);
     const { entries } = (await admin('GET', '/api/audit?limit=200')).json() as { entries: { action: string; channel: string; entityId: string | null; username: string }[] };

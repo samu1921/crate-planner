@@ -1,1 +1,65 @@
-{}
+{
+  "title": "Veranstaltungen",
+  "subtitle": "Wiederkehrende Veranstaltungen mit ihren Voreinstellungen. Die Bestellung eines Jahres ist eine Ausgabe.",
+  "add": "Neue Veranstaltung",
+  "emptyTitle": "Noch keine Veranstaltungen",
+  "emptyDescription": "Legen Sie die erste Veranstaltung an und erstellen Sie dann eine Ausgabe für dieses Jahr.",
+  "active": "Aktiv",
+  "inactive": "Inaktiv",
+  "nameRequired": "Bitte einen Namen eingeben.",
+  "backToList": "Alle Veranstaltungen",
+  "createTitle": "Neue Veranstaltung",
+  "createDescription": "Die Voreinstellungen werden in jede neue Ausgabe übernommen.",
+  "created": "Veranstaltung „{name}“ angelegt.",
+  "saved": "Veranstaltung gespeichert.",
+  "deleted": "Veranstaltung „{name}“ gelöscht.",
+  "inUse": "„{name}“ hat noch Ausgaben und kann nicht gelöscht werden.",
+  "deleteTitle": "Veranstaltung „{name}“ löschen?",
+  "deleteMessage": "Das lässt sich nicht rückgängig machen.",
+  "list": {
+    "caption": "Veranstaltungen",
+    "editions": "Ausgaben",
+    "status": "Status",
+    "noEditions": "Noch keine",
+    "editionCount": "{count} Ausgabe | {count} Ausgaben"
+  },
+  "fields": {
+    "name": "Name",
+    "referenceEvent": "Referenzveranstaltung",
+    "referenceEventHint": "Ihre Historie liefert die Prognose, solange diese Veranstaltung noch keine eigenen Ausgaben hat.",
+    "noReference": "Keine",
+    "defaultSupplier": "Standardlieferant",
+    "noSupplier": "Keiner",
+    "defaultHandover": "Standard-Übergabe",
+    "defaultHandoverHint": "Ob der Lieferant liefert oder der Verein abholt.",
+    "defaultLocation": "Standardort",
+    "defaultInvoiceRecipient": "Rechnungsempfänger",
+    "defaultInvoiceRecipientHint": "Name und Anschrift, wie sie auf der Rechnung stehen sollen.",
+    "defaultContactName": "Ansprechpartner",
+    "defaultContactPhone": "Telefon des Ansprechpartners",
+    "active": "Aktiv",
+    "activeHint": "Inaktive Veranstaltungen werden in der Übersicht ausgeblendet."
+  },
+  "defaults": {
+    "title": "Voreinstellungen",
+    "description": "Neue Ausgaben starten mit diesen Werten."
+  },
+  "editions": {
+    "title": "Ausgaben",
+    "caption": "Ausgaben von {name}",
+    "year": "Jahr",
+    "date": "Datum der Veranstaltung",
+    "status": "Status",
+    "orderNumber": "Bestellnummer",
+    "empty": "Noch keine Ausgaben. Legen Sie die erste für dieses Jahr an."
+  },
+  "newEdition": {
+    "open": "Neue Ausgabe",
+    "title": "Neue Ausgabe von {name}",
+    "description": "Die übrigen Angaben stammen aus den Voreinstellungen der Veranstaltung und der vorherigen Ausgabe.",
+    "year": "Jahr",
+    "date": "Datum der Veranstaltung",
+    "dateHint": "Optional. Mit dem Datum wird das Jahr gesetzt.",
+    "submit": "Ausgabe anlegen"
+  }
+}

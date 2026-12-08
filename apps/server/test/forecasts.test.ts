@@ -1,4 +1,6 @@
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { forecasts } from '../src/db/schema.js';
 import { TOOLS } from '../src/mcp/contract.js';
 import * as services from '../src/services/index.js';
 import { setupSeededApp } from './helpers.js';
@@ -128,5 +130,47 @@ describe.skipIf(!databaseAvailable)('forecast and apply', () => {
     expect(await services.getLatestForecast(ctx.db, ctx.viewer.actor, forecast.edition.editionId)).toMatchObject({ forecastId: forecast.forecastId, stale: false, appliedAt: null });
     await setLines([{ article: 'Fanta Orange', packages: 3 }]);
     expect(await services.getLatestForecast(ctx.db, ctx.viewer.actor, forecast.edition.editionId)).toMatchObject({ stale: true });
+  });
+
+  describe('staleness', () => {
+    const update = (patch: Record<string, unknown>) => services.updateEdition(ctx.db, ctx.editor.actor, TOOLS.update_edition.inputSchema.parse({ edition, ...patch }));
+    const latest = (editionId: string) => services.getLatestForecast(ctx.db, ctx.viewer.actor, editionId);
+
+    it('survives changes that do not feed the forecast, such as notes and the event date', async () => {
+      const forecast = await suggest();
+      const before = await services.getEdition(ctx.db, ctx.editor.actor, { edition });
+      await update({ notes: 'Please deliver to the back door', eventDate: '2041-12-12', location: 'Hall' });
+      const after = await services.getEdition(ctx.db, ctx.editor.actor, { edition });
+      expect(after.version).toBeGreaterThan(before.version);
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: false });
+      const applied = await apply(forecast.forecastId);
+      expect(applied.lines.length).toBeGreaterThan(0);
+    });
+
+    it('goes stale when the headcount changes', async () => {
+      const forecast = await suggest();
+      await update({ headcount: 321 });
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: true });
+      await expect(apply(forecast.forecastId)).rejects.toMatchObject({ status: 409, code: 'forecastStale' });
+    });
+
+    it('goes stale when a line changes, and not when a line note changes', async () => {
+      await setLines([{ article: 'Kaiser Export', packages: 9 }]);
+      const forecast = await suggest();
+      await services.setOrderLines(ctx.db, ctx.editor.actor, TOOLS.set_order_lines.inputSchema.parse({ edition, lines: [{ article: 'Kaiser Export', packages: 9, note: 'cold' }] }));
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: false });
+      await setLines([{ article: 'Kaiser Export', packages: 8 }]);
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: true });
+    });
+
+    it('falls back to the version for forecasts stored without a fingerprint', async () => {
+      const forecast = await suggest();
+      const [row] = await ctx.db.select().from(forecasts).where(eq(forecasts.id, forecast.forecastId));
+      const { inputFingerprint: _dropped, ...legacy } = row!.input;
+      await ctx.db.update(forecasts).set({ input: legacy }).where(eq(forecasts.id, forecast.forecastId));
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: false });
+      await update({ notes: 'any change moves the version' });
+      expect(await latest(forecast.edition.editionId)).toMatchObject({ stale: true });
+    });
   });
 });

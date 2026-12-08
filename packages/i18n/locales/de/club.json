@@ -1,14 +1,116 @@
 {
   "title": "Verein",
-  "name": "Name des Vereins",
-  "shortName": "Kurzname",
-  "legalName": "Rechtlicher Name",
-  "logo": "Logo",
-  "ordererName": "Besteller",
-  "ordererPhone": "Telefon des Bestellers",
-  "ordererEmail": "E-Mail des Bestellers",
-  "orderNumberPrefix": "Präfix der Bestellnummer",
-  "standardNote": "Standardhinweis",
-  "timezone": "Zeitzone",
-  "defaultLocale": "Standardsprache"
+  "subtitle": "Einstellungen, die auf den Bestellzetteln und in neuen Ausgaben erscheinen.",
+  "saved": "Vereinseinstellungen gespeichert.",
+  "required": "Bitte ausfüllen.",
+  "emailInvalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
+  "sections": {
+    "identity": "Verein",
+    "identityDescription": "Wie der Verein in der App und auf Dokumenten heißt.",
+    "orderer": "Besteller",
+    "ordererDescription": "Standardkontakt im Kopf des Bestellzettels. Jede Ausgabe kann ihn überschreiben.",
+    "orders": "Bestellungen"
+  },
+  "fields": {
+    "name": "Name des Vereins",
+    "shortName": "Kurzname",
+    "shortNameHint": "Steht in der Kopfzeile der App.",
+    "legalName": "Rechtlicher Name",
+    "legalNameHint": "Steht in der Fußzeile des Bestellzettels, zum Beispiel „MV Beispielstadt e. V.“.",
+    "ordererName": "Name",
+    "ordererPhone": "Telefon",
+    "ordererEmail": "E-Mail",
+    "orderNumberPrefix": "Präfix der Bestellnummer",
+    "orderNumberPrefixHint": "Bestellnummern sehen so aus: {example}.",
+    "standardNote": "Standardhinweis",
+    "standardNoteHint": "Steht am Ende jedes Bestellzettels. Leer lassen, um den hier angezeigten Standard zu verwenden.",
+    "timezone": "Zeitzone",
+    "timezoneHint": "Liefer- und Rückgabezeiten werden in dieser Zone eingegeben und gedruckt.",
+    "defaultLocale": "Standardsprache",
+    "defaultLocaleHint": "Sprache des Bestellzettels und neuer Benutzer."
+  },
+  "logo": {
+    "title": "Logo",
+    "description": "Wird im Kopf des Bestellzettels gedruckt.",
+    "none": "Kein Logo",
+    "alt": "Logo von {name}",
+    "upload": "Logo hochladen",
+    "replace": "Logo ersetzen",
+    "remove": "Logo entfernen",
+    "fileLabel": "Logodatei",
+    "hint": "PNG, JPEG, WebP oder SVG, höchstens 1 MB.",
+    "wrongType": "Bitte ein Bild als PNG, JPEG, WebP oder SVG wählen.",
+    "saved": "Logo gespeichert.",
+    "removed": "Logo entfernt.",
+    "removeTitle": "Logo entfernen?",
+    "removeMessage": "Bestellzettel werden ohne Logo gedruckt, bis Sie ein neues hochladen."
+  },
+  "audit": {
+    "title": "Letzte Änderungen",
+    "description": "Wer was geändert hat, in der App oder über Claude.",
+    "caption": "Letzte Änderungen",
+    "when": "Wann",
+    "user": "Benutzer",
+    "channel": "Kanal",
+    "action": "Änderung",
+    "unknownUser": "unbekannt",
+    "empty": "Es wurde noch nichts geändert.",
+    "loadMore": "Ältere Einträge laden",
+    "actions": {
+      "user": {
+        "create": "Benutzer angelegt",
+        "update": "Benutzer geändert",
+        "delete": "Benutzer gelöscht"
+      },
+      "club": {
+        "update": "Vereinseinstellungen geändert",
+        "logo": {
+          "set": "Logo hochgeladen",
+          "delete": "Logo entfernt"
+        }
+      },
+      "category": {
+        "create": "Kategorie angelegt",
+        "update": "Kategorie geändert"
+      },
+      "variety": {
+        "create": "Sorte angelegt",
+        "update": "Sorte geändert"
+      },
+      "article": {
+        "create": "Artikel angelegt",
+        "update": "Artikel geändert"
+      },
+      "supplier": {
+        "create": "Lieferant angelegt",
+        "update": "Lieferant geändert"
+      },
+      "event": {
+        "create": "Veranstaltung angelegt",
+        "update": "Veranstaltung geändert",
+        "delete": "Veranstaltung gelöscht"
+      },
+      "edition": {
+        "create": "Ausgabe angelegt",
+        "update": "Ausgabe geändert",
+        "delete": "Ausgabe gelöscht"
+      },
+      "forecast": {
+        "create": "Prognose berechnet",
+        "apply": "Prognose übernommen"
+      },
+      "invoice": {
+        "record": "Rechnung erfasst",
+        "mapping": "Rechnungszeilen zugeordnet",
+        "apply": "Rechnung übernommen"
+      },
+      "pdf": {
+        "link": "Link zum Bestellzettel erstellt"
+      },
+      "oauth": {
+        "grant": "App verbunden",
+        "revoke": "App getrennt"
+      }
+    }
+  }
 }

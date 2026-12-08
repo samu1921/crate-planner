@@ -22,5 +22,41 @@
     "light": "Light",
     "dark": "Dark",
     "current": "Appearance: {mode}"
-  }
+  },
+  "retry": "Try again",
+  "reload": "Reload",
+  "confirm": "Confirm",
+  "add": "Add",
+  "remove": "Remove",
+  "search": "Search",
+  "dismiss": "Dismiss",
+  "download": "Download",
+  "optional": "optional",
+  "comingSoon": "This page is still being built.",
+  "skipToContent": "Skip to content",
+  "notifications": "Notifications",
+  "unsaved": {
+    "title": "Discard changes?",
+    "message": "Your changes have not been saved and will be lost.",
+    "leave": "Discard and leave",
+    "stay": "Keep editing"
+  },
+  "stepper": {
+    "decrease": "Less",
+    "increase": "More"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "message": "This page does not exist (any more).",
+    "home": "Back to overview"
+  },
+  "chunkError": {
+    "title": "The page could not be loaded",
+    "message": "There may be a new version, or the connection was interrupted. Please reload the page."
+  },
+  "appError": {
+    "title": "That did not work",
+    "message": "An error occurred on this page. Please reload the page."
+  },
+  "noMatches": "No matches"
 }

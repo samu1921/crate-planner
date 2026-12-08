@@ -5,5 +5,10 @@
   "club": "Verein",
   "account": "Konto",
   "login": "Anmelden",
-  "logout": "Abmelden"
+  "logout": "Abmelden",
+  "events": "Veranstaltungen",
+  "assortment": "Sortiment",
+  "edition": "Ausgabe",
+  "event": "Veranstaltung",
+  "invoice": "Rechnung"
 }

@@ -1,14 +1,116 @@
 {
   "title": "Club",
-  "name": "Club name",
-  "shortName": "Short name",
-  "legalName": "Legal name",
-  "logo": "Logo",
-  "ordererName": "Orderer",
-  "ordererPhone": "Orderer phone",
-  "ordererEmail": "Orderer email",
-  "orderNumberPrefix": "Order number prefix",
-  "standardNote": "Standard note",
-  "timezone": "Time zone",
-  "defaultLocale": "Default language"
+  "subtitle": "Settings that appear on order sheets and in new editions.",
+  "saved": "Club settings saved.",
+  "required": "Please fill this in.",
+  "emailInvalid": "Enter a valid email address.",
+  "sections": {
+    "identity": "Club",
+    "identityDescription": "How the club is named in the app and on documents.",
+    "orderer": "Orderer",
+    "ordererDescription": "Default contact in the header of the order sheet. Each edition can override it.",
+    "orders": "Orders"
+  },
+  "fields": {
+    "name": "Club name",
+    "shortName": "Short name",
+    "shortNameHint": "Shown in the header of the app.",
+    "legalName": "Legal name",
+    "legalNameHint": "Used in the footer of the order sheet, for example “MV Beispielstadt e. V.”.",
+    "ordererName": "Name",
+    "ordererPhone": "Phone",
+    "ordererEmail": "Email",
+    "orderNumberPrefix": "Order number prefix",
+    "orderNumberPrefixHint": "Order numbers look like {example}.",
+    "standardNote": "Standard note",
+    "standardNoteHint": "Printed at the bottom of every order sheet. Leave it empty to use the default shown here.",
+    "timezone": "Time zone",
+    "timezoneHint": "Delivery and return times are entered and printed in this zone.",
+    "defaultLocale": "Default language",
+    "defaultLocaleHint": "Language of the order sheet and of new users."
+  },
+  "logo": {
+    "title": "Logo",
+    "description": "Printed in the header of the order sheet.",
+    "none": "No logo",
+    "alt": "Logo of {name}",
+    "upload": "Upload logo",
+    "replace": "Replace logo",
+    "remove": "Remove logo",
+    "fileLabel": "Logo file",
+    "hint": "PNG, JPEG, WebP or SVG, at most 1 MB.",
+    "wrongType": "Please choose a PNG, JPEG, WebP or SVG image.",
+    "saved": "Logo saved.",
+    "removed": "Logo removed.",
+    "removeTitle": "Remove the logo?",
+    "removeMessage": "Order sheets are printed without a logo until you upload a new one."
+  },
+  "audit": {
+    "title": "Recent changes",
+    "description": "Who changed what, in the web app or through Claude.",
+    "caption": "Recent changes",
+    "when": "When",
+    "user": "User",
+    "channel": "Channel",
+    "action": "Change",
+    "unknownUser": "unknown",
+    "empty": "Nothing has been changed yet.",
+    "loadMore": "Load older entries",
+    "actions": {
+      "user": {
+        "create": "User created",
+        "update": "User changed",
+        "delete": "User deleted"
+      },
+      "club": {
+        "update": "Club settings changed",
+        "logo": {
+          "set": "Logo uploaded",
+          "delete": "Logo removed"
+        }
+      },
+      "category": {
+        "create": "Category created",
+        "update": "Category changed"
+      },
+      "variety": {
+        "create": "Variety created",
+        "update": "Variety changed"
+      },
+      "article": {
+        "create": "Article created",
+        "update": "Article changed"
+      },
+      "supplier": {
+        "create": "Supplier created",
+        "update": "Supplier changed"
+      },
+      "event": {
+        "create": "Event created",
+        "update": "Event changed",
+        "delete": "Event deleted"
+      },
+      "edition": {
+        "create": "Edition created",
+        "update": "Edition changed",
+        "delete": "Edition deleted"
+      },
+      "forecast": {
+        "create": "Forecast calculated",
+        "apply": "Forecast applied"
+      },
+      "invoice": {
+        "record": "Invoice recorded",
+        "mapping": "Invoice lines matched",
+        "apply": "Invoice applied"
+      },
+      "pdf": {
+        "link": "Order sheet link created"
+      },
+      "oauth": {
+        "grant": "App connected",
+        "revoke": "App disconnected"
+      }
+    }
+  }
 }

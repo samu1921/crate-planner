@@ -397,6 +397,8 @@ export const forecasts = pgTable(
         historyEditionIds: string[];
         referenceEditionIds: string[];
         editionVersion: number;
+        /** Hash of the edition inputs the run depends on (lines, headcount, supplier); absent in older rows → compare `editionVersion` */
+        inputFingerprint?: string;
         basis: { source: 'event' | 'reference'; eventId: string; years: number[] };
       }>()
       .notNull(),

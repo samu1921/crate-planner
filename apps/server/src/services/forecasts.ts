@@ -1,5 +1,6 @@
 import type { ForecastParams, ForecastRequest, ForecastResult, HistoryEdition, Id, TargetSelection } from '@crate-planner/domain';
 import { describeCategoryTrace, describeForecastLine, forecast, toHistoryEdition } from '@crate-planner/domain';
+import { createHash } from 'node:crypto';
 import { and, desc, eq, inArray, ne } from 'drizzle-orm';
 import type { z } from 'zod';
 import type { Actor } from '../auth/context.js';
@@ -19,6 +20,24 @@ type Input<T extends keyof typeof TOOLS> = z.output<(typeof TOOLS)[T]['inputSche
 type ForecastRow = typeof forecasts.$inferSelect;
 
 type StoredInput = ForecastRow['input'];
+
+/**
+ * Digest of what a forecast depends on in the edition: its order lines (article, packages, manual flag), headcount and supplier.
+ * Notes, dates or contacts do not change it, so editing those leaves a stored forecast valid.
+ */
+async function editionFingerprint(db: Executor, edition: typeof editions.$inferSelect): Promise<string> {
+  const lines = await db.select().from(orderLines).where(eq(orderLines.editionId, edition.id));
+  const canonical = lines
+    .map((l) => [l.articleId, l.orderedPackages, l.manualOverride] as const)
+    .sort((a, b) => a[0].localeCompare(b[0]));
+  return createHash('sha256').update(JSON.stringify({ lines: canonical, headcount: edition.headcount, supplierId: edition.supplierId })).digest('hex');
+}
+
+/** Stored forecasts without a fingerprint (older rows) fall back to "the edition version moved". */
+async function isStale(db: Executor, stored: StoredInput, edition: typeof editions.$inferSelect): Promise<boolean> {
+  if (stored.inputFingerprint === undefined) return stored.editionVersion !== edition.version;
+  return stored.inputFingerprint !== (await editionFingerprint(db, edition));
+}
 
 const newestFirst = (a: { year: number; eventDate: string | null }, b: { year: number; eventDate: string | null }) =>
   b.year - a.year || (b.eventDate ?? '').localeCompare(a.eventDate ?? '');
@@ -156,6 +175,7 @@ export async function suggestOrder(db: Executor, actor: Actor, input: Input<'sug
     historyEditionIds: source === 'event' ? used.map((e) => e.row.id) : [],
     referenceEditionIds: source === 'reference' ? used.map((e) => e.row.id) : [],
     editionVersion: edition.version,
+    inputFingerprint: await editionFingerprint(db, edition),
     basis: {
       source,
       eventId: source === 'event' || !basisEvent.referenceEventId ? basisEvent.id : basisEvent.referenceEventId,
@@ -236,7 +256,7 @@ export async function getLatestForecast(db: Executor, actor: Actor, editionId: s
     ...(await forecastView(db, actor, row)),
     createdAt: row.createdAt,
     appliedAt: row.appliedAt,
-    stale: (row.input as StoredInput).editionVersion !== edition.version,
+    stale: await isStale(db, row.input as StoredInput, edition),
   };
 }
 
@@ -261,7 +281,7 @@ export async function applySuggestion(db: Executor, actor: Actor, input: Input<'
     const edition = await lockEdition(tx, actor.clubId, row.forecast.editionId);
     if (edition.status === 'settled') throw conflict('editionSettled');
     if (edition.status !== 'draft') throw conflict('editionNotDraft');
-    if (edition.version !== stored.editionVersion) throw conflict('forecastStale', { currentVersion: edition.version, forecastVersion: stored.editionVersion });
+    if (await isStale(tx, stored, edition)) throw conflict('forecastStale', { currentVersion: edition.version, forecastVersion: stored.editionVersion });
 
     const existing = await tx.select().from(orderLines).where(eq(orderLines.editionId, edition.id));
     const byArticle = new Map(existing.map((l) => [l.articleId, l]));

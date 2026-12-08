@@ -1,18 +1,75 @@
+/*
+ * Design tokens and shared styles. Colours are defined once with light-dark(): `color-scheme` follows the system,
+ * `data-theme` (set by lib/theme.ts) forces light or dark. Components only use the variables, never raw colours.
+ */
 :root {
-  color-scheme: light;
-  --bg: #f9f9f7;
-  --surface: #fcfcfb;
-  --fg: #0b0b0b;
-  --fg-secondary: #52514e;
-  --muted: #6f6e69;
-  --border: rgba(11, 11, 11, 0.12);
-  --gridline: #e1e0d9;
-  --axis: #c3c2b7;
-  --accent: #1c5cab;
-  --accent-contrast: #ffffff;
-  --selected: rgba(42, 120, 214, 0.08);
-  --warning-text: #8a5a00;
-  --buffer: rgba(11, 11, 11, 0.06);
+  color-scheme: light dark;
+
+  /* Surfaces and text */
+  --bg: light-dark(#f9f9f7, #0d0d0d);
+  --surface: light-dark(#fcfcfb, #1a1a19);
+  --surface-raised: light-dark(#ffffff, #222221);
+  --fg: light-dark(#0b0b0b, #f0efec);
+  --fg-secondary: light-dark(#52514e, #c3c2b7);
+  --muted: light-dark(#6f6e69, #a3a29b);
+  --border: light-dark(rgba(11, 11, 11, 0.12), rgba(255, 255, 255, 0.12));
+  --border-strong: light-dark(rgba(11, 11, 11, 0.28), rgba(255, 255, 255, 0.28));
+  --gridline: light-dark(#e1e0d9, #2c2c2a);
+  --axis: light-dark(#c3c2b7, #383835);
+  --buffer: light-dark(rgba(11, 11, 11, 0.06), rgba(255, 255, 255, 0.07));
+  --backdrop: rgba(0, 0, 0, 0.5);
+
+  /* Accent */
+  --accent: light-dark(#1c5cab, #5598e7);
+  --accent-hover: light-dark(#164a8a, #7ab0ee);
+  --accent-contrast: light-dark(#ffffff, #0b0b0b);
+  --selected: light-dark(rgba(42, 120, 214, 0.08), rgba(57, 135, 229, 0.14));
+  --focus-ring: light-dark(#1c5cab, #7ab0ee);
+
+  /* Feedback: text colour, tinted background, border */
+  --info-fg: light-dark(#1c4f8f, #9cc4f4);
+  --info-bg: light-dark(#e8f0fa, #16273b);
+  --info-border: light-dark(#b5cdeb, #2a4a73);
+  --success-fg: light-dark(#17632e, #7fd69a);
+  --success-bg: light-dark(#e6f4ea, #12281a);
+  --success-border: light-dark(#a9d6b6, #24523a);
+  --warning-fg: light-dark(#7a5000, #fab219);
+  --warning-text: light-dark(#8a5a00, #fab219);
+  --warning-bg: light-dark(#fdf3dc, #2e2306);
+  --warning-border: light-dark(#e8cf8c, #5c4510);
+  --danger-fg: light-dark(#a3231a, #ff9d94);
+  --danger-bg: light-dark(#fce9e7, #321513);
+  --danger-border: light-dark(#eeb3ad, #6a2a25);
+  --danger: light-dark(#b42318, #e5635a);
+  --danger-contrast: #ffffff;
+
+  /* Edition status: draft -> ordered -> delivered -> settled */
+  --status-draft-fg: light-dark(#52514e, #c3c2b7);
+  --status-draft-bg: light-dark(#ecece8, #2a2a28);
+  --status-ordered-fg: light-dark(#1c4f8f, #9cc4f4);
+  --status-ordered-bg: light-dark(#e1ecf9, #17294a);
+  --status-delivered-fg: light-dark(#7a4a00, #f5c46b);
+  --status-delivered-bg: light-dark(#fbeccd, #35280c);
+  --status-settled-fg: light-dark(#17632e, #7fd69a);
+  --status-settled-bg: light-dark(#dcf0e2, #12301f);
+
+  /* Spacing, radii, elevation, type */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --radius-sm: 0.25rem;
+  --radius: 0.375rem;
+  --radius-lg: 0.5rem;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-sm: 0.85rem;
+  --text-xs: 0.75rem;
+  --control-height: 2.25rem;
+  /* Height of the phone navigation bar, so content and toasts can stay clear of it */
+  --bottom-nav-height: 0px;
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.45;
@@ -20,40 +77,12 @@
   background: var(--bg);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
-    --bg: #0d0d0d;
-    --surface: #1a1a19;
-    --fg: #f0efec;
-    --fg-secondary: #c3c2b7;
-    --muted: #a3a29b;
-    --border: rgba(255, 255, 255, 0.12);
-    --gridline: #2c2c2a;
-    --axis: #383835;
-    --accent: #5598e7;
-    --accent-contrast: #0b0b0b;
-    --selected: rgba(57, 135, 229, 0.14);
-    --warning-text: #fab219;
-    --buffer: rgba(255, 255, 255, 0.07);
-                  }
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d0d0d;
-  --surface: #1a1a19;
-  --fg: #f0efec;
-  --fg-secondary: #c3c2b7;
-  --muted: #a3a29b;
-  --border: rgba(255, 255, 255, 0.12);
-  --gridline: #2c2c2a;
-  --axis: #383835;
-  --accent: #5598e7;
-  --accent-contrast: #0b0b0b;
-  --selected: rgba(57, 135, 229, 0.14);
-  --warning-text: #fab219;
-  --buffer: rgba(255, 255, 255, 0.07);
 }
 
 * {
@@ -88,6 +117,11 @@ a {
   color: var(--accent);
 }
 
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 /* --- App shell --- */
 
 /* Icons follow the text size and colour around them */
@@ -98,7 +132,26 @@ a {
   vertical-align: -0.2em;
 }
 
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  color: var(--accent-contrast);
+  background: var(--accent);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   gap: 0.5rem 1rem;
@@ -111,9 +164,21 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
   font-weight: 700;
   color: var(--fg);
   text-decoration: none;
+}
+
+.brand-club {
+  overflow: hidden;
+  max-width: 14rem;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--border);
+  font-weight: 500;
+  color: var(--fg-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .login-brand {
@@ -157,7 +222,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.6rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   color: var(--fg-secondary);
   text-decoration: none;
 }
@@ -221,7 +286,7 @@ a {
   position: absolute;
   top: calc(100% + 0.4rem);
   right: 0;
-  z-index: 20;
+  z-index: 40;
   display: grid;
   gap: 0.25rem;
   width: max-content;
@@ -229,9 +294,9 @@ a {
   max-width: calc(100vw - 1rem);
   padding: 0.5rem;
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
-  background: var(--surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow);
 }
 
 .user-menu-name {
@@ -248,7 +313,7 @@ a {
   width: 100%;
   padding: 0.45rem 0.5rem;
   border: 0;
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   font: inherit;
   color: var(--fg);
   background: transparent;
@@ -268,7 +333,7 @@ a {
 }
 
 .user-menu-label {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   color: var(--fg-secondary);
 }
 
@@ -278,23 +343,75 @@ a {
   gap: 0.3rem;
 }
 
-/* On a phone the header keeps its icons and drops the words */
-@media (max-width: 44rem) {
-  .brand span,
-  .nav-label {
-    display: none;
-  }
-
-  .app-header {
-    gap: 0.25rem;
-    padding: 0.4rem 0.5rem;
-  }
-}
-
 .app-main {
   max-width: 80rem;
   margin: 0 auto;
   padding: 1rem;
+}
+
+.app-main:focus {
+  outline: none;
+}
+
+.app-main h1:focus {
+  outline: none;
+}
+
+/* On a phone the navigation moves to a bar at the bottom, where the thumb is; the header keeps the essentials */
+@media (max-width: 47.99rem) {
+  :root {
+    --bottom-nav-height: 3.6rem;
+  }
+
+  .brand-club,
+  .header-tools .nav-label {
+    display: none;
+  }
+
+  .app-header {
+    padding: 0.4rem 0.75rem;
+  }
+
+  .app-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    justify-content: space-around;
+    gap: 0;
+    height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .app-nav a {
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.3rem 0.1rem;
+    border-radius: 0;
+    font-size: 0.68rem;
+  }
+
+  .app-nav a .lucide {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  /* Long words ("Veranstaltungen") break with a hyphen instead of being cut off */
+  .app-nav .nav-label {
+    max-width: 100%;
+    line-height: 1.1;
+    text-align: center;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+
+  .app-footer {
+    padding-bottom: calc(1rem + var(--bottom-nav-height));
+  }
 }
 
 /* --- Building blocks --- */
@@ -306,7 +423,7 @@ a {
   gap: 0.75rem;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   min-width: 0;
 }
@@ -409,10 +526,7 @@ select {
   background: var(--bg);
 }
 
-input:focus-visible,
-select:focus-visible,
-button:focus-visible,
-
+/* The shared focus ring is the global :focus-visible rule above */
 .button {
   display: inline-flex;
   align-items: center;
@@ -654,4 +768,131 @@ textarea {
   text-align: center;
   font-size: 0.8rem;
   color: var(--muted);
+}
+
+/* --- Shared controls and layout helpers for the UI kit and the screens --- */
+
+/* One look for text-like controls (UiInput, UiSelect, UiTextarea, UiDateInput …) */
+.ui-control {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 1rem;
+  color: var(--fg);
+  background: var(--surface-raised);
+}
+
+.ui-control:hover:not(:disabled) {
+  border-color: var(--fg-secondary);
+}
+
+.ui-control:disabled {
+  opacity: 0.6;
+  background: var(--buffer);
+  cursor: not-allowed;
+}
+
+.ui-control[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+textarea.ui-control {
+  resize: vertical;
+}
+
+/* Vertical rhythm */
+.stack-sm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.stack-lg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* Horizontal group that wraps */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.cluster.end {
+  justify-content: flex-end;
+}
+
+.cluster.between {
+  justify-content: space-between;
+}
+
+/* Responsive columns: one on a phone */
+.grid-2,
+.grid-3 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+}
+
+@media (min-width: 40rem) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.span-all {
+  grid-column: 1 / -1;
+}
+
+.text-end {
+  text-align: right;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* The app chrome stays off paper; a page can print its content */
+@media print {
+  .skip-link,
+  .app-header,
+  .app-nav,
+  .app-footer,
+  .ui-toasts,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

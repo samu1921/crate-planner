@@ -1,1 +1,81 @@
-{}
+{
+  "back": "Übersicht",
+  "notFound": "Diesen Termin gibt es nicht (mehr).",
+  "orderNumber": "Bestellung {number}",
+  "orderAssumed": "Diese Bestellung wurde aus einer früheren rekonstruiert: Die Mengen sind angenommen, nicht bestätigt.",
+  "picker": {
+    "none": "Kein passender Artikel"
+  },
+  "pdf": {
+    "download": "Bestell-PDF",
+    "language": "Sprache des PDFs"
+  },
+  "status": {
+    "ordered": {
+      "button": "Als bestellt markieren",
+      "title": "Als bestellt markieren?",
+      "message": "Die Bestellung erhält ihre Nummer und das heutige Datum. Positionen lassen sich danach weiter ändern.",
+      "confirm": "Als bestellt markieren"
+    },
+    "delivered": {
+      "button": "Als geliefert markieren",
+      "title": "Als geliefert markieren?",
+      "message": "Nutzen Sie das, sobald die Ware angekommen ist. Abgerechnet wird der Termin danach über die Rechnung.",
+      "confirm": "Als geliefert markieren"
+    },
+    "changed": "Status geändert auf „{status}“.",
+    "unsavedNote": "Ungespeicherte Änderungen auf dieser Seite sind noch nicht Teil der Bestellung."
+  },
+  "delete": {
+    "title": "Termin löschen?",
+    "message": "{name} und die Bestellpositionen werden endgültig gelöscht."
+  },
+  "facts": {
+    "title": "Eckdaten",
+    "saved": "Eckdaten gespeichert.",
+    "discard": "Änderungen verwerfen",
+    "eventDate": "Termin",
+    "supplier": "Lieferant",
+    "supplierHint": "Nur änderbar, solange alle Positionen zum neuen Lieferanten gehören.",
+    "handover": "Übergabe",
+    "handoverAt": {
+      "delivery": "Lieferung am (Datum und Uhrzeit)",
+      "pickup": "Abholung am (Datum und Uhrzeit)"
+    },
+    "returnAt": "Rückgabe des Leerguts",
+    "location": "Ort",
+    "invoiceRecipient": "Rechnungsempfänger",
+    "headcount": "Personenzahl",
+    "contact": "Ansprechpartner",
+    "contactName": "Ansprechpartner",
+    "contactPhone": "Telefon des Ansprechpartners",
+    "orderer": "Besteller",
+    "ordererHint": "Bleibt das leer, gelten die Angaben des Vereins aus den Einstellungen.",
+    "ordererName": "Name",
+    "ordererPhone": "Telefon",
+    "ordererEmail": "E-Mail",
+    "notes": "Hinweise",
+    "notesHint": "Werden auf dem Bestell-PDF gedruckt.",
+    "conflict": {
+      "title": "Zwischenzeitlich geändert",
+      "message": "Jemand hat diesen Termin geändert, nachdem Sie ihn geöffnet haben. Ihre Eingaben bleiben unten sichtbar. Laden Sie neu, um den aktuellen Stand zu sehen; Ihre Eingaben werden dabei ersetzt.",
+      "reload": "Neu laden"
+    }
+  },
+  "invoice": {
+    "title": "Rechnung",
+    "none": "Noch keine Rechnung erfasst.",
+    "noneDraft": "Die Rechnung wird nach der Lieferung erfasst.",
+    "applied": "Die Rechnung ist übernommen; der Verbrauch steht in den Bestellpositionen.",
+    "ready": "Alle Zeilen sind zugeordnet und die Prüfungen sind bestanden: bereit zum Übernehmen.",
+    "needsReview": "Die Rechnung muss geprüft werden, bevor sie übernommen werden kann.",
+    "open": "Rechnung prüfen",
+    "enter": "Rechnung erfassen",
+    "settle": "Mit Rechnung abrechnen"
+  },
+  "suggest": {
+    "discardTitle": "Ungespeicherte Änderungen verwerfen?",
+    "discardMessage": "Die Bestellpositionen enthalten ungespeicherte Änderungen. Der Vorschlag ersetzt die Positionen, sie gingen verloren.",
+    "discardConfirm": "Verwerfen und übernehmen"
+  }
+}

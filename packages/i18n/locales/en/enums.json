@@ -1,9 +1,50 @@
 {
-  "role": { "admin": "Admin", "editor": "Editor", "viewer": "Viewer" },
-  "locale": { "de": "Deutsch", "en": "English" },
-  "editionStatus": { "draft": "Draft", "ordered": "Ordered", "delivered": "Delivered", "settled": "Settled" },
-  "handover": { "delivery": "Delivery", "pickup": "Pickup" },
-  "orderLineOrigin": { "suggestion": "Suggestion", "manual": "Manual", "invoice": "Invoice", "assumed": "Assumed" },
-  "invoiceStatus": { "pending_review": "To review", "applied": "Applied" },
-  "channel": { "web": "Web", "mcp": "Claude" }
+  "role": {
+    "admin": "Admin",
+    "editor": "Editor",
+    "viewer": "Viewer"
+  },
+  "locale": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "editionStatus": {
+    "draft": "Draft",
+    "ordered": "Ordered",
+    "delivered": "Delivered",
+    "settled": "Settled"
+  },
+  "handover": {
+    "delivery": "Delivery",
+    "pickup": "Pickup"
+  },
+  "orderLineOrigin": {
+    "suggestion": "Suggestion",
+    "manual": "Manual",
+    "invoice": "Invoice",
+    "assumed": "Assumed"
+  },
+  "invoiceStatus": {
+    "pending_review": "To review",
+    "applied": "Applied"
+  },
+  "channel": {
+    "web": "Web",
+    "mcp": "Claude"
+  },
+  "invoiceLineStatus": {
+    "matched": "Matched",
+    "unmatched": "Open",
+    "deposit": "Deposit"
+  },
+  "invoiceMatchVia": {
+    "alias": "Learned",
+    "articleNo": "Article number",
+    "fuzzy": "Similar name",
+    "confirmed": "Confirmed"
+  },
+  "forecastBasis": {
+    "event": "Own event",
+    "reference": "Reference event"
+  }
 }

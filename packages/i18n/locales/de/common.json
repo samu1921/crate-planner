@@ -22,5 +22,41 @@
     "light": "Hell",
     "dark": "Dunkel",
     "current": "Darstellung: {mode}"
-  }
+  },
+  "retry": "Erneut versuchen",
+  "reload": "Neu laden",
+  "confirm": "Bestätigen",
+  "add": "Hinzufügen",
+  "remove": "Entfernen",
+  "search": "Suchen",
+  "dismiss": "Ausblenden",
+  "download": "Herunterladen",
+  "optional": "optional",
+  "comingSoon": "Diese Seite ist noch in Arbeit.",
+  "skipToContent": "Zum Inhalt springen",
+  "notifications": "Benachrichtigungen",
+  "unsaved": {
+    "title": "Änderungen verwerfen?",
+    "message": "Ihre Änderungen sind noch nicht gespeichert und gehen verloren.",
+    "leave": "Verwerfen und verlassen",
+    "stay": "Weiter bearbeiten"
+  },
+  "stepper": {
+    "decrease": "Weniger",
+    "increase": "Mehr"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "message": "Diese Seite gibt es nicht (mehr).",
+    "home": "Zur Übersicht"
+  },
+  "chunkError": {
+    "title": "Seite konnte nicht geladen werden",
+    "message": "Möglicherweise gibt es eine neue Version oder die Verbindung war unterbrochen. Bitte laden Sie die Seite neu."
+  },
+  "appError": {
+    "title": "Das hat nicht geklappt",
+    "message": "Auf dieser Seite ist ein Fehler aufgetreten. Bitte laden Sie die Seite neu."
+  },
+  "noMatches": "Keine Treffer"
 }

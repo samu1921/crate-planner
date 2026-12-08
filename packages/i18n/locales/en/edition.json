@@ -1,1 +1,81 @@
-{}
+{
+  "back": "Overview",
+  "notFound": "This edition does not exist (any more).",
+  "orderNumber": "Order {number}",
+  "orderAssumed": "This order was reconstructed from an earlier one: the quantities are assumed, not confirmed.",
+  "picker": {
+    "none": "No matching article"
+  },
+  "pdf": {
+    "download": "Order PDF",
+    "language": "PDF language"
+  },
+  "status": {
+    "ordered": {
+      "button": "Mark as ordered",
+      "title": "Mark as ordered?",
+      "message": "The order gets its number and today’s date. You can still change lines afterwards.",
+      "confirm": "Mark as ordered"
+    },
+    "delivered": {
+      "button": "Mark as delivered",
+      "title": "Mark as delivered?",
+      "message": "Use this once the goods have arrived. The invoice settles the edition afterwards.",
+      "confirm": "Mark as delivered"
+    },
+    "changed": "Status changed to “{status}”.",
+    "unsavedNote": "Unsaved changes on this page are not part of the order yet."
+  },
+  "delete": {
+    "title": "Delete edition?",
+    "message": "{name} and its order lines will be deleted for good."
+  },
+  "facts": {
+    "title": "Key facts",
+    "saved": "Key facts saved.",
+    "discard": "Discard changes",
+    "eventDate": "Event date",
+    "supplier": "Supplier",
+    "supplierHint": "Can only be changed while all lines belong to the new supplier.",
+    "handover": "Handover",
+    "handoverAt": {
+      "delivery": "Delivery date and time",
+      "pickup": "Pickup date and time"
+    },
+    "returnAt": "Return of empties",
+    "location": "Location",
+    "invoiceRecipient": "Invoice recipient",
+    "headcount": "Headcount",
+    "contact": "Contact",
+    "contactName": "Contact person",
+    "contactPhone": "Contact phone",
+    "orderer": "Orderer",
+    "ordererHint": "Left empty, the club’s details from the settings are used.",
+    "ordererName": "Name",
+    "ordererPhone": "Phone",
+    "ordererEmail": "Email",
+    "notes": "Notes",
+    "notesHint": "Printed on the order PDF.",
+    "conflict": {
+      "title": "Changed in the meantime",
+      "message": "Someone else changed this edition after you opened it. Your input is still shown below. Reload to see the current version; your input will then be replaced.",
+      "reload": "Reload"
+    }
+  },
+  "invoice": {
+    "title": "Invoice",
+    "none": "No invoice recorded yet.",
+    "noneDraft": "The invoice is recorded after delivery.",
+    "applied": "The invoice is applied; the consumption is part of the order lines.",
+    "ready": "All lines match and the checks pass: ready to apply.",
+    "needsReview": "The invoice needs a review before it can be applied.",
+    "open": "Review invoice",
+    "enter": "Enter invoice",
+    "settle": "Settle with invoice"
+  },
+  "suggest": {
+    "discardTitle": "Discard unsaved changes?",
+    "discardMessage": "You have unsaved changes to the order lines. Applying the suggestion replaces the lines, so they would be lost.",
+    "discardConfirm": "Discard and apply"
+  }
+}

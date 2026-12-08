@@ -150,6 +150,14 @@ describe.skipIf(!databaseAvailable)('assortment and events', () => {
       expect(article.json().article).toMatchObject({ packageLabel: '24 × 0,33 l', variety: 'REST-Sorte' });
       const filtered = (await viewer('GET', `/api/articles?varietyId=${variety.json().variety.id}`)).json();
       expect(filtered.articles).toHaveLength(1);
+      const ordered = await editorCall('PATCH', `/api/varieties/${variety.json().variety.id}`, { sortOrder: -5 });
+      expect(ordered.json().variety.sortOrder).toBe(-5);
+      const customised = await editorCall('PATCH', `/api/articles/${article.json().article.id}`, { packageLabel: 'Kiste à 24' });
+      expect(customised.json().article).toMatchObject({ packageLabel: 'Kiste à 24', customPackageLabel: 'Kiste à 24' });
+      expect(article.json().article.customPackageLabel).toBeNull();
+      const fresh = (await viewer('GET', '/api/assortment')).json();
+      const treeArticle = fresh.categories.flatMap((c: any) => c.varieties).flatMap((v: any) => v.articles).find((a: any) => a.name === 'REST-Artikel');
+      expect(treeArticle.customPackageLabel).toBe('Kiste à 24');
       expect((await editorCall('PATCH', `/api/varieties/${variety.json().variety.id}`, { substituteVarietyId: variety.json().variety.id })).json().error).toBe('substituteCycle');
 
       const event = await editorCall('POST', '/api/events', { name: 'REST-Fest', defaultSupplierId: supplierId });

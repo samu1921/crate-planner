@@ -1,5 +1,44 @@
 {
   "title": "Overview",
-  "welcome": "Welcome, {username}.",
-  "placeholder": "Upcoming events and orders will appear here soon."
+  "subtitle": "Open editions and the orders behind them.",
+  "newEdition": "New edition",
+  "empty": {
+    "title": "No editions yet",
+    "description": "Create an event first, then plan its first edition here.",
+    "viewer": "Nothing has been planned yet.",
+    "toEvents": "Go to events"
+  },
+  "open": {
+    "title": "Open editions",
+    "none": "All editions are settled."
+  },
+  "settled": {
+    "title": "{count} settled edition | {count} settled editions"
+  },
+  "card": {
+    "eventDate": "Event",
+    "noDate": "no date yet",
+    "handover": {
+      "delivery": "Delivery",
+      "pickup": "Pickup"
+    },
+    "lines": "Order",
+    "lineCount": "{count} line | {count} lines",
+    "orderNumber": "Order no.",
+    "invoice": "Invoice: {status}",
+    "invoiceOutstanding": "Invoice outstanding"
+  },
+  "new": {
+    "title": "New edition",
+    "description": "Location, contacts and supplier are taken over from the previous edition.",
+    "event": "Event",
+    "eventPlaceholder": "Choose an event",
+    "year": "Year",
+    "eventDate": "Event date",
+    "eventDateHint": "Optional, can be added later.",
+    "noEvents": "There are no events yet. Create an event first.",
+    "toEvents": "Go to events",
+    "create": "Create edition",
+    "openExisting": "Open that edition"
+  }
 }

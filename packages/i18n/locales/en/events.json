@@ -1,1 +1,65 @@
-{}
+{
+  "title": "Events",
+  "subtitle": "Recurring events with their defaults. Each year's order is an edition.",
+  "add": "New event",
+  "emptyTitle": "No events yet",
+  "emptyDescription": "Create the first event, then add an edition for this year.",
+  "active": "Active",
+  "inactive": "Inactive",
+  "nameRequired": "Please enter a name.",
+  "backToList": "All events",
+  "createTitle": "New event",
+  "createDescription": "The defaults are copied into every new edition.",
+  "created": "Event “{name}” created.",
+  "saved": "Event saved.",
+  "deleted": "Event “{name}” deleted.",
+  "inUse": "“{name}” still has editions and cannot be deleted.",
+  "deleteTitle": "Delete event “{name}”?",
+  "deleteMessage": "This cannot be undone.",
+  "list": {
+    "caption": "Events",
+    "editions": "Editions",
+    "status": "Status",
+    "noEditions": "None yet",
+    "editionCount": "{count} edition | {count} editions"
+  },
+  "fields": {
+    "name": "Name",
+    "referenceEvent": "Reference event",
+    "referenceEventHint": "Its history is used for the forecast while this event has no editions of its own.",
+    "noReference": "None",
+    "defaultSupplier": "Default supplier",
+    "noSupplier": "None",
+    "defaultHandover": "Default handover",
+    "defaultHandoverHint": "Whether the supplier delivers or the club picks up.",
+    "defaultLocation": "Default location",
+    "defaultInvoiceRecipient": "Invoice recipient",
+    "defaultInvoiceRecipientHint": "Name and address as they should appear on the invoice.",
+    "defaultContactName": "Contact person",
+    "defaultContactPhone": "Contact phone",
+    "active": "Active",
+    "activeHint": "Inactive events are hidden from the overview."
+  },
+  "defaults": {
+    "title": "Defaults",
+    "description": "New editions start with these values."
+  },
+  "editions": {
+    "title": "Editions",
+    "caption": "Editions of {name}",
+    "year": "Year",
+    "date": "Event date",
+    "status": "Status",
+    "orderNumber": "Order number",
+    "empty": "No editions yet. Create the first one for this year."
+  },
+  "newEdition": {
+    "open": "New edition",
+    "title": "New edition of {name}",
+    "description": "The other details come from the event's defaults and the previous edition.",
+    "year": "Year",
+    "date": "Event date",
+    "dateHint": "Optional. Picking a date sets the year.",
+    "submit": "Create edition"
+  }
+}

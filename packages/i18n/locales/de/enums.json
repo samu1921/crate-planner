@@ -1,9 +1,50 @@
 {
-  "role": { "admin": "Administrator", "editor": "Bearbeiter", "viewer": "Betrachter" },
-  "locale": { "de": "Deutsch", "en": "English" },
-  "editionStatus": { "draft": "Entwurf", "ordered": "Bestellt", "delivered": "Geliefert", "settled": "Abgerechnet" },
-  "handover": { "delivery": "Lieferung", "pickup": "Abholung" },
-  "orderLineOrigin": { "suggestion": "Vorschlag", "manual": "Manuell", "invoice": "Rechnung", "assumed": "Angenommen" },
-  "invoiceStatus": { "pending_review": "Zu prüfen", "applied": "Übernommen" },
-  "channel": { "web": "Web", "mcp": "Claude" }
+  "role": {
+    "admin": "Administrator",
+    "editor": "Bearbeiter",
+    "viewer": "Betrachter"
+  },
+  "locale": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "editionStatus": {
+    "draft": "Entwurf",
+    "ordered": "Bestellt",
+    "delivered": "Geliefert",
+    "settled": "Abgerechnet"
+  },
+  "handover": {
+    "delivery": "Lieferung",
+    "pickup": "Abholung"
+  },
+  "orderLineOrigin": {
+    "suggestion": "Vorschlag",
+    "manual": "Manuell",
+    "invoice": "Rechnung",
+    "assumed": "Angenommen"
+  },
+  "invoiceStatus": {
+    "pending_review": "Zu prüfen",
+    "applied": "Übernommen"
+  },
+  "channel": {
+    "web": "Web",
+    "mcp": "Claude"
+  },
+  "invoiceLineStatus": {
+    "matched": "Zugeordnet",
+    "unmatched": "Offen",
+    "deposit": "Pfand"
+  },
+  "invoiceMatchVia": {
+    "alias": "Gelernt",
+    "articleNo": "Artikelnummer",
+    "fuzzy": "Name ähnlich",
+    "confirmed": "Bestätigt"
+  },
+  "forecastBasis": {
+    "event": "Eigene Veranstaltung",
+    "reference": "Referenzveranstaltung"
+  }
 }

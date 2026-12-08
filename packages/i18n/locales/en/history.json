@@ -1,1 +1,14 @@
-{}
+{
+  "title": "History of this event",
+  "description": "Ordered / consumed per variety, newest edition first.",
+  "unit": "Unit",
+  "units": "Bottles",
+  "litres": "Litres",
+  "variety": "Variety",
+  "caption": "Ordered and consumed per variety for {event}",
+  "legend": "Each cell reads “ordered / consumed”. A dash means not settled yet.",
+  "empty": "There are no earlier editions of this event yet.",
+  "assumed": "Assumed",
+  "assumedHint": "The order of this edition was reconstructed, not confirmed.",
+  "soldOut": "Sold out"
+}

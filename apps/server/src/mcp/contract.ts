@@ -98,10 +98,12 @@ const orderLineOut = z.object({
   consumedUnits: z.number().nullable(),
   soldOut: z.boolean(),
   manualOverride: z.boolean(),
+  note: z.string().nullable().optional().describe('Free remark on the line (internal, not printed on the order PDF)'),
   origin: z.enum(['suggestion', 'manual', 'invoice', 'assumed']),
   explanation: z.string().nullable().describe('Forecast explanation in the user\'s locale, if forecast'),
 });
 const editionOut = editionSummary.extend({
+  eventId: z.uuid().optional().describe('The event this edition belongs to'),
   handover: z.enum(['delivery', 'pickup']),
   handoverAt: z.string().nullable().describe('Local time, club time zone'),
   returnAt: z.string().nullable(),
@@ -266,6 +268,7 @@ export const TOOLS = {
                   volumeMl: z.number(),
                   unitsPerPackage: z.number(),
                   packageLabel: z.string(),
+                  customPackageLabel: z.string().nullable().optional(),
                   active: z.boolean(),
                 }),
               ),
@@ -502,6 +505,7 @@ export const TOOLS = {
       substitute: ref('Variety').nullable().optional(),
       substituteFactor: z.number().min(0).max(5).optional(),
       active: z.boolean().optional(),
+      sortOrder: z.number().int().optional().describe('Position within its category (ascending)'),
     }),
     outputSchema: upsertOut(z.object({ ...named, category: z.string(), substitute: z.string().nullable(), substituteFactor: z.number(), active: z.boolean() })),
   },
@@ -525,7 +529,7 @@ export const TOOLS = {
       active: z.boolean().optional(),
     }),
     outputSchema: upsertOut(
-      z.object({ ...named, supplier: z.string(), variety: z.string(), supplierArticleNo: z.string().nullable(), volumeMl: z.number(), unitsPerPackage: z.number(), packageLabel: z.string(), active: z.boolean() }),
+      z.object({ ...named, supplier: z.string(), variety: z.string(), supplierArticleNo: z.string().nullable(), volumeMl: z.number(), unitsPerPackage: z.number(), packageLabel: z.string(), customPackageLabel: z.string().nullable().optional(), active: z.boolean() }),
     ),
   },
 

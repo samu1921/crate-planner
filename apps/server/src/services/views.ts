@@ -93,6 +93,7 @@ export async function loadEditionView(db: Executor, actor: Actor, editionId: str
           consumedUnits: line.consumedUnits,
           soldOut: line.soldOut,
           manualOverride: line.manualOverride,
+          note: line.note,
           origin: line.origin,
           explanation: forecastLine
             ? describeForecastLine(forecastLine, { variety: variety.name, article: article.name, packageLabel: label }, t, actor.locale)
@@ -107,6 +108,7 @@ export async function loadEditionView(db: Executor, actor: Actor, editionId: str
   const local = (d: Date | null) => (d ? utcToLocal(d, club.timezone) : null);
   return {
     ...editionSummaryOf(edition, row.eventName),
+    eventId: edition.eventId,
     handover: edition.handover,
     handoverAt: local(edition.handoverAt),
     returnAt: local(edition.returnAt),

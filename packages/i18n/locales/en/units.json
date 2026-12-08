@@ -1,5 +1,6 @@
 {
   "packages": "{count} crate | {count} crates",
   "bottles": "{count} bottle | {count} bottles",
-  "litres": "{value} l"
+  "litres": "{value} l",
+  "people": "{count} person | {count} people"
 }

@@ -1,1 +1,36 @@
-{}
+{
+  "title": "Order",
+  "description": "Suggested quantities next to what is ordered. Changes are saved together.",
+  "descriptionSettled": "What was ordered and what was consumed according to the invoice.",
+  "alreadyOrdered": "This order has already been placed. Changes here are not sent to the supplier by themselves.",
+  "add": "Add article",
+  "addPlaceholder": "Search articles of this supplier",
+  "empty": "No order lines yet. Run the suggestion or add articles.",
+  "emptyReadonly": "No order lines yet.",
+  "columns": {
+    "article": "Article",
+    "suggested": "Suggestion",
+    "ordered": "Ordered",
+    "origin": "Origin",
+    "consumed": "Consumption",
+    "soldOut": "Sold out"
+  },
+  "noSuggestion": "Not part of a suggestion",
+  "orderedFor": "Ordered crates of {article}",
+  "willRemove": "will be removed",
+  "remove": "Remove {article}",
+  "undo": "Undo",
+  "manualOverride": "Changed by hand",
+  "manualOverrideHint": "Changed by hand: a new suggestion keeps this quantity unless you choose to overwrite it.",
+  "total": "Total",
+  "unsaved": "{count} unsaved change | {count} unsaved changes",
+  "discard": "Discard",
+  "save": "Save order",
+  "saved": "Order saved.",
+  "consumedOf": "{consumed} of {ordered} bottles ({litres})",
+  "consumedNotOrdered": "{bottles} bottles, not ordered ({litres})",
+  "soldOut": "Sold out",
+  "soldOutHint": "Setting “sold out” by hand pins the value: the invoice no longer decides it.",
+  "noteFor": "Note for {article}",
+  "notePlaceholder": "Note (internal only)"
+}

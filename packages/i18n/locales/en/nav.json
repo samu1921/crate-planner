@@ -5,5 +5,10 @@
   "club": "Club",
   "account": "Account",
   "login": "Sign in",
-  "logout": "Sign out"
+  "logout": "Sign out",
+  "events": "Events",
+  "assortment": "Assortment",
+  "edition": "Edition",
+  "event": "Event",
+  "invoice": "Invoice"
 }

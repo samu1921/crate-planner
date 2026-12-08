@@ -28,5 +28,9 @@
   "nameTaken": "Dieser Name ist schon vergeben.",
   "jsonRequired": "Die Anfrage muss als JSON gesendet werden.",
   "tooManyRequests": "Zu viele Versuche. Bitte warten Sie einen Moment.",
-  "pdfRendererUnavailable": "Der PDF-Dienst ist gerade nicht erreichbar."
+  "pdfRendererUnavailable": "Der PDF-Dienst ist gerade nicht erreichbar.",
+  "validationField": "Die Eingabe ist ungültig: {field}.",
+  "forbiddenRole": "Dafür ist die Rolle „{role}“ nötig.",
+  "ambiguousRefCandidates": "Die Angabe ist nicht eindeutig. Möglich sind: {candidates}.",
+  "unknownRefNamed": "„{ref}“ wurde nicht gefunden."
 }

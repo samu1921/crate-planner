@@ -1,126 +1,97 @@
 <script setup lang="ts">
-import { LOCALES, ROLES, type Locale, type Role } from '@crate-planner/domain';
-import { UserPlus } from '@lucide/vue';
-import { onMounted, ref } from 'vue';
+import { KeyRound, Pencil, Plus, Trash2 } from '@lucide/vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { api, errorText } from '../lib/api.js';
+import { useRemove } from '../components/assortment/remove.js';
+import PasswordResetDialog from '../components/users/PasswordResetDialog.vue';
+import UserDialog from '../components/users/UserDialog.vue';
+import PageHeader from '../components/ui/PageHeader.vue';
+import UiAlert from '../components/ui/UiAlert.vue';
+import UiBadge from '../components/ui/UiBadge.vue';
+import UiButton from '../components/ui/UiButton.vue';
+import UiIconButton from '../components/ui/UiIconButton.vue';
+import UiLoadState from '../components/ui/UiLoadState.vue';
+import UiTable from '../components/ui/UiTable.vue';
+import { useAsync } from '../composables/useAsync.js';
+import { useFormat } from '../composables/useFormat.js';
+import * as usersApi from '../lib/api/users.js';
+import type { UserAccount } from '../lib/api/types.js';
 import { useAuthStore } from '../stores/auth.js';
+import { useClubStore } from '../stores/club.js';
 
-interface Account {
-  id: string;
-  username: string;
-  role: Role;
-  locale: Locale;
-}
-
-const { t, te } = useI18n();
+const { t } = useI18n();
+const { instantDate } = useFormat();
 const auth = useAuthStore();
-const accounts = ref<Account[]>([]);
-const form = ref({ username: '', password: '', role: 'viewer' as Role, locale: 'de' as Locale });
-const error = ref('');
-const message = ref('');
+const club = useClubStore();
+const remove = useRemove();
+const state = useAsync(async () => {
+  const [list] = await Promise.all([usersApi.listUsers(), club.ensure().catch(() => null)]);
+  return list.users;
+});
 
-async function load() {
-  accounts.value = (await api<{ users: Account[] }>('GET', '/api/users')).users;
-}
-onMounted(() => void load().catch((e) => (error.value = errorText(t, te, e))));
+const rows = computed(() => [...(state.data.value ?? [])].sort((a, b) => a.username.localeCompare(b.username)));
+const columns = computed(() => [
+  { key: 'username', label: t('users.username'), rowHeader: true },
+  { key: 'role', label: t('users.role') },
+  { key: 'locale', label: t('users.locale') },
+  { key: 'createdAt', label: t('users.createdAt') },
+  { key: 'actions', label: t('common.actions'), labelHidden: true, align: 'end' as const },
+]);
+const isSelf = (user: UserAccount) => user.id === auth.user?.id;
 
-async function run(action: () => Promise<unknown>, success: string) {
-  error.value = '';
-  message.value = '';
-  try {
-    await action();
-    message.value = success;
-    await load();
-  } catch (e) {
-    error.value = errorText(t, te, e);
-    // The list may be stale after a conflict (e.g. the user was removed meanwhile)
-    await load().catch(() => null);
-  }
+const dialogOpen = ref(false);
+const editing = ref<UserAccount | null>(null);
+const resetOpen = ref(false);
+const resetting = ref<UserAccount | null>(null);
+function openDialog(user: UserAccount | null) {
+  editing.value = user;
+  dialogOpen.value = true;
+}
+function openReset(user: UserAccount) {
+  resetting.value = user;
+  resetOpen.value = true;
 }
 
-const create = () =>
-  run(async () => {
-    await api('POST', '/api/users', form.value);
-    form.value = { username: '', password: '', role: 'viewer', locale: form.value.locale };
-  }, t('users.created'));
-const setRole = (a: Account, role: Role) => run(() => api('PATCH', `/api/users/${a.id}`, { role }), t('users.saved'));
-function resetPassword(a: Account) {
-  const password = prompt(t('users.resetPrompt', { name: a.username }));
-  if (password) void run(() => api('PATCH', `/api/users/${a.id}`, { password }), t('users.passwordReset', { name: a.username }));
-}
-function remove(a: Account) {
-  if (confirm(t('users.deleteConfirm', { name: a.username }))) void run(() => api('DELETE', `/api/users/${a.id}`), t('users.deleted'));
+async function removeUser(user: UserAccount) {
+  const done = await remove({
+    title: t('users.deleteTitle', { name: user.username }),
+    message: t('users.deleteMessage'),
+    success: t('users.deleted', { name: user.username }),
+    action: () => usersApi.deleteUser(user.id),
+  });
+  // Also after a failure: another admin may have changed the list meanwhile
+  await state.run();
+  return done;
 }
 </script>
 
 <template>
-  <div class="page stack">
-    <h1>{{ t('users.title') }}</h1>
-    <section class="card">
-      <p class="muted small">{{ t('users.rolesHint') }}</p>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">{{ t('users.username') }}</th>
-              <th scope="col">{{ t('users.role') }}</th>
-              <th scope="col">{{ t('users.locale') }}</th>
-              <th scope="col"><span class="visually-hidden">{{ t('common.actions') }}</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="a in accounts" :key="a.id">
-              <th scope="row">
-                {{ a.username }}
-                <span v-if="a.id === auth.user?.id" class="badge">{{ t('common.you') }}</span>
-              </th>
-              <td>
-                <select :value="a.role" :aria-label="`${t('users.role')}: ${a.username}`" @change="setRole(a, ($event.target as HTMLSelectElement).value as Role)">
-                  <option v-for="r in ROLES" :key="r" :value="r">{{ t(`enums.role.${r}`) }}</option>
-                </select>
-              </td>
-              <td>{{ t(`enums.locale.${a.locale}`) }}</td>
-              <td class="button-row">
-                <button type="button" class="button secondary small" @click="resetPassword(a)">{{ t('users.resetPassword') }}</button>
-                <button v-if="a.id !== auth.user?.id" type="button" class="button secondary small" @click="remove(a)">{{ t('common.delete') }}</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="card" aria-labelledby="create-user">
-      <h2 id="create-user"><UserPlus aria-hidden="true" />{{ t('users.create') }}</h2>
-      <form class="fields" @submit.prevent="create">
-        <label class="field">
-          <span>{{ t('users.username') }}</span>
-          <input v-model.trim="form.username" type="text" required minlength="2" maxlength="100" autocomplete="off" />
-        </label>
-        <label class="field">
-          <span>{{ t('users.password') }}</span>
-          <input v-model="form.password" type="password" required minlength="12" maxlength="500" autocomplete="new-password" />
-        </label>
-        <label class="field">
-          <span>{{ t('users.role') }}</span>
-          <select v-model="form.role">
-            <option v-for="r in ROLES" :key="r" :value="r">{{ t(`enums.role.${r}`) }}</option>
-          </select>
-        </label>
-        <label class="field">
-          <span>{{ t('users.locale') }}</span>
-          <select v-model="form.locale">
-            <option v-for="code in LOCALES" :key="code" :value="code">{{ t(`enums.locale.${code}`) }}</option>
-          </select>
-        </label>
-        <div class="field form-actions">
-          <button type="submit" class="button">{{ t('users.create') }}</button>
-        </div>
-      </form>
-    </section>
-
-    <p v-if="message" class="muted" role="status">{{ message }}</p>
-    <p v-if="error" class="warning-text" role="alert">{{ error }}</p>
+  <div class="page">
+    <PageHeader :title="t('users.title')" :subtitle="t('users.subtitle')">
+      <template #actions>
+        <UiButton @click="openDialog(null)"><template #icon><Plus aria-hidden="true" /></template>{{ t('users.add') }}</UiButton>
+      </template>
+    </PageHeader>
+    <UiAlert variant="info">{{ t('users.rolesHint') }}</UiAlert>
+    <UiLoadState :loading="state.loading.value" :error="state.error.value" :ready="state.loaded.value" @retry="state.retry">
+      <UiTable :columns="columns" :rows="rows" row-key="id" :caption="t('users.caption')">
+        <template #cell-username="{ row }">
+          {{ row.username }}
+          <UiBadge v-if="isSelf(row)" tone="accent">{{ t('common.you') }}</UiBadge>
+        </template>
+        <template #cell-role="{ row }">{{ t(`enums.role.${row.role}`) }}</template>
+        <template #cell-locale="{ row }">{{ t(`enums.locale.${row.locale}`) }}</template>
+        <template #cell-createdAt="{ row }">{{ instantDate(row.createdAt) }}</template>
+        <template #cell-actions="{ row }">
+          <div class="cluster end">
+            <UiIconButton :label="t('users.editLabel', { name: row.username })" @click="openDialog(row)"><Pencil aria-hidden="true" /></UiIconButton>
+            <UiIconButton :label="t('users.resetLabel', { name: row.username })" @click="openReset(row)"><KeyRound aria-hidden="true" /></UiIconButton>
+            <UiIconButton v-if="!isSelf(row)" variant="danger" :label="t('users.deleteLabel', { name: row.username })" @click="removeUser(row)"><Trash2 aria-hidden="true" /></UiIconButton>
+          </div>
+        </template>
+      </UiTable>
+    </UiLoadState>
+    <UserDialog v-model:open="dialogOpen" :user="editing" :default-locale="club.club?.defaultLocale ?? 'de'" @saved="state.run()" />
+    <PasswordResetDialog v-model:open="resetOpen" :user="resetting" />
   </div>
 </template>

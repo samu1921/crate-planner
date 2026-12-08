@@ -1,5 +1,44 @@
 {
   "title": "Übersicht",
-  "welcome": "Willkommen, {username}.",
-  "placeholder": "Hier erscheinen demnächst die anstehenden Veranstaltungen und Bestellungen."
+  "subtitle": "Offene Termine und die Bestellungen dazu.",
+  "newEdition": "Neuer Termin",
+  "empty": {
+    "title": "Noch keine Termine",
+    "description": "Legen Sie zuerst eine Veranstaltung an, dann planen Sie hier den ersten Termin.",
+    "viewer": "Es wurde noch nichts geplant.",
+    "toEvents": "Zu den Veranstaltungen"
+  },
+  "open": {
+    "title": "Offene Termine",
+    "none": "Alle Termine sind abgerechnet."
+  },
+  "settled": {
+    "title": "{count} abgerechneter Termin | {count} abgerechnete Termine"
+  },
+  "card": {
+    "eventDate": "Termin",
+    "noDate": "noch kein Datum",
+    "handover": {
+      "delivery": "Lieferung",
+      "pickup": "Abholung"
+    },
+    "lines": "Bestellung",
+    "lineCount": "{count} Position | {count} Positionen",
+    "orderNumber": "Bestellnr.",
+    "invoice": "Rechnung: {status}",
+    "invoiceOutstanding": "Rechnung steht aus"
+  },
+  "new": {
+    "title": "Neuer Termin",
+    "description": "Ort, Ansprechpartner und Lieferant werden vom letzten Termin übernommen.",
+    "event": "Veranstaltung",
+    "eventPlaceholder": "Veranstaltung wählen",
+    "year": "Jahr",
+    "eventDate": "Termin",
+    "eventDateHint": "Optional, kann später ergänzt werden.",
+    "noEvents": "Es gibt noch keine Veranstaltungen. Legen Sie zuerst eine an.",
+    "toEvents": "Zu den Veranstaltungen",
+    "create": "Termin anlegen",
+    "openExisting": "Diesen Termin öffnen"
+  }
 }

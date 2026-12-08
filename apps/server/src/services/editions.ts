@@ -7,6 +7,7 @@ import { editions, events, invoices, orderLines } from '../db/schema.js';
 import { ApiError, conflict, notFound } from '../errors.js';
 import type { TOOLS } from '../mcp/contract.js';
 import { writeAudit } from './audit.js';
+import { utcToLocal } from '../lib/time.js';
 import { loadCatalog, loadClub, need } from './catalog.js';
 import { resolveEdition, resolveRef } from './refs.js';
 import { assertRole, inTransaction, isUniqueViolation, todayIn, validationError } from './support.js';
@@ -90,6 +91,8 @@ export async function listEditions(db: Executor, actor: Actor, filter: EditionLi
       eventId: r.edition.eventId,
       supplierId: r.edition.supplierId,
       headcount: r.edition.headcount,
+      handover: r.edition.handover,
+      handoverAt: r.edition.handoverAt ? utcToLocal(r.edition.handoverAt, club.timezone) : null,
       location: r.edition.location,
       orderDate: r.edition.orderDate,
       lineCount: r.lineCount,

@@ -77,6 +77,7 @@ async function articleViewOf(db: Executor, actor: Actor, row: typeof articles.$i
     volumeMl: row.volumeMl,
     unitsPerPackage: row.unitsPerPackage,
     packageLabel: labelOf(row, actor.locale),
+    customPackageLabel: row.packageLabel,
     active: row.active,
   };
 }
@@ -106,6 +107,7 @@ export async function listAssortment(db: Executor, actor: Actor, input: Input<'l
             volumeMl: a.volumeMl,
             unitsPerPackage: a.unitsPerPackage,
             packageLabel: labelOf(a, locale),
+            customPackageLabel: a.packageLabel,
             active: a.active,
           }));
         return {
@@ -262,6 +264,7 @@ async function varietyFields(db: Executor, actor: Actor, varietyId: string | nul
   }
   if (input.substituteFactor !== undefined) fields.substituteFactor = input.substituteFactor;
   if (input.active !== undefined) fields.active = input.active;
+  if (input.sortOrder !== undefined) fields.sortOrder = input.sortOrder;
   return fields;
 }
 

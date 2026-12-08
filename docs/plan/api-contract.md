@@ -44,15 +44,15 @@ All entities are scoped to the caller's club; ids of other clubs answer `404 not
 | GET/POST | `/api/categories` | viewer/editor | |
 | PATCH/DELETE | `/api/categories/:id` | editor/admin | |
 | GET/POST | `/api/varieties` | viewer/editor | |
-| PATCH/DELETE | `/api/varieties/:id` | editor/admin | (`substituteCycle` if A→B→A) |
-| GET/POST | `/api/articles` | viewer/editor | `?supplierId=&varietyId=&includeInactive=` |
+| PATCH/DELETE | `/api/varieties/:id` | editor/admin | (`substituteCycle` if A→B→A); body may carry `sortOrder` (ascending within the category) |
+| GET/POST | `/api/articles` | viewer/editor | `?supplierId=&varietyId=&includeInactive=`; views carry `packageLabel` (rendered) and `customPackageLabel` (stored raw label or null, also in the `/api/assortment` tree) |
 | PATCH/DELETE | `/api/articles/:id` | editor/admin | |
 | GET/POST | `/api/events` | viewer/editor | |
 | GET/PATCH/DELETE | `/api/events/:id` | viewer/editor/admin | (`referenceCycle`) |
 | GET | `/api/events/:id/history` | viewer | `EventHistory` + names (`?maxEditions=5`) |
-| GET | `/api/editions` | viewer | `?status=&eventId=&upcoming=true` → summaries incl. event name, line count, invoice status |
+| GET | `/api/editions` | viewer | `?status=&eventId=&upcoming=true` → summaries incl. event name, `eventId`, `supplierId`, `handover`, `handoverAt` (club-local), line count, invoice status |
 | POST | `/api/editions` | editor | `{ eventId, year, …facts }` → 201 edition (prefill as MCP `create_edition`; `editionExists`) |
-| GET | `/api/editions/:id` | viewer | edition + lines + latest forecast + invoice status |
+| GET | `/api/editions/:id` | viewer | edition (incl. `eventId`) + lines (incl. `note`) + latest forecast + invoice status. `latestForecast.stale` is true only when the order lines (article, ordered packages, manual flag), headcount or supplier changed since the forecast; notes, dates and contacts do not. Forecasts stored before the fingerprint existed fall back to "the edition version moved" |
 | PATCH | `/api/editions/:id` | editor | `{ expectedVersion, …facts, status? }` (`versionConflict`, `invalidStatusTransition`) |
 | DELETE | `/api/editions/:id` | admin | only `draft` (`editionNotDraft`) |
 | PUT | `/api/editions/:id/lines` | editor | `{ mode: 'merge'\|'replace', lines: [{ articleId, packages, note? }] }` |

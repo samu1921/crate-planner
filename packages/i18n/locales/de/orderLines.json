@@ -1,1 +1,36 @@
-{}
+{
+  "title": "Bestellung",
+  "description": "Vorgeschlagene Mengen neben dem, was bestellt ist. Änderungen werden gemeinsam gespeichert.",
+  "descriptionSettled": "Was bestellt wurde und was laut Rechnung verbraucht wurde.",
+  "alreadyOrdered": "Diese Bestellung wurde bereits aufgegeben. Änderungen hier gehen nicht von selbst an den Lieferanten.",
+  "add": "Artikel hinzufügen",
+  "addPlaceholder": "Artikel dieses Lieferanten suchen",
+  "empty": "Noch keine Bestellpositionen. Lassen Sie einen Vorschlag berechnen oder fügen Sie Artikel hinzu.",
+  "emptyReadonly": "Noch keine Bestellpositionen.",
+  "columns": {
+    "article": "Artikel",
+    "suggested": "Vorschlag",
+    "ordered": "Bestellt",
+    "origin": "Herkunft",
+    "consumed": "Verbrauch",
+    "soldOut": "Ausverkauft"
+  },
+  "noSuggestion": "Nicht Teil eines Vorschlags",
+  "orderedFor": "Bestellte Kisten für {article}",
+  "willRemove": "wird entfernt",
+  "remove": "{article} entfernen",
+  "undo": "Rückgängig",
+  "manualOverride": "Von Hand geändert",
+  "manualOverrideHint": "Von Hand geändert: Ein neuer Vorschlag behält diese Menge, außer Sie wählen „überschreiben“.",
+  "total": "Gesamt",
+  "unsaved": "{count} ungespeicherte Änderung | {count} ungespeicherte Änderungen",
+  "discard": "Verwerfen",
+  "save": "Bestellung speichern",
+  "saved": "Bestellung gespeichert.",
+  "consumedOf": "{consumed} von {ordered} Flaschen ({litres})",
+  "consumedNotOrdered": "{bottles} Flaschen, nicht bestellt ({litres})",
+  "soldOut": "Ausverkauft",
+  "soldOutHint": "Wer „ausverkauft“ von Hand setzt, legt den Wert fest: Die Rechnung entscheidet dann nicht mehr darüber.",
+  "noteFor": "Notiz zu {article}",
+  "notePlaceholder": "Notiz (nur intern)"
+}

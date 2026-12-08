@@ -1,24 +1,104 @@
 <script setup lang="ts">
 import { LOCALES, type Locale } from '@crate-planner/domain';
-import { ChevronDown, CircleUser, Languages, LayoutDashboard, LogIn, LogOut, Moon, Sun, SunMoon, UserCog } from '@lucide/vue';
-import { onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue';
+import { Boxes, Building2, CalendarDays, ChevronDown, CircleUser, Languages, LayoutDashboard, LogIn, LogOut, Moon, Sun, SunMoon, UserCog } from '@lucide/vue';
+import { computed, nextTick, onBeforeUnmount, onErrorCaptured, onMounted, ref, watch, watchEffect } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
 import AppLogo from './components/AppLogo.vue';
-import { errorText } from './lib/api.js';
+import UiAlert from './components/ui/UiAlert.vue';
+import UiButton from './components/ui/UiButton.vue';
+import UiConfirmDialog from './components/ui/UiConfirmDialog.vue';
+import UiToastHost from './components/ui/UiToastHost.vue';
+import { useNotify } from './composables/useNotify.js';
+import { setUnauthorizedHandler } from './lib/http.js';
 import { nextThemePreference, setThemePreference, THEME_PREFERENCES, themePreference } from './lib/theme.js';
+import { pageTitle } from './lib/title.js';
 import { useAuthStore } from './stores/auth.js';
+import { useAssortmentStore } from './stores/assortment.js';
+import { useClubStore } from './stores/club.js';
 
-const { t, te, locale } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const auth = useAuthStore();
+const club = useClubStore();
+const assortment = useAssortmentStore();
+const notify = useNotify();
 const version = `v${__APP_VERSION__}`;
 
-// Browser tab: "Overview – crate-planner"
+// Browser tab: "Weihnachtsfeier 2026 – crate-planner", else "Overview – crate-planner"
 watchEffect(() => {
-  document.title = route.meta.title ? `${t(route.meta.title)} – ${t('common.appName')}` : t('common.appName');
+  const title = pageTitle.value ?? (route.meta.title ? t(route.meta.title) : null);
+  document.title = title ? `${title} – ${t('common.appName')}` : t('common.appName');
 });
+
+// --- Navigation ---
+interface NavItem {
+  name: string;
+  label: string;
+  icon: typeof LayoutDashboard;
+  /** Route names that belong to this section (an edition page highlights "Overview") */
+  sections: string[];
+  role?: 'admin';
+}
+const navItems: NavItem[] = [
+  { name: 'dashboard', label: 'nav.dashboard', icon: LayoutDashboard, sections: ['dashboard', 'edition', 'invoice'] },
+  { name: 'events', label: 'nav.events', icon: CalendarDays, sections: ['events', 'event'] },
+  { name: 'assortment', label: 'nav.assortment', icon: Boxes, sections: ['assortment'] },
+  { name: 'users', label: 'nav.users', icon: UserCog, sections: ['users'], role: 'admin' },
+  { name: 'club', label: 'nav.club', icon: Building2, sections: ['club'], role: 'admin' },
+];
+const visibleNav = computed(() => navItems.filter((item) => !item.role || auth.can(item.role)));
+const isActive = (item: NavItem) => item.sections.includes(String(route.name));
+
+// Club data every screen needs is loaded once after sign-in and dropped on sign-out
+watch(
+  () => auth.user?.id,
+  (id) => {
+    if (id) void club.ensure().catch(() => undefined);
+    else {
+      club.reset();
+      assortment.reset();
+    }
+  },
+  { immediate: true },
+);
+
+// --- Focus and scroll on page change: a screen reader announces the new page, the keyboard starts at its top ---
+const main = ref<HTMLElement | null>(null);
+async function focusMain() {
+  await nextTick();
+  const heading = main.value?.querySelector<HTMLElement>('h1');
+  (heading ?? main.value)?.focus({ preventScroll: true });
+}
+watch(() => route.path, () => void focusMain());
+
+// --- Errors that leave nothing to show: a chunk that failed to load (new release, flaky network) or a crashed view ---
+const fatal = ref<'chunk' | 'render' | null>(null);
+const CHUNK_ERROR = /dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i;
+router.onError((error) => {
+  if (CHUNK_ERROR.test(String((error as Error)?.message ?? error))) fatal.value = 'chunk';
+  else throw error;
+});
+router.afterEach((_to, _from, failure) => {
+  if (!failure) fatal.value = null;
+});
+onErrorCaptured((error, _instance, info) => {
+  console.error(error);
+  // A failed click or submit is a message, not the end of the page; only a view that cannot render is
+  if (info.includes('handler') || info.includes('watcher')) notify.error(error);
+  else fatal.value = 'render';
+  return false;
+});
+const reload = () => window.location.reload();
+
+// A session that ended while the page was open: back to the login page, returning here afterwards
+setUnauthorizedHandler(() => {
+  if (route.name === 'login' || !auth.user) return;
+  auth.expire();
+  void router.replace({ name: 'login', query: { redirect: route.fullPath } });
+});
+onBeforeUnmount(() => setUnauthorizedHandler(undefined));
 
 // --- User menu: account, appearance, language, sign-out ---
 const menu = ref<HTMLDetailsElement | null>(null);
@@ -42,14 +122,12 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeyDown);
 });
 
-const switchError = ref('');
 async function onLocaleChange(event: Event) {
-  switchError.value = '';
   try {
     await auth.changeLocale((event.target as HTMLSelectElement).value as Locale);
   } catch (error) {
     // The page already switched; only saving it to the account failed
-    switchError.value = errorText(t, te, error);
+    notify.error(error);
   }
 }
 
@@ -63,17 +141,17 @@ const cycleTheme = () => setThemePreference(nextThemePreference(themePreference.
 </script>
 
 <template>
+  <a class="skip-link" href="#main" @click.prevent="main?.focus()">{{ t('common.skipToContent') }}</a>
   <header class="app-header">
     <RouterLink to="/" class="brand" :aria-label="t('common.appName')">
-      <AppLogo />
+      <img v-if="club.logoUrl" :src="club.logoUrl" class="brand-logo" alt="" />
+      <AppLogo v-else />
       <span>{{ t('common.appName') }}</span>
     </RouterLink>
+    <span v-if="auth.user" class="brand-club">{{ auth.user.club.shortName }}</span>
     <nav v-if="auth.user" class="app-nav" :aria-label="t('nav.label')">
-      <RouterLink :to="{ name: 'dashboard' }" active-class="active" :title="t('nav.dashboard')">
-        <LayoutDashboard aria-hidden="true" /><span class="nav-label">{{ t('nav.dashboard') }}</span>
-      </RouterLink>
-      <RouterLink v-if="auth.isAdmin" :to="{ name: 'users' }" active-class="active" :title="t('nav.users')">
-        <UserCog aria-hidden="true" /><span class="nav-label">{{ t('nav.users') }}</span>
+      <RouterLink v-for="item in visibleNav" :key="item.name" :to="{ name: item.name }" :class="{ active: isActive(item) }" :aria-current="isActive(item) ? 'page' : undefined">
+        <component :is="item.icon" aria-hidden="true" /><span class="nav-label">{{ t(item.label) }}</span>
       </RouterLink>
     </nav>
     <div class="header-tools">
@@ -125,11 +203,16 @@ const cycleTheme = () => setThemePreference(nextThemePreference(themePreference.
       </template>
     </div>
   </header>
-  <main class="app-main">
-    <p v-if="switchError" class="warning-text" role="alert">{{ switchError }}</p>
-    <RouterView />
+  <main id="main" ref="main" class="app-main" tabindex="-1">
+    <UiAlert v-if="fatal" variant="error" :title="t(fatal === 'chunk' ? 'common.chunkError.title' : 'common.appError.title')">
+      {{ t(fatal === 'chunk' ? 'common.chunkError.message' : 'common.appError.message') }}
+      <template #actions><UiButton @click="reload">{{ t('common.reload') }}</UiButton></template>
+    </UiAlert>
+    <RouterView v-else />
   </main>
   <footer class="app-footer">
     <span>{{ t('common.appName') }} {{ version }}</span>
   </footer>
+  <UiConfirmDialog />
+  <UiToastHost />
 </template>

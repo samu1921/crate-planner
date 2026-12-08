@@ -1,1 +1,14 @@
-{}
+{
+  "title": "Verlauf dieser Veranstaltung",
+  "description": "Bestellt / verbraucht je Sorte, neuester Termin zuerst.",
+  "unit": "Einheit",
+  "units": "Flaschen",
+  "litres": "Liter",
+  "variety": "Sorte",
+  "caption": "Bestellt und verbraucht je Sorte bei {event}",
+  "legend": "Jede Zelle zeigt „bestellt / verbraucht“. Ein Strich heißt: noch nicht abgerechnet.",
+  "empty": "Es gibt noch keine früheren Termine dieser Veranstaltung.",
+  "assumed": "Angenommen",
+  "assumedHint": "Die Bestellung dieses Termins wurde rekonstruiert, nicht bestätigt.",
+  "soldOut": "Ausverkauft"
+}

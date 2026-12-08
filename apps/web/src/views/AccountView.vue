@@ -1,89 +1,139 @@
 <script setup lang="ts">
 import { LOCALES, type Locale } from '@crate-planner/domain';
-import { KeyRound, Languages } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useServerError } from '../composables/useServerError.js';
 import ConnectedApps from '../components/ConnectedApps.vue';
-import { api, errorText } from '../lib/api.js';
+import { MIN_PASSWORD_LENGTH, usePasswordHint } from '../components/users/passwordStrength.js';
+import PageHeader from '../components/ui/PageHeader.vue';
+import UiAlert from '../components/ui/UiAlert.vue';
+import UiButton from '../components/ui/UiButton.vue';
+import UiField from '../components/ui/UiField.vue';
+import UiInput from '../components/ui/UiInput.vue';
+import UiSection from '../components/ui/UiSection.vue';
+import UiSelect from '../components/ui/UiSelect.vue';
+import { useDirtyGuard } from '../composables/useDirtyGuard.js';
+import { useNotify } from '../composables/useNotify.js';
+import * as authApi from '../lib/api/auth.js';
 import { useAuthStore } from '../stores/auth.js';
 
-const { t, te, locale } = useI18n();
+const { t, locale } = useI18n();
 const auth = useAuthStore();
-const form = ref({ current: '', next: '', repeat: '' });
-const error = ref('');
-const message = ref('');
+const notify = useNotify();
+const server = useServerError({ invalidCredentials: 'current' }, () => ({ next: t('account.next'), current: t('account.current') }));
 
-async function changePassword() {
-  error.value = '';
-  message.value = '';
-  if (form.value.next !== form.value.repeat) {
-    error.value = t('account.mismatch');
-    return;
-  }
+const localeOptions = computed(() => LOCALES.map((value) => ({ value, label: t(`enums.locale.${value}`) })));
+const languageBusy = ref(false);
+async function changeLocale(value: string) {
+  if (value === locale.value) return;
+  languageBusy.value = true;
   try {
-    await api('POST', '/api/auth/password', { current: form.value.current, next: form.value.next });
-    form.value = { current: '', next: '', repeat: '' };
-    message.value = t('account.changed');
+    await auth.changeLocale(value as Locale);
+    // Spoken in the language just chosen
+    notify.success(t('account.languageSaved'));
   } catch (e) {
-    error.value = errorText(t, te, e);
+    notify.error(e);
+  } finally {
+    languageBusy.value = false;
   }
 }
 
-async function changeLocale(event: Event) {
-  error.value = '';
-  message.value = '';
+const form = reactive({ current: '', next: '', repeat: '' });
+const busy = ref(false);
+const submitted = ref(false);
+const dirty = computed(() => Boolean(form.current || form.next || form.repeat));
+useDirtyGuard(dirty);
+const { hint: passwordHint } = usePasswordHint(() => form.next);
+
+const currentError = computed(() => server.field('current') ?? (submitted.value && !form.current ? t('account.currentRequired') : undefined));
+const nextError = computed(() => (submitted.value && form.next.length < MIN_PASSWORD_LENGTH ? t('users.passwordTooShort', { min: MIN_PASSWORD_LENGTH }) : undefined));
+const repeatError = computed(() => (submitted.value && !nextError.value && form.repeat !== form.next ? t('account.mismatch') : undefined));
+
+async function changePassword() {
+  submitted.value = true;
+  if (currentError.value || nextError.value || repeatError.value) return;
+  busy.value = true;
+  server.clear();
   try {
-    await auth.changeLocale((event.target as HTMLSelectElement).value as Locale);
-    message.value = t('account.languageSaved');
+    await authApi.changePassword(form.current, form.next);
+    Object.assign(form, { current: '', next: '', repeat: '' });
+    submitted.value = false;
+    notify.success(t('account.changed'));
   } catch (e) {
-    error.value = errorText(t, te, e);
+    server.error.value = e;
+  } finally {
+    busy.value = false;
   }
 }
 </script>
 
 <template>
-  <div class="page stack">
-    <h1>{{ t('account.title') }}</h1>
-    <section v-if="auth.user" class="card" aria-labelledby="account-language">
-      <p>
-        {{ t('account.signedInAs', { username: auth.user.username }) }} ·
-        <span class="muted">{{ t(`enums.role.${auth.user.role}`) }} · {{ auth.user.club.shortName }}</span>
-      </p>
-      <h2 id="account-language"><Languages aria-hidden="true" />{{ t('account.language') }}</h2>
-      <label class="field">
-        <span class="visually-hidden">{{ t('account.language') }}</span>
-        <select :value="locale" @change="changeLocale">
-          <option v-for="code in LOCALES" :key="code" :value="code">{{ t(`enums.locale.${code}`) }}</option>
-        </select>
-      </label>
-      <p class="muted small">{{ t('account.languageHint') }}</p>
-    </section>
+  <div class="page">
+    <PageHeader :title="t('account.title')" />
+    <UiSection v-if="auth.user" :title="t('account.profile')">
+      <dl class="facts">
+        <div>
+          <dt>{{ t('account.username') }}</dt>
+          <dd>{{ auth.user.username }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('account.role') }}</dt>
+          <dd>{{ t(`enums.role.${auth.user.role}`) }}</dd>
+        </div>
+        <div>
+          <dt>{{ t('account.club') }}</dt>
+          <dd>{{ auth.user.club.shortName }}</dd>
+        </div>
+      </dl>
+    </UiSection>
 
-    <section class="card" aria-labelledby="account-password">
-      <h2 id="account-password"><KeyRound aria-hidden="true" />{{ t('account.password') }}</h2>
-      <form class="fields" @submit.prevent="changePassword">
-        <label class="field">
-          <span>{{ t('account.current') }}</span>
-          <input v-model="form.current" type="password" required autocomplete="current-password" />
-        </label>
-        <label class="field">
-          <span>{{ t('account.next') }}</span>
-          <input v-model="form.next" type="password" required minlength="12" autocomplete="new-password" />
-        </label>
-        <label class="field">
-          <span>{{ t('account.repeat') }}</span>
-          <input v-model="form.repeat" type="password" required minlength="12" autocomplete="new-password" />
-        </label>
-        <div class="field form-actions">
-          <button type="submit" class="button">{{ t('account.save') }}</button>
+    <UiSection :title="t('account.language')">
+      <UiField :label="t('account.languageField')" :hint="t('account.languageHint')">
+        <UiSelect :model-value="locale" :options="localeOptions" :disabled="languageBusy" @update:model-value="changeLocale" />
+      </UiField>
+    </UiSection>
+
+    <UiSection :title="t('account.password')" :description="t('account.hint')">
+      <form class="stack password-form" novalidate @submit.prevent="changePassword">
+        <UiAlert v-if="server.general()" variant="error">{{ server.general() }}</UiAlert>
+        <UiField :label="t('account.current')" :error="currentError" required>
+          <UiInput v-model="form.current" type="password" maxlength="500" autocomplete="current-password" />
+        </UiField>
+        <UiField :label="t('account.next')" :hint="passwordHint" :error="nextError" required>
+          <UiInput v-model="form.next" type="password" maxlength="500" autocomplete="new-password" />
+        </UiField>
+        <UiField :label="t('account.repeat')" :error="repeatError" required>
+          <UiInput v-model="form.repeat" type="password" maxlength="500" autocomplete="new-password" />
+        </UiField>
+        <div>
+          <UiButton type="submit" :loading="busy">{{ t('account.save') }}</UiButton>
         </div>
       </form>
-      <p class="muted small">{{ t('account.hint') }}</p>
-    </section>
+    </UiSection>
 
     <ConnectedApps />
-
-    <p v-if="message" class="muted" role="status">{{ message }}</p>
-    <p v-if="error" class="warning-text" role="alert">{{ error }}</p>
   </div>
 </template>
+
+<style scoped>
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.facts dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--fg-secondary);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.password-form {
+  max-width: 26rem;
+}
+</style>
