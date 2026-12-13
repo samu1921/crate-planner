@@ -20,7 +20,7 @@ describe.skipIf(!databaseAvailable)('MCP result size cap', () => {
   it('repeats the JSON in a second text block for a normal result', async () => {
     const { result, data } = await call(client, 'list_assortment');
     expect(result.content).toHaveLength(2);
-    expect(JSON.parse(result.content[1]!.text)).toEqual(data);
+    expect(JSON.parse(result.content[1]!.text!)).toEqual(data);
   });
 
   it('drops the JSON text block of an oversized result but keeps the summary and the structured content', async () => {
@@ -40,7 +40,7 @@ describe.skipIf(!databaseAvailable)('MCP result size cap', () => {
     expect(isError).toBe(false);
     expect(JSON.stringify(data).length).toBeGreaterThan(90_000);
     expect(result.content).toHaveLength(1);
-    expect(result.content[0]!.text.length).toBeLessThan(2_000);
+    expect(result.content[0]!.text!.length).toBeLessThan(2_000);
     const listed = data.categories.flatMap((c: { varieties: { articles: unknown[] }[] }) => c.varieties.flatMap((v) => v.articles));
     expect(listed.length).toBeGreaterThanOrEqual(700);
   });
