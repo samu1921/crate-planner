@@ -91,7 +91,7 @@ git clone --branch v0.1.0 https://github.com/samu1921/crate-planner.git /opt/cra
 cd /opt/crate-planner
 cp .env.example .env
 chmod 600 .env
-openssl rand -base64 24                      # ein starkes Datenbankpasswort
+openssl rand -hex 24                         # ein starkes Datenbankpasswort (hex: Es wird Teil einer URL, also kein / oder +)
 nano .env
 ```
 
