@@ -47,7 +47,6 @@ export interface Club {
   ordererPhone: string | null;
   ordererEmail: string | null;
   orderNumberPrefix: string;
-  standardNote: string | null;
   timezone: string;
   defaultLocale: Locale;
 }

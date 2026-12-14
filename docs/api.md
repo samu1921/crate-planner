@@ -78,7 +78,7 @@ A route that needs more than the caller has answers `403 forbidden` with `detail
 | Method | Path | Role | Body → result |
 |---|---|---|---|
 | GET | `/api/club` | viewer | → `{ club }` |
-| PATCH | `/api/club` | admin | any of `name`, `shortName`, `legalName`, `ordererName`, `ordererPhone`, `ordererEmail`, `orderNumberPrefix` (1 to 10 characters), `standardNote`, `timezone` (an IANA zone), `defaultLocale` → `{ club }`. Empty text or `null` clears the optional fields. |
+| PATCH | `/api/club` | admin | any of `name`, `shortName`, `legalName`, `ordererName`, `ordererPhone`, `ordererEmail`, `orderNumberPrefix` (1 to 10 characters), `timezone` (an IANA zone), `defaultLocale` → `{ club }`. Empty text or `null` clears the optional fields. |
 | PUT | `/api/club/logo` | admin | image body, at most 1 MB → `{ club }`. Content type `image/png`, `image/jpeg`, `image/webp` or `image/svg+xml`; `400 imageTooLarge`. |
 | DELETE | `/api/club/logo` | admin | → 204 |
 | GET | `/api/assets/:id` | viewer | image bytes of an uploaded asset (the logo) |

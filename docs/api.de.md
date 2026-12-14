@@ -78,7 +78,7 @@ Eine Route, die mehr verlangt, als der Aufrufer hat, antwortet `403 forbidden` m
 | Methode | Pfad | Rolle | Body → Ergebnis |
 |---|---|---|---|
 | GET | `/api/club` | viewer | → `{ club }` |
-| PATCH | `/api/club` | admin | beliebige von `name`, `shortName`, `legalName`, `ordererName`, `ordererPhone`, `ordererEmail`, `orderNumberPrefix` (1 bis 10 Zeichen), `standardNote`, `timezone` (eine IANA-Zone), `defaultLocale` → `{ club }`. Leerer Text oder `null` leert die optionalen Felder. |
+| PATCH | `/api/club` | admin | beliebige von `name`, `shortName`, `legalName`, `ordererName`, `ordererPhone`, `ordererEmail`, `orderNumberPrefix` (1 bis 10 Zeichen), `timezone` (eine IANA-Zone), `defaultLocale` → `{ club }`. Leerer Text oder `null` leert die optionalen Felder. |
 | PUT | `/api/club/logo` | admin | Bild-Body, höchstens 1 MB → `{ club }`. Content-Type `image/png`, `image/jpeg`, `image/webp` oder `image/svg+xml`; `400 imageTooLarge`. |
 | DELETE | `/api/club/logo` | admin | → 204 |
 | GET | `/api/assets/:id` | viewer | Bild-Bytes eines hochgeladenen Objekts (des Logos) |

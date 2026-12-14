@@ -29,17 +29,17 @@ describe.skipIf(!databaseAvailable)('club settings and logo', () => {
 
   it('returns the club with its defaults', async () => {
     const { club } = (await call('GET', '/api/club')).json();
-    expect(club).toMatchObject({ id: clubId, orderNumberPrefix: 'AB', timezone: 'Europe/Berlin', defaultLocale: 'de', logoAssetId: null, standardNote: null });
+    expect(club).toMatchObject({ id: clubId, orderNumberPrefix: 'AB', timezone: 'Europe/Berlin', defaultLocale: 'de', logoAssetId: null });
   });
 
   it('updates fields, clears optional ones with an empty string, and audits it', async () => {
-    const response = await call('PATCH', '/api/club', { name: 'Musikverein Neu e.V.', ordererName: 'Erika Beispiel', standardNote: 'Leergut bitte zurücknehmen.', timezone: 'Europe/Vienna', orderNumberPrefix: 'GB' });
+    const response = await call('PATCH', '/api/club', { name: 'Musikverein Neu e.V.', ordererName: 'Erika Beispiel', legalName: 'Musikverein Neu e.V., Musterweg 1', timezone: 'Europe/Vienna', orderNumberPrefix: 'GB' });
     expect(response.json().club).toMatchObject({ name: 'Musikverein Neu e.V.', ordererName: 'Erika Beispiel', timezone: 'Europe/Vienna', orderNumberPrefix: 'GB' });
-    const cleared = await call('PATCH', '/api/club', { ordererName: '', standardNote: null });
-    expect(cleared.json().club).toMatchObject({ ordererName: null, standardNote: null });
+    const cleared = await call('PATCH', '/api/club', { ordererName: '', legalName: null });
+    expect(cleared.json().club).toMatchObject({ ordererName: null, legalName: null });
     const entries = await db.select().from(auditLog).where(eq(auditLog.action, 'club.update'));
     expect(entries).toHaveLength(2);
-    expect((entries[0]!.details as { fields: string[] }).fields.sort()).toEqual(['name', 'orderNumberPrefix', 'ordererName', 'standardNote', 'timezone']);
+    expect((entries[0]!.details as { fields: string[] }).fields.sort()).toEqual(['legalName', 'name', 'orderNumberPrefix', 'ordererName', 'timezone']);
   });
 
   it('validates club input', async () => {

@@ -62,7 +62,6 @@ export const seedFile = z.object({
     ordererPhone: optionalText,
     ordererEmail: optionalText,
     orderNumberPrefix: z.string().trim().min(1).max(10).optional(),
-    standardNote: optionalText,
     timezone: z.string().optional(),
     defaultLocale: z.enum(LOCALES).optional(),
   }),

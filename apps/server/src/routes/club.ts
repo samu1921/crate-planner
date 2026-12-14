@@ -22,7 +22,6 @@ const updateBody = z
     ordererPhone: clearable(100),
     ordererEmail: clearable(200),
     orderNumberPrefix: text(10).min(1),
-    standardNote: clearable(2000),
     timezone: z.string().refine(isValidTimeZone, 'unknown time zone'),
     defaultLocale: z.enum(LOCALES),
   })
@@ -38,7 +37,6 @@ const clubView = (c: typeof clubs.$inferSelect) => ({
   ordererPhone: c.ordererPhone,
   ordererEmail: c.ordererEmail,
   orderNumberPrefix: c.orderNumberPrefix,
-  standardNote: c.standardNote,
   timezone: c.timezone,
   defaultLocale: c.defaultLocale,
 });

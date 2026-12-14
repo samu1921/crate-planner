@@ -116,7 +116,6 @@ export async function importSeed(db: Db, file: SeedFile, opts: { clubId?: string
       ordererPhone: file.club.ordererPhone,
       ordererEmail: file.club.ordererEmail,
       orderNumberPrefix: file.club.orderNumberPrefix,
-      standardNote: file.club.standardNote,
       timezone: file.club.timezone,
       defaultLocale: file.club.defaultLocale,
     };
