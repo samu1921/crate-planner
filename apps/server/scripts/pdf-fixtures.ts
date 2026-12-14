@@ -23,7 +23,7 @@ export const line = (
 ): PdfLine => ({ categoryName, categorySortOrder, varietySortOrder, articleName, supplierArticleNo, volumeMl, unitsPerPackage, packageLabel: null, packages });
 
 export const base: OrderPdfModel = {
-  club: { name: 'Musikverein Beispielstadt e.V.', legalName: 'Musikverein Beispielstadt e.V., Musterweg 1, 12345 Beispielstadt', timezone: 'Europe/Berlin', standardNote: null },
+  club: { name: 'Musikverein Beispielstadt e.V.', legalName: 'Musikverein Beispielstadt e.V., Musterweg 1, 12345 Beispielstadt', timezone: 'Europe/Berlin' },
   orderer: { name: 'Erika Beispiel', phone: '0151 2345678', email: 'bestellung@mv-beispielstadt.example' },
   orderNumber: 'AB-20261101',
   orderDate: '2026-11-01',

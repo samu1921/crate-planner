@@ -59,7 +59,7 @@ type Route = unknown | ((body: any, url: string) => unknown);
  */
 export function stubApi(routes: Record<string, Route> = {}): Mock {
   const defaults: Record<string, Route> = {
-    'GET /api/club': { club: { id: 'c', name: 'Verein', shortName: 'MV', ordererName: 'Erika Muster', ordererPhone: '0711 1', ordererEmail: 'erika@example.org', timezone: 'Europe/Berlin', logoAssetId: null, defaultLocale: 'de', orderNumberPrefix: 'AB', legalName: null, standardNote: null } },
+    'GET /api/club': { club: { id: 'c', name: 'Verein', shortName: 'MV', ordererName: 'Erika Muster', ordererPhone: '0711 1', ordererEmail: 'erika@example.org', timezone: 'Europe/Berlin', logoAssetId: null, defaultLocale: 'de', orderNumberPrefix: 'AB', legalName: null } },
     'GET /api/categories': { categories },
     'GET /api/varieties': { varieties },
     'GET /api/articles?includeInactive=true': { articles },

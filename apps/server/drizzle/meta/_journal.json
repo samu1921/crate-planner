@@ -8,6 +8,13 @@
       "when": 1796555354071,
       "tag": "0000_initial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797238264858,
+      "tag": "0001_drop_club_standard_note",
+      "breakpoints": true
     }
   ]
 }

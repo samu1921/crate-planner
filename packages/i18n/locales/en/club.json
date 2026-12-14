@@ -22,8 +22,6 @@
     "ordererEmail": "Email",
     "orderNumberPrefix": "Order number prefix",
     "orderNumberPrefixHint": "Order numbers look like {example}.",
-    "standardNote": "Standard note",
-    "standardNoteHint": "Printed at the bottom of every order sheet. Leave it empty to use the default shown here.",
     "timezone": "Time zone",
     "timezoneHint": "Delivery and return times are entered and printed in this zone.",
     "defaultLocale": "Default language",

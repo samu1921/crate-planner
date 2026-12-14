@@ -118,7 +118,7 @@ erDiagram
 
 | Tabelle | Hinweise |
 |---|---|
-| `clubs` | Name, Kurzname, rechtlicher Name, Logo, Standard-Besteller, Präfix der Bestellnummer (Vorgabe `AB`), Standardhinweis, Zeitzone (Vorgabe `Europe/Berlin`), Standardsprache. |
+| `clubs` | Name, Kurzname, rechtlicher Name, Logo, Standard-Besteller, Präfix der Bestellnummer (Vorgabe `AB`), Zeitzone (Vorgabe `Europe/Berlin`), Standardsprache. |
 | `users`, `sessions` | Der Benutzername ist global eindeutig, der Login braucht also keine Vereinsauswahl. Rolle `admin`, `editor` oder `viewer`. Sitzungen werden über den SHA-256 des Cookie-Tokens geführt. |
 | `suppliers`, `categories`, `varieties`, `articles` | Das Sortiment. Kategorie: Puffer 0 bis 500 Prozent. Sorte: optionale Ersatzsorte und Faktor 0 bis 5. Artikel: Artikelnummer des Lieferanten (je Lieferant eindeutig), `volume_ml` 1 bis 100000, `units_per_package` 1 bis 1000, optionale eigene Gebindebezeichnung, Aktiv-Kennzeichen. |
 | `article_aliases` | Gelernte Rechnungszuordnungen: Lieferant plus Artikelnummer oder Lieferant plus normalisierter Name auf einen Artikel. |

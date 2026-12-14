@@ -23,6 +23,5 @@
   "total": "Total",
   "articleNo": "Item no. {no}",
   "notes": "Notes",
-  "defaultStandardNote": "Unopened crates will be returned.",
   "filename": "Order-{name}"
 }

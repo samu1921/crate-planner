@@ -72,8 +72,6 @@ export const clubs = pgTable('clubs', {
   ordererEmail: text('orderer_email'),
   /** Order numbers are `${prefix}-${YYYYMMDD}` of the order date, e.g. AB-20261101 */
   orderNumberPrefix: text('order_number_prefix').notNull().default('AB'),
-  /** Standard note on every PDF. null → the translated default "Unopened crates will be returned." */
-  standardNote: text('standard_note'),
   /** IANA zone for rendering delivery times (PDF, MCP summaries) */
   timezone: text('timezone').notNull().default('Europe/Berlin'),
   defaultLocale: text('default_locale').$type<Locale>().notNull().default('de'),

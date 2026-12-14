@@ -109,7 +109,6 @@ td.pkg { white-space: nowrap; width: 30mm; }
 tfoot td { border-bottom: 0; border-top: 0.4mm solid var(--ink); font-weight: 700; padding-top: 1.6mm; }
 .notes { margin-top: var(--gap); font-size: var(--nfs); line-height: var(--lh); }
 .notes .text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 1mm; }
-.notes .standard { margin-top: 1.5mm; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
 footer { position: absolute; left: 15mm; right: 15mm; bottom: 10mm; padding-top: 2mm; border-top: 0.2mm solid var(--rule); text-align: center; font-size: 8pt; color: var(--muted); }
 `;
 
@@ -122,7 +121,6 @@ export function renderOrderHtml(model: OrderPdfModel, t: Translate, locale: Loca
   const e = escapeHtml;
   const tz = model.club.timezone;
   const lines = sortLines(model.lines, locale);
-  const standardNote = model.club.standardNote ?? t('pdf.defaultStandardNote');
   const isPickup = model.handover === 'pickup';
 
   const logo = options.logoFileName ? `<img src="${e(options.logoFileName)}" alt="">` : '';
@@ -175,7 +173,9 @@ export function renderOrderHtml(model: OrderPdfModel, t: Translate, locale: Loca
       )}</td><td class="num">${e(totalLabel(lines, t))}</td></tr></tfoot></table>`
     : '';
 
-  const notes = `<section class="notes"><div class="label">${e(t('pdf.notes'))}</div>${model.notes ? `<div class="text">${e(model.notes)}</div>` : ''}<div class="standard">${e(standardNote)}</div></section>`;
+  const notes = model.notes
+    ? `<section class="notes"><div class="label">${e(t('pdf.notes'))}</div><div class="text">${e(model.notes)}</div></section>`
+    : '';
 
   const density = densityClass(lines.length, (model.notes?.length ?? 0) + (model.location?.length ?? 0));
   const title = [t('pdf.title'), model.orderNumber, model.event.name].filter(Boolean).join(' ');

@@ -12,7 +12,6 @@ import UiInput from '../components/ui/UiInput.vue';
 import UiLoadState from '../components/ui/UiLoadState.vue';
 import UiSection from '../components/ui/UiSection.vue';
 import UiSelect from '../components/ui/UiSelect.vue';
-import UiTextarea from '../components/ui/UiTextarea.vue';
 import { useAsync } from '../composables/useAsync.js';
 import { useDirtyGuard } from '../composables/useDirtyGuard.js';
 import { useNotify } from '../composables/useNotify.js';
@@ -34,7 +33,6 @@ const blank = () => ({
   ordererPhone: '',
   ordererEmail: '',
   orderNumberPrefix: '',
-  standardNote: '',
   timezone: DEFAULT_TIMEZONE,
   defaultLocale: 'de' as Locale,
 });
@@ -67,7 +65,6 @@ function load() {
     ordererPhone: c.ordererPhone ?? '',
     ordererEmail: c.ordererEmail ?? '',
     orderNumberPrefix: c.orderNumberPrefix,
-    standardNote: c.standardNote ?? '',
     timezone: c.timezone,
     defaultLocale: c.defaultLocale,
   });
@@ -108,7 +105,6 @@ async function save() {
       ordererPhone: optional(form.ordererPhone),
       ordererEmail: optional(form.ordererEmail),
       orderNumberPrefix: form.orderNumberPrefix.trim(),
-      standardNote: optional(form.standardNote),
       timezone: form.timezone,
       defaultLocale: form.defaultLocale,
     });
@@ -168,9 +164,6 @@ async function save() {
           </div>
           <UiField :label="t('club.fields.timezone')" :hint="t('club.fields.timezoneHint')">
             <UiSelect v-model="form.timezone" :options="timezoneOptions" />
-          </UiField>
-          <UiField :label="t('club.fields.standardNote')" :hint="t('club.fields.standardNoteHint')">
-            <UiTextarea v-model="form.standardNote" :rows="3" maxlength="2000" :placeholder="t('pdf.defaultStandardNote')" />
           </UiField>
         </UiSection>
 

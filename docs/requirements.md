@@ -80,7 +80,7 @@ Detailed descriptions are in the [feature tour](features.md); the endpoints are 
 | F18 | A forecast is **stored**; applying it is a separate step that is refused when the order changed since (`forecastStale`). Viewers may calculate a forecast, only editors may apply it. | Done |
 | F19 | A **history view** per event: ordered versus consumed per variety and edition, in bottles and litres, with sold-out and assumed markers. | Done |
 | **Order PDF** | | |
-| F20 | A one-page **order PDF** (A4) with club header and logo, order number and date, key facts, a table of articles with package and quantity, notes and a standard note ("Unopened crates will be returned." by default), in German or English. Rendered on demand for logged-in users; for Claude as a short-lived link (a random 32-byte bearer link of which only the SHA-256 is stored; default 60 minutes, `PDF_LINK_TTL_MINUTES`). | Done |
+| F20 | A one-page **order PDF** (A4) with club header and logo, order number and date, key facts, a table of articles with package and quantity and the notes of the edition (no notes section when there are none), in German or English. Rendered on demand for logged-in users; for Claude as a short-lived link (a random 32-byte bearer link of which only the SHA-256 is stored; default 60 minutes, `PDF_LINK_TTL_MINUTES`). | Done |
 | **Invoice** | | |
 | F21 | **Record the invoice** of an edition from structured lines (article number, text, quantity, package text, unit price, line total, total). Entry in the web app by form or by pasting a table; Claude reads a photo or PDF and sends the lines. One invoice per edition; recording again replaces it. | Done |
 | F22 | **Validate** arithmetic (quantity × unit price = line total, lines add up to the total, tolerance one cent), whole positive quantities, and package and volume against the matched article. Deposit lines (Pfand) count towards totals but not towards consumption. | Done |
@@ -90,7 +90,7 @@ Detailed descriptions are in the [feature tour](features.md); the endpoints are 
 | **Users and access** | | |
 | F26 | **Users** with username, password (at least 12 characters), role and language; created by an admin, no self-signup. The last admin cannot be demoted or deleted; nobody can delete themselves. | Done |
 | F27 | **Sessions** with a cookie, sliding lifetime (30 days by default); a password change signs out the other sessions, a password reset by an admin signs the user out everywhere. | Done |
-| F28 | **Club settings:** name, short name, legal name, orderer, order number prefix, standard note, time zone, default language, logo (PNG, JPEG, WebP or SVG up to 1 MB). | Done |
+| F28 | **Club settings:** name, short name, legal name, orderer, order number prefix, time zone, default language, logo (PNG, JPEG, WebP or SVG up to 1 MB). | Done |
 | F29 | **Audit log:** every data change records who (user), through which channel (web or Claude with the OAuth client) and what; readable by admins. Logins, password changes and a user's own language change are not logged. | Done |
 | **Claude** | | |
 | F30 | An **OAuth 2.1 authorization server** in the app (dynamic client registration and Client ID Metadata Documents, PKCE, refresh tokens with rotation) and an **MCP server** at `/mcp` with 18 tools (read, forecast, write, PDF, invoice, master data). Scopes `club:read` and `club:write`; a viewer can only grant read. | Done |

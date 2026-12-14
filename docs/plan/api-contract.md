@@ -35,7 +35,7 @@ All entities are scoped to the caller's club; ids of other clubs answer `404 not
 | PATCH | `/api/users/:id` | admin | `{ role?, password?, locale? }` → `{ user }` (`lastAdmin` guard) |
 | DELETE | `/api/users/:id` | admin | 204 (`cannotDeleteSelf`, `lastAdmin`) |
 | GET | `/api/club` | viewer | `{ club }` |
-| PATCH | `/api/club` | admin | name, shortName, legalName, orderer*, orderNumberPrefix, standardNote, timezone, defaultLocale |
+| PATCH | `/api/club` | admin | name, shortName, legalName, orderer*, orderNumberPrefix, timezone, defaultLocale |
 | PUT | `/api/club/logo` | admin | image body → `{ club }` (max 1 MB) ; DELETE → 204 |
 | GET | `/api/assets/:id` | viewer | image bytes |
 | GET | `/api/assortment` | viewer | same tree as MCP `list_assortment` (ids included) |
