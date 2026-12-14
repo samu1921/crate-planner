@@ -87,7 +87,7 @@ Ab hier laufen die Befehle als dieser Benutzer im jeweiligen Ordner (`sudo -iu c
 
 ```bash
 docker network create edge                   # einmal pro Server, von allen Stacks gemeinsam genutzt
-git clone --branch v0.1.0 https://github.com/samu1921/crate-planner.git /opt/crate-planner   # das neueste Release, sobald eines veröffentlicht ist
+git clone --branch v0.1.0 https://github.com/samu1921/crate-planner.git /opt/crate-planner   # das neueste Release, siehe https://github.com/samu1921/crate-planner/releases
 cd /opt/crate-planner
 cp .env.example .env
 chmod 600 .env
@@ -105,7 +105,7 @@ Setzen Sie in der `.env` mindestens:
 | `CLUB_NAME`, `CLUB_SHORT_NAME` | Name und Kurzname des Vereins (nur wirksam, wenn die Datenbank noch keinen Verein hat; später unter **Verein** änderbar) |
 | `APP_IMAGE` | `ghcr.io/samu1921/crate-planner:0.1.0`, das veröffentlichte Image passend zur ausgecheckten Version (leer lassen, um auf dem Server zu bauen) |
 
-`git clone --branch v0.1.0` und `APP_IMAGE=ghcr.io/…:0.1.0` setzen ein veröffentlichtes Release voraus. Solange es noch keines gibt, klonen Sie den Standard-Branch, lassen `APP_IMAGE` leer und bauen aus dem Checkout mit `docker compose up -d --build`.
+Der ausgecheckte Tag und die Version in `APP_IMAGE` müssen übereinstimmen: Compose-Datei und Image gehören zusammen.
 
 Starten:
 

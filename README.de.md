@@ -2,6 +2,9 @@
 
 # crate-planner
 
+[![CI](https://github.com/samu1921/crate-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/samu1921/crate-planner/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/samu1921/crate-planner?include_prereleases)](https://github.com/samu1921/crate-planner/releases)
+
 [English](README.md) · **Deutsch**
 
 Getränkebestellung für die wiederkehrenden Veranstaltungen eines Vereins: Wie viele Kisten von was bestellen wir für die Weihnachtsfeier dieses Jahres? crate-planner berechnet die Mengen aus dem, was frühere Termine tatsächlich verbraucht haben (belegt durch die Rechnungen des Getränkehändlers), druckt eine einseitige Bestellung für den Händler, rechnet die Rechnung hinterher ab und lässt sich im Gespräch mit Claude bedienen.
