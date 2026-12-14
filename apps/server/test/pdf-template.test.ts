@@ -24,7 +24,6 @@ describe('order PDF template', () => {
     expect(plain).toContain('Mo., 14.12.2026, 10:30 Uhr');
     expect(plain).toContain('Rechnung an');
     expect(plain).toContain('Max Mustermann, 0170 1234567');
-    expect(plain).toContain('Ungeöffnete Kisten werden zurückgegeben.');
     expect(plain).toContain('Musikverein Beispielstadt e.V., Musterweg 1');
   });
 
@@ -35,7 +34,6 @@ describe('order PDF template', () => {
     expect(plain).toContain('Contact on site');
     expect(plain).toContain('Collection of empties');
     expect(plain).toContain('Fri, 11 Dec 2026, 16:00');
-    expect(plain).toContain('Unopened crates will be returned.');
     for (const german of ['Bestellung', 'Lieferung', 'Kisten', 'Flaschen', 'Hinweise', 'Entwurf']) expect(plain).not.toContain(german);
   });
 
@@ -103,7 +101,7 @@ describe('order PDF template', () => {
     const evil = '<script>alert("x")</script> & <img src=x onerror=1>';
     const model: OrderPdfModel = {
       ...realistic,
-      club: { ...realistic.club, name: evil, legalName: evil, standardNote: evil },
+      club: { ...realistic.club, name: evil, legalName: evil },
       orderer: { name: evil, phone: evil, email: evil },
       supplier: { name: evil, contactPerson: evil, phone: evil },
       event: { name: evil, year: 2026 },
@@ -171,13 +169,20 @@ describe('order PDF template', () => {
     expect(text(render(realistic, 'de'))).toContain('23 Kisten · 13 Flaschen');
   });
 
-  it('falls back to the translated standard note and prefers the club\'s own', () => {
-    expect(text(render(realistic, 'de'))).toContain('Ungeöffnete Kisten werden zurückgegeben.');
-    expect(text(render(realistic, 'en'))).toContain('Unopened crates will be returned.');
-    const custom = { ...realistic, club: { ...realistic.club, standardNote: 'Leergut bitte zurücknehmen.' } };
-    const plain = text(render(custom, 'de'));
-    expect(plain).toContain('Leergut bitte zurücknehmen.');
-    expect(plain).not.toContain('Ungeöffnete Kisten');
+  it('prints only the notes of the edition in the notes section', () => {
+    const section = (locale: Locale) => text(/<section class="notes">[\s\S]*?<\/section>/.exec(render(realistic, locale))![0]).trim();
+    expect(section('de')).toBe(`Hinweise ${realistic.notes}`);
+    expect(section('en')).toBe(`Notes ${realistic.notes}`);
+    expect(text(render(realistic, 'de'))).not.toContain('Ungeöffnete Kisten');
+    expect(text(render(realistic, 'en'))).not.toMatch(/unopened crates/i);
+  });
+
+  it('leaves out the notes section, heading included, when the edition has no notes', () => {
+    for (const [locale, heading] of [['de', 'Hinweise'], ['en', 'Notes']] as const) {
+      const html = render({ ...realistic, notes: null }, locale);
+      expect(html).not.toContain('class="notes"');
+      expect(text(html)).not.toContain(heading);
+    }
   });
 
   it('falls back to the club name in the footer when there is no legal name', () => {

@@ -22,8 +22,6 @@
     "ordererEmail": "E-Mail",
     "orderNumberPrefix": "Präfix der Bestellnummer",
     "orderNumberPrefixHint": "Bestellnummern sehen so aus: {example}.",
-    "standardNote": "Standardhinweis",
-    "standardNoteHint": "Steht am Ende jedes Bestellzettels. Leer lassen, um den hier angezeigten Standard zu verwenden.",
     "timezone": "Zeitzone",
     "timezoneHint": "Liefer- und Rückgabezeiten werden in dieser Zone eingegeben und gedruckt.",
     "defaultLocale": "Standardsprache",

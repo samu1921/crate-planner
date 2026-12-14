@@ -19,7 +19,7 @@ const users = [
   { id: 'u1', username: 'erika', role: 'admin', locale: 'de', createdAt: '2026-01-05T10:00:00.000Z' },
   { id: 'u2', username: 'max', role: 'viewer', locale: 'en', createdAt: '2026-02-10T23:30:00.000Z' },
 ];
-const club = { id: 'c1', name: 'MV Beispielstadt', shortName: 'MV', legalName: null, logoAssetId: null, ordererName: null, ordererPhone: null, ordererEmail: null, orderNumberPrefix: 'BE', standardNote: null, timezone: 'Europe/Berlin', defaultLocale: 'de' };
+const club = { id: 'c1', name: 'MV Beispielstadt', shortName: 'MV', legalName: null, logoAssetId: null, ordererName: null, ordererPhone: null, ordererEmail: null, orderNumberPrefix: 'BE', timezone: 'Europe/Berlin', defaultLocale: 'de' };
 
 interface Call {
   method: string;

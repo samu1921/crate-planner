@@ -118,7 +118,7 @@ erDiagram
 
 | Table | Notes |
 |---|---|
-| `clubs` | Name, short name, legal name, logo, default orderer, order number prefix (default `AB`), standard note, time zone (default `Europe/Berlin`), default language. |
+| `clubs` | Name, short name, legal name, logo, default orderer, order number prefix (default `AB`), time zone (default `Europe/Berlin`), default language. |
 | `users`, `sessions` | Username is globally unique, so login needs no club selection. Role `admin`, `editor` or `viewer`. Sessions are keyed by the SHA-256 of the cookie token. |
 | `suppliers`, `categories`, `varieties`, `articles` | The assortment. Category: buffer percent 0 to 500. Variety: optional substitute and factor 0 to 5. Article: supplier article number (unique per supplier), `volume_ml` 1 to 100000, `units_per_package` 1 to 1000, optional custom package label, active flag. |
 | `article_aliases` | Learned invoice mappings: supplier plus article number, or supplier plus normalised name, to an article. |

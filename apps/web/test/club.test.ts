@@ -17,7 +17,7 @@ afterEach(() => {
 
 const club = {
   id: 'c1', name: 'Musikverein Beispielstadt', shortName: 'MV Beispielstadt', legalName: 'Musikverein Beispielstadt e. V.', logoAssetId: null,
-  ordererName: 'Erika Muster', ordererPhone: '0123', ordererEmail: 'erika@example.org', orderNumberPrefix: 'BE', standardNote: null, timezone: 'Europe/Berlin', defaultLocale: 'de',
+  ordererName: 'Erika Muster', ordererPhone: '0123', ordererEmail: 'erika@example.org', orderNumberPrefix: 'BE', timezone: 'Europe/Berlin', defaultLocale: 'de',
 };
 const entry = (id: number, extra: Record<string, unknown> = {}) => ({
   id, createdAt: '2026-12-01T10:00:00.000Z', userId: 'u1', username: 'erika', channel: 'web', clientId: null, action: 'user.create', entityId: null, details: null, ...extra,
@@ -91,12 +91,6 @@ describe('club settings', () => {
     expect(([...document.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Save') as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it('shows the default standard note as placeholder', async () => {
-    api();
-    await mountClub();
-    expect(control<HTMLTextAreaElement>('Standard note').placeholder).toBe('Unopened crates will be returned.');
-  });
-
   it('offers the IANA time zones', async () => {
     api();
     await mountClub();
@@ -110,7 +104,6 @@ describe('club settings', () => {
     const { pinia } = await mountClub();
     await fill('Short name', 'MV');
     await fill('Legal name', '');
-    await fill('Standard note', ' Bitte Pfand beachten. ');
     await fill('Time zone', 'Europe/Vienna');
     await fill('Default language', 'en');
     await click('Save');
@@ -120,7 +113,7 @@ describe('club settings', () => {
         url: '/api/club',
         body: {
           name: 'Musikverein Beispielstadt', shortName: 'MV', legalName: null, ordererName: 'Erika Muster', ordererPhone: '0123', ordererEmail: 'erika@example.org',
-          orderNumberPrefix: 'BE', standardNote: 'Bitte Pfand beachten.', timezone: 'Europe/Vienna', defaultLocale: 'en',
+          orderNumberPrefix: 'BE', timezone: 'Europe/Vienna', defaultLocale: 'en',
         },
       },
     ]);

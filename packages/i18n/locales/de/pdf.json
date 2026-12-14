@@ -23,6 +23,5 @@
   "total": "Gesamt",
   "articleNo": "Art.-Nr. {no}",
   "notes": "Hinweise",
-  "defaultStandardNote": "Ungeöffnete Kisten werden zurückgegeben.",
   "filename": "Bestellung-{name}"
 }

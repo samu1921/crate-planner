@@ -16,7 +16,7 @@ export interface PdfLine {
 
 /** Everything the template needs, loaded by `loadOrderPdf`. Instants are `Date`s, calendar days `YYYY-MM-DD`. */
 export interface OrderPdfModel {
-  club: { name: string; legalName: string | null; timezone: string; standardNote: string | null };
+  club: { name: string; legalName: string | null; timezone: string };
   orderer: { name: string | null; phone: string | null; email: string | null };
   /** null while the edition is a draft */
   orderNumber: string | null;

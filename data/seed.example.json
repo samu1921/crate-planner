@@ -8,7 +8,6 @@
     "ordererPhone": "+49 123 4567890",
     "ordererEmail": "bestellung@example.org",
     "orderNumberPrefix": "AB",
-    "standardNote": "Ungeöffnete Kisten werden zurückgegeben.",
     "timezone": "Europe/Berlin",
     "defaultLocale": "de"
   },

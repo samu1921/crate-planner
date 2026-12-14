@@ -40,7 +40,7 @@ export async function loadOrderPdf(db: Db, clubId: string, editionId: string): P
   }
 
   const model: OrderPdfModel = {
-    club: { name: club.name, legalName: blank(club.legalName), timezone: club.timezone, standardNote: blank(club.standardNote) },
+    club: { name: club.name, legalName: blank(club.legalName), timezone: club.timezone },
     // Edition fields win field by field: a phone number set on the edition does not hide the club's e-mail.
     orderer: {
       name: blank(edition.ordererName) ?? blank(club.ordererName),
