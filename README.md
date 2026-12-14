@@ -2,6 +2,9 @@
 
 # crate-planner
 
+[![CI](https://github.com/samu1921/crate-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/samu1921/crate-planner/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/samu1921/crate-planner?include_prereleases)](https://github.com/samu1921/crate-planner/releases)
+
 **English** · [Deutsch](README.de.md)
 
 Drink ordering for the recurring events of a club: how many crates of what do we order for this year's Christmas party? crate-planner forecasts the quantities from what earlier editions really consumed (taken from the store's invoices), prints a one-page order sheet for the store, settles the invoice afterwards, and can be operated in a conversation with Claude.
