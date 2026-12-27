@@ -17,6 +17,6 @@
     "@crate-planner/domain": "*"
   },
   "devDependencies": {
-    "@vue/compiler-sfc": "^3.5.47"
+    "@vue/compiler-sfc": "^3.5.48"
   }
 }
